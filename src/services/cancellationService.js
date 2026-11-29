@@ -67,9 +67,13 @@ export class CancellationService {
       throw new Error("This booking has already been cancelled.");
     }
 
+    let backendRecord = null;
     if (typeof window !== 'undefined' && ApiClient.getToken()) {
       try {
-        await ApiClient.cancelBooking(bookingId, 'Player requested cancellation via Apex Web');
+        const apiRes = await ApiClient.cancelBooking(bookingId, 'Player requested cancellation via Apex Web');
+        if (apiRes && apiRes.data) {
+          backendRecord = apiRes.data;
+        }
       } catch (err) {
         const msg = (err.message || '').toLowerCase();
         if (msg.includes('authorized') || msg.includes('403') || msg.includes('only confirmed')) {
@@ -80,10 +84,13 @@ export class CancellationService {
     }
 
     const refund = this.previewRefund(booking);
+    if (backendRecord && backendRecord.refundAmountPaise != null) {
+      refund.refundAmount = Math.round(backendRecord.refundAmountPaise / 100);
+    }
     const now = Date.now();
 
-    // 1. Mark booking as cancelled
-    booking.status = 'CANCELLED';
+    // 1. Mark booking as cancelled (preserve authoritative backend status when connected)
+    booking.status = backendRecord?.status || 'CANCELLED';
     booking.cancelledAt = now;
     booking.refundDetails = refund;
 

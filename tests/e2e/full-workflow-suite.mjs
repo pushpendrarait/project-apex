@@ -198,8 +198,8 @@ async function main() {
     const guestMe = await apiJson('GET', '/users/me');
     const guestBookingsForbidden = await apiJson('GET', '/bookings/my');
     record('TC-USR-011', 'Guest /users/me returns null & protected endpoints reject anonymous caller', 'Guest', 'Tier 2 Security',
-      guestMe.status === 200 && guestMe.json?.data === null && (guestBookingsForbidden.status === 401 || guestBookingsForbidden.status === 403),
-      { guestMeStatus: guestMe.status, guestMeData: guestMe.json?.data, bookingsMyStatus: guestBookingsForbidden.status });
+      guestMe.status === 200 && (guestMe.json?.data ?? null) === null && (guestBookingsForbidden.status === 401 || guestBookingsForbidden.status === 403),
+      { guestMeStatus: guestMe.status, guestMeData: guestMe.json?.data ?? null, bookingsMyStatus: guestBookingsForbidden.status });
 
     // ------------------------------------------------------------------
     // PHASE 2: Browser UI Walkthrough — Facility Owner CRUD & Gate QR
@@ -381,7 +381,7 @@ async function main() {
     await page.fill('#walkin-phone', '+91 98111 00999');
     await page.fill('#walkin-amount', '850');
     await Promise.all([
-      page.waitForResponse(res => res.request().method() === 'POST' && res.url().includes('/bookings/walk-in'), { timeout: 20000 }),
+      page.waitForResponse(res => res.request().method() === 'POST' && res.url().includes('/gate/walk-in'), { timeout: 20000 }),
       page.click('#btn-submit-walkin')
     ]);
     await page.waitForFunction(() => document.body.innerText.includes('QA Walkin Player'), { timeout: 15000 });
@@ -446,8 +446,8 @@ async function main() {
     if (p1Db) createdUserIds.push(p1Db.uid);
     const p1Token = await page.evaluate(() => localStorage.getItem('apex_jwt_token'));
     record('TC-USR-001', 'UI Player registration stores verified user & 100 loyalty points in Neon', 'Player', 'UI + API + Neon',
-      Boolean(p1Db && p1Db.loyalty_points === 100 && p1Db.is_phone_verified && p1Db.is_email_verified && p1Token),
-      { uid: p1Db?.uid, role: p1Db?.role, loyaltyPoints: p1Db?.loyalty_points });
+      Boolean(p1Db && Number(p1Db.loyalty_points) === 100 && p1Db.is_phone_verified && p1Db.is_email_verified && p1Token),
+      { uid: p1Db?.uid, role: p1Db?.role, loyaltyPoints: Number(p1Db?.loyalty_points) });
 
     // Player Edit Profile via UI
     await page.click('#btn-edit-profile');
@@ -624,10 +624,16 @@ async function main() {
     // Scoped cleanup of synthetic QA records from live Neon + Render API (never touches seeded data)
     console.log('\n--- CLEANUP: Removing Scoped Synthetic QA Rows via API & Neon ---');
     try {
-      // Remove walk-in booking, court, owner, players via Render API/DB so live cache & DB both stay clean
-      const ownerLogin = await apiJson('POST', '/auth/login/password', { body: { identifier: ownerEmail, password: 'OwnerPass@123' } });
-      const oTok = ownerLogin.json?.data?.token;
-      for (const bid of createdBookingIds) {
+      // Remove walk-in/online bookings, courts, venues, owner & players via Render API + Neon so live cache & DB stay clean
+      const ownerLogin = await apiJson('POST', '/auth/login/password', { body: { identifier: ownerEmail, password: 'OwnerPass@123' } }).catch(() => null);
+      const oTok = ownerLogin?.json?.data?.token;
+      const dbExtraBookings = (await pgClient.query(
+        'SELECT booking_id FROM apex_bookings WHERE venue_id = ANY($1) OR user_id = ANY($2)',
+        [createdVenueIds.length ? createdVenueIds : ['__none__'], createdUserIds.length ? createdUserIds : ['__none__']]
+      )).rows.map(r => r.booking_id);
+      const allBids = Array.from(new Set([...createdBookingIds, ...dbExtraBookings]));
+
+      for (const bid of allBids) {
         if (oTok) await apiJson('DELETE', `/bookings/${bid}`, { token: oTok }).catch(() => {});
       }
       for (const cid of createdCourtIds) {
@@ -644,14 +650,27 @@ async function main() {
       const p2Login = await apiJson('POST', '/auth/login/password', { body: { identifier: p2Email, password: 'Password@123' } }).catch(() => null);
       if (p2Login?.json?.data?.token) await apiJson('DELETE', '/users/me', { token: p2Login.json.data.token }).catch(() => {});
 
-      // Remove QA OTP session, webhook event, payments & audit rows with strict scoped WHERE
-      await pgClient.query('DELETE FROM apex_payments WHERE booking_id = ANY($1)', [createdBookingIds.length ? createdBookingIds : ['__none__']]);
+      // Scoped Neon safeguard cleanup only for this run's synthetic QA records
+      if (allBids.length) {
+        await pgClient.query('DELETE FROM apex_payments WHERE booking_id = ANY($1)', [allBids]);
+        await pgClient.query('DELETE FROM apex_slot_locks WHERE booking_id = ANY($1)', [allBids]);
+        await pgClient.query('DELETE FROM apex_bookings WHERE booking_id = ANY($1)', [allBids]);
+      }
+      if (createdVenueIds.length) {
+        await pgClient.query('DELETE FROM apex_schedule_rules WHERE venue_id = ANY($1)', [createdVenueIds]);
+        await pgClient.query('DELETE FROM apex_resources WHERE venue_id = ANY($1)', [createdVenueIds]);
+        await pgClient.query('DELETE FROM apex_facilities WHERE venue_id = ANY($1)', [createdVenueIds]);
+        await pgClient.query('DELETE FROM apex_venues WHERE venue_id = ANY($1)', [createdVenueIds]);
+      }
+      if (createdUserIds.length) {
+        await pgClient.query('DELETE FROM apex_users WHERE uid = ANY($1)', [createdUserIds]);
+      }
       await pgClient.query('DELETE FROM apex_otp_sessions WHERE email LIKE $1', [`%${runTs}@apex.dev`]);
       await pgClient.query('DELETE FROM apex_webhook_events WHERE event_id = $1', [`evt_qa_${runTs}`]);
       await pgClient.query('DELETE FROM apex_audit_logs WHERE actor_id = ANY($1) OR resource_id = $2', [createdUserIds.length ? createdUserIds : ['__none__'], `otp_reg_${runTs}`]);
 
       evidence.dbSnapshots.postCleanupCounts = await getDbCounts(pgClient);
-      evidence.cleanup = { removedBookings: createdBookingIds, removedCourts: createdCourtIds, removedVenues: createdVenueIds, removedUsers: createdUserIds };
+      evidence.cleanup = { removedBookings: allBids, removedCourts: createdCourtIds, removedVenues: createdVenueIds, removedUsers: createdUserIds };
     } catch (cleanErr) {
       evidence.cleanupError = cleanErr.message;
     }
