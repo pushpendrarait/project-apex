@@ -160,6 +160,7 @@ async function main() {
   let createdCourtIds = [];
   let createdUserIds = [];
   let createdBookingIds = [];
+  let createdOtpSessionIds = [];
 
   try {
     // ------------------------------------------------------------------
@@ -586,13 +587,14 @@ async function main() {
       body: { phone: otpPhone, email: otpMail, displayName: 'QA OTP User' }
     });
     const sid = sendOtp.json?.data?.sessionId;
+    if (sid) createdOtpSessionIds.push(sid);
     for (let i = 0; i < 3; i++) {
       await apiJson('POST', '/auth/registration/verify-otp', {
-        body: { sessionId: sid, phoneOtp: '000000', emailOtp: '000000', displayName: 'QA OTP User', phone: otpPhone, email: otpMail }
+        body: { sessionId: sid, role: 'player', phoneOtp: '000000', emailOtp: '000000', displayName: 'QA OTP User', phone: otpPhone, email: otpMail }
       });
     }
     const fourthAttempt = await apiJson('POST', '/auth/registration/verify-otp', {
-      body: { sessionId: sid, phoneOtp: '123456', emailOtp: '123456', displayName: 'QA OTP User', phone: otpPhone, email: otpMail }
+      body: { sessionId: sid, role: 'player', phoneOtp: '123456', emailOtp: '123456', displayName: 'QA OTP User', phone: otpPhone, email: otpMail }
     });
     const otpSessionDb = (await pgClient.query('SELECT session_id, attempts_remaining, verified FROM apex_otp_sessions WHERE session_id = $1', [sid])).rows[0];
     record('TC-USR-009', 'Dual OTP session enforces 3 wrong attempts lockout & persists attempts_remaining=0 in Neon', 'Guest', 'Tier 2 + Neon',
@@ -651,8 +653,13 @@ async function main() {
       if (p2Login?.json?.data?.token) await apiJson('DELETE', '/users/me', { token: p2Login.json.data.token }).catch(() => {});
 
       // Scoped Neon safeguard cleanup only for this run's synthetic QA records
+      if (allBids.length || createdUserIds.length) {
+        await pgClient.query(
+          'DELETE FROM apex_payments WHERE booking_id = ANY($1) OR user_id = ANY($2) OR owner_id = ANY($2)',
+          [allBids.length ? allBids : ['__none__'], createdUserIds.length ? createdUserIds : ['__none__']]
+        );
+      }
       if (allBids.length) {
-        await pgClient.query('DELETE FROM apex_payments WHERE booking_id = ANY($1)', [allBids]);
         await pgClient.query('DELETE FROM apex_slot_locks WHERE booking_id = ANY($1)', [allBids]);
         await pgClient.query('DELETE FROM apex_bookings WHERE booking_id = ANY($1)', [allBids]);
       }
@@ -667,10 +674,14 @@ async function main() {
       }
       await pgClient.query('DELETE FROM apex_otp_sessions WHERE email LIKE $1', [`%${runTs}@apex.dev`]);
       await pgClient.query('DELETE FROM apex_webhook_events WHERE event_id = $1', [`evt_qa_${runTs}`]);
-      await pgClient.query('DELETE FROM apex_audit_logs WHERE actor_id = ANY($1) OR resource_id = $2', [createdUserIds.length ? createdUserIds : ['__none__'], `otp_reg_${runTs}`]);
+      const auditResourceIds = Array.from(new Set([...createdOtpSessionIds, ...allBids, ...createdCourtIds, ...createdVenueIds, ...createdUserIds]));
+      await pgClient.query(
+        'DELETE FROM apex_audit_logs WHERE actor_id = ANY($1) OR resource_id = ANY($2)',
+        [createdUserIds.length ? createdUserIds : ['__none__'], auditResourceIds.length ? auditResourceIds : ['__none__']]
+      );
 
       evidence.dbSnapshots.postCleanupCounts = await getDbCounts(pgClient);
-      evidence.cleanup = { removedBookings: allBids, removedCourts: createdCourtIds, removedVenues: createdVenueIds, removedUsers: createdUserIds };
+      evidence.cleanup = { removedBookings: allBids, removedCourts: createdCourtIds, removedVenues: createdVenueIds, removedUsers: createdUserIds, removedOtpSessions: createdOtpSessionIds };
     } catch (cleanErr) {
       evidence.cleanupError = cleanErr.message;
     }
