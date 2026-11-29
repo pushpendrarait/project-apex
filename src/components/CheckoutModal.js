@@ -26,7 +26,7 @@ export class CheckoutModal {
     if (!modal) {
       modal = document.createElement('div');
       modal.id = 'apex-checkout-modal';
-      modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in';
+      modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123526]/45 backdrop-blur-sm animate-fade-in';
       document.body.appendChild(modal);
     }
 
@@ -61,104 +61,104 @@ export class CheckoutModal {
     const secs = String(this.remainingSeconds % 60).padStart(2, '0');
 
     modal.innerHTML = `
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden text-white space-y-6">
+      <div class="bg-white border border-[#DBE4DC] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden text-[#123526] space-y-6">
         
         <!-- Header & Lease Timer -->
-        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center justify-between pb-4 border-b border-[#CBD8CC]">
           <div>
-            <h3 class="text-xl font-black">Complete Booking</h3>
-            <p class="text-xs text-slate-400 mt-0.5">${court.name} • ${venue.name}</p>
+            <h3 class="text-xl font-extrabold text-[#123526]">Complete Booking</h3>
+            <p class="text-xs text-[#526759] mt-0.5">${court.name} • ${venue.name}</p>
           </div>
           <div class="text-right">
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Lock Hold</span>
-            <div id="lease-countdown-timer" class="text-lg font-mono font-black text-amber-400 flex items-center gap-1">
-              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-[10px] font-bold text-[#526759] uppercase tracking-wider block">Lock Hold</span>
+            <div id="lease-countdown-timer" class="text-base font-mono font-black bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] px-2.5 py-0.5 rounded-lg inline-flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
               ${mins}:${secs}
             </div>
           </div>
         </div>
 
         <!-- Slot Details Card -->
-        <div class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
-          <div class="flex justify-between text-slate-300">
-            <span>Date & Time:</span>
-            <strong class="text-emerald-400 font-mono">${date} @ ${slot} (1 Hour)</strong>
+        <div class="bg-[#F8FAF7] p-4 rounded-xl border border-[#DBE4DC] space-y-2 text-xs">
+          <div class="flex justify-between text-[#526759]">
+            <span>Date &amp; Time:</span>
+            <strong class="text-[#173E2D] font-mono">${date} @ ${slot} (1 Hour)</strong>
           </div>
-          <div class="flex justify-between text-slate-300">
+          <div class="flex justify-between text-[#526759]">
             <span>Location:</span>
-            <span>${venue.area}, ${venue.city}</span>
+            <span class="text-[#123526] font-medium">${venue.area}, ${venue.city}</span>
           </div>
-          <div class="flex justify-between text-slate-300">
+          <div class="flex justify-between text-[#526759]">
             <span>Player:</span>
-            <span>${UserService.getCurrentUser() ? UserService.getCurrentUser().displayName : 'Guest'} (${UserService.getCurrentUser() ? UserService.getCurrentUser().phone : 'Verified'})</span>
+            <span class="text-[#123526] font-medium">${UserService.getCurrentUser() ? UserService.getCurrentUser().displayName : 'Guest'} (${UserService.getCurrentUser() ? UserService.getCurrentUser().phone : 'Verified'})</span>
           </div>
         </div>
 
         <!-- Coupon Code Section -->
         <div class="space-y-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Apply Promo Code</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#526759]">Apply Promo Code</label>
           <div class="flex gap-2">
-            <input id="input-promo" type="text" placeholder="e.g. THANE50, APEX20, ODDHOUR35" value="${this.promoCode}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white uppercase font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-            <button id="btn-apply-promo" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition">
+            <input id="input-promo" type="text" placeholder="e.g. THANE50, APEX20, ODDHOUR35" value="${this.promoCode}" class="flex-1 bg-[#F8FAF7] border border-[#ADC0AF] rounded-lg px-4 py-2.5 text-xs text-[#183B29] uppercase font-mono focus:border-[#173E2D] focus:bg-white focus:outline-none" />
+            <button id="btn-apply-promo" class="px-4 py-2.5 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] border border-[#BCD2AA] text-xs font-bold text-[#153922] transition">
               Apply
             </button>
           </div>
           <div id="promo-feedback" class="text-[11px]">
-            ${this.pricing.promoError ? `<span class="text-red-400">⚠️ ${this.pricing.promoError}</span>` : ''}
-            ${this.pricing.promoCode ? `<span class="text-emerald-400 font-bold">✓ Promo '${this.pricing.promoCode}' applied! Saved ₹${this.pricing.promoDiscountAmount}</span>` : ''}
+            ${this.pricing.promoError ? `<span class="text-[#991B1B] font-semibold">⚠️ ${this.pricing.promoError}</span>` : ''}
+            ${this.pricing.promoCode ? `<span class="inline-block px-2 py-0.5 rounded bg-[#EAF4D2] border border-[#BCD2AA] text-[#173E2D] font-bold">✓ Promo '${this.pricing.promoCode}' applied! Saved ₹${this.pricing.promoDiscountAmount}</span>` : ''}
           </div>
         </div>
 
         <!-- Pricing Breakdown -->
-        <div class="space-y-2 pt-2 border-t border-slate-800 text-xs">
-          <div class="flex justify-between text-slate-400">
+        <div class="space-y-2 pt-3 border-t border-[#CBD8CC] text-xs">
+          <div class="flex justify-between text-[#526759]">
             <span>Base Hourly Rate:</span>
-            <span>₹${this.pricing.baseRate}</span>
+            <span class="text-[#123526] font-semibold">₹${this.pricing.baseRate}</span>
           </div>
           ${this.pricing.isOddHour ? `
-            <div class="flex justify-between text-amber-400 font-bold">
+            <div class="flex justify-between text-[#6B21A8] font-bold">
               <span>⚡ ${this.pricing.bandName} (-${this.pricing.discountPct}%):</span>
               <span>-₹${this.pricing.oddHourDiscountAmount}</span>
             </div>
           ` : ''}
           ${this.pricing.promoDiscountAmount > 0 ? `
-            <div class="flex justify-between text-emerald-400 font-bold">
+            <div class="flex justify-between text-[#173E2D] font-bold">
               <span>🎟️ Promo Discount:</span>
               <span>-₹${this.pricing.promoDiscountAmount}</span>
             </div>
           ` : ''}
-          <div class="flex justify-between text-slate-400">
+          <div class="flex justify-between text-[#526759]">
             <span>Platform Convenience Fee:</span>
-            <span>₹${this.pricing.convenienceFee}</span>
+            <span class="text-[#123526] font-semibold">₹${this.pricing.convenienceFee}</span>
           </div>
-          <div class="flex justify-between text-base font-black text-white pt-2 border-t border-slate-800">
+          <div class="flex justify-between text-base font-extrabold text-[#123526] pt-2 border-t border-[#CBD8CC]">
             <span>Total Payable:</span>
-            <span class="text-emerald-400 font-mono text-xl">₹${this.pricing.total}</span>
+            <span class="text-[#173E2D] font-mono text-xl">₹${this.pricing.total}</span>
           </div>
         </div>
 
         <!-- Payment Method Selection -->
         <div class="space-y-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Payment Option</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#526759]">Payment Option</label>
           <div class="grid grid-cols-3 gap-2">
-            <button data-method="UPI" class="pay-method-btn p-3 rounded-xl border text-xs font-bold text-center transition ${this.selectedMethod === 'UPI' ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">
+            <button data-method="UPI" class="pay-method-btn p-3 rounded-lg border text-xs font-bold text-center transition ${this.selectedMethod === 'UPI' ? 'bg-[#E8F2DC] border-[#173E2D] text-[#173E2D]' : 'bg-[#F8FAF7] border-[#DBE4DC] text-[#526759] hover:border-[#BCD2AA]'}">
               📲 UPI / QR
             </button>
-            <button data-method="Card" class="pay-method-btn p-3 rounded-xl border text-xs font-bold text-center transition ${this.selectedMethod === 'Card' ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">
+            <button data-method="Card" class="pay-method-btn p-3 rounded-lg border text-xs font-bold text-center transition ${this.selectedMethod === 'Card' ? 'bg-[#E8F2DC] border-[#173E2D] text-[#173E2D]' : 'bg-[#F8FAF7] border-[#DBE4DC] text-[#526759] hover:border-[#BCD2AA]'}">
               💳 Debit / Credit
             </button>
-            <button data-method="NetBanking" class="pay-method-btn p-3 rounded-xl border text-xs font-bold text-center transition ${this.selectedMethod === 'NetBanking' ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">
+            <button data-method="NetBanking" class="pay-method-btn p-3 rounded-lg border text-xs font-bold text-center transition ${this.selectedMethod === 'NetBanking' ? 'bg-[#E8F2DC] border-[#173E2D] text-[#173E2D]' : 'bg-[#F8FAF7] border-[#DBE4DC] text-[#526759] hover:border-[#BCD2AA]'}">
               🏦 Net Banking
             </button>
           </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex gap-3 pt-4 border-t border-slate-800">
-          <button id="btn-cancel-checkout" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">
-            Release Slot & Cancel
+        <div class="flex gap-3 pt-4 border-t border-[#CBD8CC]">
+          <button id="btn-cancel-checkout" class="flex-1 py-3 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] border border-[#BCD2AA] text-xs font-bold text-[#153922] transition">
+            Release Slot &amp; Cancel
           </button>
-          <button id="btn-pay-confirm" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/20 transition active:scale-95 flex items-center justify-center gap-2">
+          <button id="btn-pay-confirm" class="flex-1 py-3 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2">
             <span>Pay ₹${this.pricing.total}</span>
             <span>→</span>
           </button>
@@ -176,9 +176,9 @@ export class CheckoutModal {
       btn.addEventListener('click', (e) => {
         this.selectedMethod = e.currentTarget.getAttribute('data-method');
         modal.querySelectorAll('.pay-method-btn').forEach(b => {
-          b.className = 'pay-method-btn p-3 rounded-xl border text-xs font-bold text-center transition bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700';
+          b.className = 'pay-method-btn p-3 rounded-lg border text-xs font-bold text-center transition bg-[#F8FAF7] border-[#DBE4DC] text-[#526759] hover:border-[#BCD2AA]';
         });
-        e.currentTarget.className = 'pay-method-btn p-3 rounded-xl border text-xs font-bold text-center transition bg-emerald-500/20 border-emerald-500 text-emerald-400';
+        e.currentTarget.className = 'pay-method-btn p-3 rounded-lg border text-xs font-bold text-center transition bg-[#E8F2DC] border-[#173E2D] text-[#173E2D]';
       });
     });
 
@@ -253,7 +253,7 @@ export class CheckoutModal {
               contact: currentUser.phone
             },
             theme: {
-              color: '#10b981'
+              color: '#173E2D'
             },
             handler: async (response) => {
               btnPay.innerHTML = `<span class="animate-spin mr-2">⏳</span> Committing Atomic Booking...`;

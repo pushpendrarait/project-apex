@@ -37,11 +37,11 @@ export class SlotCalendar {
   render(container) {
     if (!this.selectedCourt) {
       container.innerHTML = `
-        <div class="bg-[#131B2E] border border-white/10 rounded-3xl p-8 text-center space-y-4">
+        <div class="bg-white border border-[#DBE4DC] rounded-2xl p-8 text-center space-y-4 shadow-sm">
           <div class="text-3xl">🏟️</div>
-          <h3 class="text-xl font-black text-white">${this.venue.name}</h3>
-          <p class="text-xs text-slate-400">No courts or turfs are configured for this facility yet.</p>
-          <button id="btn-back-venues" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">← Back to Venues</button>
+          <h3 class="text-xl font-extrabold text-[#123526]">${this.venue.name}</h3>
+          <p class="text-xs text-[#526759]">No courts or turfs are configured for this facility yet.</p>
+          <button id="btn-back-venues" class="px-4 py-2 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] border border-[#BCD2AA] text-xs font-bold text-[#153922]">← Back to Venues</button>
         </div>`;
       container.querySelector('#btn-back-venues')?.addEventListener('click', () => this.onBack && this.onBack());
       return;
@@ -51,182 +51,200 @@ export class SlotCalendar {
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in pb-28 md:pb-24">
         
-        <!-- 1. BACK NAVIGATION & VENUE BANNER (BookMyShow Showtime Header) -->
-        <div class="bg-[#131B2E] border border-white/10 rounded-3xl p-5 md:p-6 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-          <div class="flex items-center gap-4 z-10">
-            <button id="btn-back-venues" class="p-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/10 transition active:scale-95 flex items-center gap-1.5 text-xs font-bold">
+        <!-- 1. BACK NAVIGATION & EDITORIAL VENUE HEADER -->
+        <div class="bg-white border border-[#DBE4DC] rounded-[14px] p-5 md:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+          <div class="flex items-start sm:items-center gap-4 z-10">
+            <button id="btn-back-venues" class="p-2 px-3.5 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] border border-[#BCD2AA] transition active:scale-95 flex items-center gap-1.5 text-xs font-bold shrink-0">
               <span>←</span>
               <span>Back to Venues</span>
             </button>
             <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-xl md:text-2xl font-black text-white">${this.venue.name}</h2>
-                <span class="text-xs font-black text-amber-300 bg-slate-950/80 px-2 py-0.5 rounded-md border border-amber-500/30">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xl md:text-2xl font-extrabold text-[#123526] tracking-tight">${this.venue.name}</h2>
+                <span class="text-xs font-bold text-[#92400E] bg-[#FEF3C7] px-2 py-0.5 rounded-md border border-[#FDE68A]">
                   ★ ${this.venue.rating}
                 </span>
               </div>
-              <p class="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
+              <p class="text-xs text-[#526759] mt-0.5 flex items-center gap-1">
                 <span>📍</span> ${this.venue.address}
               </p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 z-10">
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#EAF4D2] text-[#173E2D] border border-[#BCD2AA] flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#448F48] animate-pulse"></span>
               ⚡ Live Dynamic Pricing Active
             </span>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/10 text-purple-300 border border-purple-500/30">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#F3E8FF] text-[#6B21A8] border border-[#D8B4FE]">
               Odd-Hour 35% OFF
             </span>
           </div>
         </div>
 
-        <!-- 2. COURT / PITCH SELECTION TABS -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-black uppercase tracking-wider text-slate-400">Select Pitch / Court</label>
-            <span class="text-xs text-slate-400">${this.courts.length} court${this.courts.length === 1 ? '' : 's'} available</span>
+        <!-- TWO-COLUMN EDITORIAL SPLIT (Venue Specs & Court Switcher | Date & Slot Matrix) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT PANEL: Court / Pitch Selection & Venue Booking Policy -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="bg-white border border-[#DBE4DC] rounded-[14px] p-4 md:p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-[#CBD8CC]/70 pb-2.5">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-[#123526]">Select Pitch / Court</label>
+                <span class="text-xs text-[#526759] font-semibold">${this.courts.length} court${this.courts.length === 1 ? '' : 's'} available</span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${this.courts.map(court => {
+                  const isSelected = this.selectedCourt.courtId === court.courtId;
+                  const sportIcon = court.sport === 'cricket' ? '🏏' : court.sport === 'football' ? '⚽' : court.sport === 'badminton' ? '🏸' : court.sport === 'pickleball' ? '🏓' : '🎯';
+                  return `
+                    <button data-court-id="${court.courtId}" class="court-tab w-full text-left p-4 rounded-xl border transition-all duration-150 relative ${isSelected ? 'bg-[#173E2D] border-[#173E2D] text-white shadow-md' : 'bg-[#F8FAF7] border-[#DBE4DC] text-[#123526] hover:border-[#BCD2AA] hover:bg-[#E8F2DC]/50'}">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-sm flex items-center gap-1.5">
+                          <span>${sportIcon}</span>
+                          <span>${court.name}</span>
+                        </span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase ${isSelected ? 'bg-[#D7F67A] text-[#123526]' : 'bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA]'}">${court.sport}</span>
+                      </div>
+                      <div class="text-xs mt-1 ${isSelected ? 'text-[#E8F2DC]' : 'text-[#526759]'}">${court.surface} • ${court.dimensions}</div>
+                      <div class="flex items-center justify-between mt-2.5 pt-2 border-t ${isSelected ? 'border-white/15' : 'border-[#CBD8CC]/70'}">
+                        <span class="text-xs font-bold ${isSelected ? 'text-white' : 'text-[#123526]'}">Base: ₹${court.baseHourlyRate}/hr</span>
+                        <span class="text-[11px] font-bold ${isSelected ? 'text-[#D7F67A]' : 'text-[#6B21A8]'}">Odd-Hour: ₹${Math.round(court.baseHourlyRate * 0.65)}/hr</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Booking Policy Box (Matching Reference Detail Card) -->
+            <div class="bg-[#F8FAF7] border border-[#DBE4DC] rounded-[14px] p-4 text-xs text-[#526759] space-y-2">
+              <div class="font-extrabold text-[#123526] uppercase tracking-wider text-[11px]">Fair Cancellation &amp; Hold Policy</div>
+              <p>Slots held for <strong class="text-[#123526]">5 minutes</strong> upon selection for seamless UPI checkout.</p>
+              <p>Full refund up to 6 hrs before kick-off; 50% refund between 2–6 hrs prior.</p>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            ${this.courts.map(court => {
-              const isSelected = this.selectedCourt.courtId === court.courtId;
-              const sportIcon = court.sport === 'cricket' ? '🏏' : court.sport === 'football' ? '⚽' : court.sport === 'badminton' ? '🏸' : court.sport === 'pickleball' ? '🏓' : '🎯';
-              return `
-                <button data-court-id="${court.courtId}" class="court-tab text-left p-4 rounded-2xl border transition-all duration-200 relative ${isSelected ? 'bg-emerald-500/15 border-emerald-500 text-white shadow-xl ring-2 ring-emerald-500/30' : 'bg-[#131B2E] border-white/10 text-slate-300 hover:border-slate-700 hover:bg-slate-800/80'}">
-                  <div class="flex items-center justify-between">
-                    <span class="font-black text-sm flex items-center gap-1.5">
-                      <span>${sportIcon}</span>
-                      <span>${court.name}</span>
-                    </span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900 border border-white/10 uppercase text-emerald-400">${court.sport}</span>
-                  </div>
-                  <div class="text-xs text-slate-400 mt-1">${court.surface} • ${court.dimensions}</div>
-                  <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/[0.06]">
-                    <span class="text-xs font-bold text-white">Base: ₹${court.baseHourlyRate}/hr</span>
-                    <span class="text-[11px] font-bold text-purple-400">Odd-Hour: ₹${Math.round(court.baseHourlyRate * 0.65)}/hr</span>
-                  </div>
+          <!-- RIGHT PANEL: Date Strip, Time-of-Day Bands, Legend & Slot Pills -->
+          <div class="lg:col-span-8 bg-white border border-[#DBE4DC] rounded-[14px] p-4 md:p-6 shadow-sm space-y-5">
+
+            <!-- DATE SELECTOR STRIP -->
+            <div class="space-y-2">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-[#526759]">Select Date</label>
+              <div class="flex gap-2.5 overflow-x-auto pb-1.5 scrollbar-none">
+                ${[0, 1, 2, 3, 4, 5, 6].map(offset => {
+                  const dateStr = this.getFormattedDate(offset);
+                  const d = new Date();
+                  d.setDate(d.getDate() + offset);
+                  const dayName = offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
+                  const dayNum = d.getDate();
+                  const monthName = d.toLocaleDateString('en-US', { month: 'short' });
+                  const isSelected = this.selectedDate === dateStr;
+
+                  return `
+                    <button data-date="${dateStr}" class="date-chip shrink-0 min-w-[88px] px-3.5 py-2.5 rounded-xl border text-center transition-all duration-150 ${isSelected ? 'bg-[#173E2D] text-white border-[#173E2D] font-extrabold shadow-sm' : 'bg-[#F8FAF7] border-[#DBE4DC] text-[#123526] hover:border-[#BCD2AA] hover:bg-[#E8F2DC]/60'}">
+                      <div class="text-[10px] uppercase font-bold tracking-wider ${isSelected ? 'text-[#D7F67A]' : 'text-[#526759]'}">${dayName}</div>
+                      <div class="text-sm font-black mt-0.5 leading-tight">${dayNum} ${monthName}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- TIME-OF-DAY TABS -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-[#526759]">Time-of-Day Filter</label>
+                <span class="text-[11px] text-[#6B21A8] font-bold">⚡ Odd-Hours automatically discounted</span>
+              </div>
+
+              <div class="flex flex-wrap gap-2 text-xs">
+                <button data-band="all" class="time-band-tab px-3 py-1.5 rounded-lg border font-bold transition ${this.selectedTimeBand === 'all' ? 'bg-[#173E2D] text-white border-[#173E2D] shadow-sm' : 'bg-[#F8FAF7] border-[#DBE4DC] text-[#153922] hover:bg-[#E4EEE2]'}">
+                  🕒 All Slots
                 </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <!-- 3. DATE SELECTOR STRIP (Next 7 Days, BookMyShow Style) -->
-        <div class="space-y-2">
-          <label class="block text-xs font-black uppercase tracking-wider text-slate-400">Select Date</label>
-          <div class="flex gap-2.5 overflow-x-auto pb-2 scrollbar-none">
-            ${[0, 1, 2, 3, 4, 5, 6].map(offset => {
-              const dateStr = this.getFormattedDate(offset);
-              const d = new Date();
-              d.setDate(d.getDate() + offset);
-              const dayName = offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
-              const dayNum = d.getDate();
-              const monthName = d.toLocaleDateString('en-US', { month: 'short' });
-              const isSelected = this.selectedDate === dateStr;
-
-              return `
-                <button data-date="${dateStr}" class="date-chip shrink-0 min-w-[90px] px-4 py-3 rounded-2xl border text-center transition-all duration-200 ${isSelected ? 'bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 border-emerald-400 font-black shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-400/40' : 'bg-[#131B2E] border-white/10 text-slate-300 hover:border-slate-700 hover:bg-slate-800'}">
-                  <div class="text-[10px] uppercase font-bold tracking-wider ${isSelected ? 'text-slate-900' : 'text-slate-400'}">${dayName}</div>
-                  <div class="text-base font-black mt-0.5 leading-tight">${dayNum} ${monthName}</div>
+                <button data-band="morning" class="time-band-tab px-3 py-1.5 rounded-lg border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'morning' ? 'bg-[#173E2D] text-white border-[#173E2D] shadow-sm' : 'bg-[#F8FAF7] border-[#DBE4DC] text-[#153922] hover:bg-[#E4EEE2]'}">
+                  <span>🌅 Morning</span>
+                  <span class="text-[10px] opacity-80 font-mono">(06:00 - 12:00)</span>
                 </button>
-              `;
-            }).join('')}
+                <button data-band="afternoon" class="time-band-tab px-3 py-1.5 rounded-lg border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'afternoon' ? 'bg-[#6B21A8] text-white border-[#6B21A8] shadow-sm' : 'bg-[#F3E8FF]/60 border-[#D8B4FE] text-[#6B21A8] hover:bg-[#F3E8FF]'}">
+                  <span>☀️ Afternoon</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80 text-[#6B21A8] font-bold">35% OFF</span>
+                </button>
+                <button data-band="evening" class="time-band-tab px-3 py-1.5 rounded-lg border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'evening' ? 'bg-[#991B1B] text-white border-[#991B1B] shadow-sm' : 'bg-[#FEE2E2]/60 border-[#FECACA] text-[#991B1B] hover:bg-[#FEE2E2]'}">
+                  <span>🌆 Prime Evening</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80 text-[#991B1B] font-bold">PEAK</span>
+                </button>
+                <button data-band="night" class="time-band-tab px-3 py-1.5 rounded-lg border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'night' ? 'bg-[#6B21A8] text-white border-[#6B21A8] shadow-sm' : 'bg-[#F3E8FF]/60 border-[#D8B4FE] text-[#6B21A8] hover:bg-[#F3E8FF]'}">
+                  <span>🌙 Night Owl</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80 text-[#6B21A8] font-bold">25% OFF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SLOT STATUS LEGEND -->
+            <div class="flex flex-wrap items-center gap-4 text-xs text-[#526759] bg-[#F8FAF7] p-3 rounded-xl border border-[#DBE4DC]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-white border border-[#173E2D]"></span>
+                <span>Available</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-[#F3E8FF] border border-[#D8B4FE]"></span>
+                <span>Odd-Hour (35% OFF)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-[#FEE2E2] border border-[#FECACA]"></span>
+                <span>Prime Peak</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-[#173E2D]"></span>
+                <span class="text-[#173E2D] font-bold">Selected</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-[#FEF3C7] border border-[#FDE68A]"></span>
+                <span>In Checkout</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-[#F3F4F6] border border-[#E5E7EB]"></span>
+                <span class="line-through text-[#9CA3AF]">Booked</span>
+              </div>
+            </div>
+
+            <!-- TIME SLOTS GRID -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-[#526759]">Select 1-Hour Time Slot</label>
+                <span class="text-xs text-[#526759]">Click any open slot to preview price</span>
+              </div>
+
+              <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                ${this.renderSlotsGrid()}
+              </div>
+            </div>
+
           </div>
         </div>
 
-        <!-- 4. BOOKMYSHOW SHOWTIME TIME-OF-DAY TABS -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-black uppercase tracking-wider text-slate-400">Time-of-Day Filter</label>
-            <span class="text-[11px] text-purple-400 font-bold">⚡ Odd-Hours automatically discounted</span>
-          </div>
-
-          <div class="flex flex-wrap gap-2 text-xs">
-            <button data-band="all" class="time-band-tab px-3.5 py-2 rounded-xl border font-bold transition ${this.selectedTimeBand === 'all' ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md' : 'bg-[#131B2E] border-white/10 text-slate-300 hover:bg-slate-800'}">
-              🕒 All Slots
-            </button>
-            <button data-band="morning" class="time-band-tab px-3.5 py-2 rounded-xl border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'morning' ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md' : 'bg-[#131B2E] border-white/10 text-slate-300 hover:bg-slate-800'}">
-              <span>🌅 Morning</span>
-              <span class="text-[10px] text-slate-400 font-mono">(06:00 - 12:00)</span>
-            </button>
-            <button data-band="afternoon" class="time-band-tab px-3.5 py-2 rounded-xl border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'afternoon' ? 'bg-purple-600 text-white border-purple-400 shadow-md shadow-purple-600/30' : 'bg-[#131B2E] border-white/10 text-slate-300 hover:bg-slate-800'}">
-              <span>☀️ Afternoon</span>
-              <span class="text-[10px] px-1.5 py-0.2 rounded bg-purple-500/30 text-purple-300 font-bold">35% OFF</span>
-            </button>
-            <button data-band="evening" class="time-band-tab px-3.5 py-2 rounded-xl border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'evening' ? 'bg-rose-600 text-white border-rose-400 shadow-md' : 'bg-[#131B2E] border-white/10 text-slate-300 hover:bg-slate-800'}">
-              <span>🌆 Prime Evening</span>
-              <span class="text-[10px] px-1.5 py-0.2 rounded bg-rose-500/30 text-rose-300 font-bold">PEAK</span>
-            </button>
-            <button data-band="night" class="time-band-tab px-3.5 py-2 rounded-xl border font-bold transition flex items-center gap-1.5 ${this.selectedTimeBand === 'night' ? 'bg-purple-600 text-white border-purple-400 shadow-md' : 'bg-[#131B2E] border-white/10 text-slate-300 hover:bg-slate-800'}">
-              <span>🌙 Night Owl</span>
-              <span class="text-[10px] px-1.5 py-0.2 rounded bg-purple-500/30 text-purple-300 font-bold">25% OFF</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 5. SLOT STATUS LEGEND (BookMyShow Showtime Legend) -->
-        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400 bg-[#131B2E] p-3 rounded-2xl border border-white/10">
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-md bg-slate-900 border border-emerald-500/60"></span>
-            <span>Available</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-md bg-purple-950 border border-purple-400"></span>
-            <span>Odd-Hour (35% OFF)</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-md bg-rose-950 border border-rose-500"></span>
-            <span>Prime Peak</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-md bg-emerald-500"></span>
-            <span class="text-emerald-400 font-bold">Selected</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-md bg-amber-500/40 border border-amber-500"></span>
-            <span>In Checkout</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-md bg-slate-900 border border-slate-800 opacity-50"></span>
-            <span class="line-through text-slate-500">Booked</span>
-          </div>
-        </div>
-
-        <!-- 6. TIME SLOTS GRID (BookMyShow Showtime Pills) -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-black uppercase tracking-wider text-slate-400">Select 1-Hour Time Slot</label>
-            <span class="text-xs text-slate-400">Click any open slot to preview price</span>
-          </div>
-
-          <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-            ${this.renderSlotsGrid()}
-          </div>
-        </div>
-
-        <!-- 7. STICKY BOTTOM CHECKOUT SUMMARY BAR (BookMyShow Style) -->
-        <div id="checkout-cta-bar" class="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-white/10 px-4 md:px-8 py-3.5 shadow-2xl">
+        <!-- STICKY BOTTOM CHECKOUT SUMMARY BAR -->
+        <div id="checkout-cta-bar" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D8E2DA] px-4 md:px-8 py-3.5 shadow-[0_-6px_24px_rgba(18,53,38,0.08)]">
           <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             
             <!-- Summary Info -->
-            <div id="selected-slot-summary" class="text-xs md:text-sm text-slate-300 w-full sm:w-auto">
+            <div id="selected-slot-summary" class="text-xs md:text-sm text-[#526759] w-full sm:w-auto">
               ${this.selectedSlot ? this.renderSlotSummary() : `
-                <div class="flex items-center gap-2 text-slate-400">
+                <div class="flex items-center gap-2.5 text-[#526759]">
                   <span class="text-xl">👆</span>
                   <div>
-                    <span class="font-bold text-white text-xs md:text-sm">No slot selected yet</span>
-                    <p class="text-[11px] text-slate-400">Pick a time slot above to calculate dynamic pricing and reserve.</p>
+                    <span class="font-bold text-[#123526] text-xs md:text-sm">No slot selected yet</span>
+                    <p class="text-[11px] text-[#526759]">Pick a time slot above to calculate dynamic pricing and reserve.</p>
                   </div>
                 </div>
               `}
             </div>
 
             <!-- Proceed Button -->
-            <button id="btn-lock-proceed" ${!this.selectedSlot ? 'disabled' : ''} class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs md:text-sm shadow-xl shadow-emerald-500/20 transition active:scale-95 flex items-center justify-center gap-2 shrink-0">
+            <button id="btn-lock-proceed" ${!this.selectedSlot ? 'disabled' : ''} class="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#173E2D] hover:bg-[#1E4E39] disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-xs md:text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 shrink-0">
               <span>🔒 Lock Slot & Proceed</span>
-              <span class="text-[10px] bg-slate-950/20 px-2 py-0.5 rounded font-mono font-bold">5-min Lease</span>
+              <span class="text-[10px] bg-[#D7F67A] text-[#123526] px-2 py-0.5 rounded font-mono font-bold">5-min Lease</span>
             </button>
 
           </div>
@@ -255,7 +273,7 @@ export class SlotCalendar {
 
     if (slots.length === 0) {
       return `
-        <div class="col-span-full py-10 text-center bg-[#131B2E] rounded-2xl border border-white/10 text-slate-400 text-xs">
+        <div class="col-span-full py-10 text-center bg-[#F8FAF7] rounded-xl border border-[#DBE4DC] text-[#526759] text-xs">
           No operating slots found for this time-of-day band. Try switching to "All Slots".
         </div>
       `;
@@ -266,33 +284,33 @@ export class SlotCalendar {
       const isBooked = slot.status === 'BOOKED';
       const isReserved = slot.status === 'RESERVED';
 
-      let slotClasses = "p-3.5 rounded-2xl border text-left transition-all duration-200 relative flex flex-col justify-between h-24 ";
+      let slotClasses = "p-3.5 rounded-xl border text-left transition-all duration-150 relative flex flex-col justify-between h-24 ";
 
       if (isSelected) {
-        slotClasses += "bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 border-emerald-300 ring-2 ring-emerald-400 shadow-xl shadow-emerald-500/30 scale-[1.02]";
+        slotClasses += "bg-[#173E2D] text-white border-[#173E2D] ring-2 ring-[#448F48]/40 shadow-md scale-[1.02]";
       } else if (isBooked) {
-        slotClasses += "bg-slate-900/30 border-slate-800 text-slate-600 cursor-not-allowed opacity-40";
+        slotClasses += "bg-[#F3F4F6] border-[#E5E7EB] text-[#9CA3AF] cursor-not-allowed opacity-80";
       } else if (isReserved) {
-        slotClasses += "bg-amber-950/30 border-amber-500/50 text-amber-300 cursor-not-allowed";
+        slotClasses += "bg-[#FEF3C7] border-[#FDE68A] text-[#92400E] cursor-not-allowed";
       } else if (slot.isOddHour) {
-        slotClasses += "bg-[#131B2E] hover:border-purple-400 border-purple-500/40 text-white shadow-md hover:shadow-purple-950/40";
+        slotClasses += "bg-[#F3E8FF]/60 hover:border-[#6B21A8] border-[#D8B4FE] text-[#123526] shadow-sm";
       } else if (slot.isPeak) {
-        slotClasses += "bg-[#131B2E] hover:border-rose-400 border-rose-500/40 text-white shadow-md";
+        slotClasses += "bg-[#FEE2E2]/50 hover:border-[#991B1B] border-[#FECACA] text-[#123526] shadow-sm";
       } else {
-        slotClasses += "bg-[#131B2E] hover:border-emerald-500/60 border-white/10 text-white shadow-md";
+        slotClasses += "bg-[#F8FAF7] hover:bg-white hover:border-[#173E2D] border-[#DBE4DC] text-[#123526] shadow-sm";
       }
 
       return `
         <button data-slot="${slot.slotTime}" ${isBooked || isReserved ? 'disabled' : ''} class="slot-cell ${slotClasses}">
           <div class="flex items-center justify-between w-full">
-            <span class="font-black text-sm ${isSelected ? 'text-slate-950' : 'text-white'}">${slot.slotTime}</span>
+            <span class="font-extrabold text-sm ${isSelected ? 'text-white' : isBooked ? 'text-[#9CA3AF]' : 'text-[#123526]'}">${slot.slotTime}</span>
             ${slot.isOddHour && !isBooked ? `
-              <span class="text-[9px] font-black px-1.5 py-0.5 rounded ${isSelected ? 'bg-slate-950 text-purple-300' : 'bg-purple-500/20 text-purple-300 border border-purple-500/40'}">
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${isSelected ? 'bg-[#D7F67A] text-[#123526]' : 'bg-[#F3E8FF] text-[#6B21A8] border border-[#D8B4FE]'}">
                 -${slot.discountPct}%
               </span>
             ` : ''}
             ${slot.isPeak && !isBooked ? `
-              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${isSelected ? 'bg-slate-950 text-white' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${isSelected ? 'bg-[#D7F67A] text-[#123526]' : 'bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA]'}">
                 PEAK
               </span>
             ` : ''}
@@ -300,16 +318,16 @@ export class SlotCalendar {
 
           <div class="w-full mt-auto">
             ${isBooked ? `
-              <span class="text-[10px] font-bold text-slate-500 block">Sold Out</span>
+              <span class="text-[10px] font-bold text-[#9CA3AF] block">Sold Out</span>
             ` : isReserved ? `
-              <span class="text-[10px] font-bold text-amber-400 block flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> In Checkout
+              <span class="text-[10px] font-bold text-[#92400E] block flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span> In Checkout
               </span>
             ` : `
               <div class="flex items-baseline justify-between">
-                <span class="text-xs font-black ${isSelected ? 'text-slate-950' : slot.isOddHour ? 'text-purple-300' : 'text-emerald-400'}">₹${slot.currentPrice}</span>
+                <span class="text-xs font-extrabold ${isSelected ? 'text-[#D7F67A]' : slot.isOddHour ? 'text-[#6B21A8]' : 'text-[#173E2D]'}">₹${slot.currentPrice}</span>
                 ${slot.isOddHour ? `
-                  <span class="text-[10px] line-through ${isSelected ? 'text-slate-800' : 'text-slate-500'}">₹${slot.basePrice}</span>
+                  <span class="text-[10px] line-through ${isSelected ? 'text-white/70' : 'text-[#526759]'}">₹${slot.basePrice}</span>
                 ` : ''}
               </div>
             `}
@@ -329,16 +347,16 @@ export class SlotCalendar {
     return `
       <div class="space-y-1">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-black text-white text-sm md:text-base">${this.selectedCourt.name}</span>
-          <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono font-bold border border-emerald-500/30">
+          <span class="font-extrabold text-[#123526] text-sm md:text-base">${this.selectedCourt.name}</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#E8F2DC] text-[#173E2D] font-mono font-bold border border-[#BCD2AA]">
             ${this.selectedDate} @ ${this.selectedSlot}
           </span>
         </div>
-        <div class="text-xs text-slate-400 flex flex-wrap items-center gap-3">
+        <div class="text-xs text-[#526759] flex flex-wrap items-center gap-3">
           <span>Base Rate: ₹${pricing.baseRate}</span>
-          ${pricing.isOddHour ? `<span class="text-purple-400 font-bold">⚡ Odd-Hour Discount: -₹${pricing.oddHourDiscountAmount} (${pricing.bandName})</span>` : ''}
-          ${pricing.isPeak ? `<span class="text-rose-400 font-bold">Peak Pricing Active</span>` : ''}
-          <span class="text-slate-300">Total: <strong class="text-emerald-400 font-black text-sm">₹${pricing.total}</strong></span>
+          ${pricing.isOddHour ? `<span class="text-[#6B21A8] font-bold">⚡ Odd-Hour Discount: -₹${pricing.oddHourDiscountAmount} (${pricing.bandName})</span>` : ''}
+          ${pricing.isPeak ? `<span class="text-[#991B1B] font-bold">Peak Pricing Active</span>` : ''}
+          <span class="text-[#123526]">Total: <strong class="text-[#173E2D] font-black text-sm">₹${pricing.total}</strong></span>
         </div>
       </div>
     `;

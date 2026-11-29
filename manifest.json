@@ -4,8 +4,8 @@
   "description": "Unified sports turf and court reservation platform for Thane & Mumbai",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#10b981",
+  "background_color": "#f5f7f3",
+  "theme_color": "#173e2d",
   "icons": [
     {
       "src": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=192&h=192&q=80",

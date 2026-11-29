@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-29T07:00:04.030Z",
+  "executedAt": "2026-11-29T08:01:53.604Z",
   "webUrl": "https://project-apex-pushp.web.app",
   "apiUrl": "https://project-apex-backend-fqe3.onrender.com/api/v1",
   "chromiumExecutable": "C:\\Users\\pushp\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
@@ -10,9 +10,9 @@
       "persona": "System",
       "tier": "Tier 2 + Tier 3",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:05.148Z",
+      "timestamp": "2026-11-29T08:01:54.845Z",
       "details": {
-        "warmLatencyMs": 195,
+        "warmLatencyMs": 234,
         "health": {
           "status": "UP",
           "service": "project-apex-backend",
@@ -23,7 +23,7 @@
           "usersCount": 5,
           "venuesCount": 5,
           "bookingsCount": 0,
-          "timestamp": 1795935605977
+          "timestamp": 1795939315678
         }
       }
     },
@@ -33,7 +33,7 @@
       "persona": "Admin",
       "tier": "Tier 3",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:06.101Z",
+      "timestamp": "2026-11-29T08:01:56.164Z",
       "details": {
         "apex_users": 5,
         "apex_venues": 5,
@@ -56,7 +56,7 @@
       "persona": "Guest",
       "tier": "Tier 1 -> Tier 2",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:06.194Z",
+      "timestamp": "2026-11-29T08:01:56.269Z",
       "details": {
         "status": 200,
         "allowOrigin": "https://project-apex-pushp.web.app"
@@ -68,7 +68,7 @@
       "persona": "Guest",
       "tier": "Tier 1",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:06.411Z",
+      "timestamp": "2026-11-29T08:01:56.931Z",
       "details": {
         "httpStatus": 200,
         "secretLeakDetected": false
@@ -80,7 +80,7 @@
       "persona": "Guest",
       "tier": "Tier 2 Security",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:06.615Z",
+      "timestamp": "2026-11-29T08:01:57.179Z",
       "details": {
         "guestMeStatus": 200,
         "guestMeData": null,
@@ -93,7 +93,7 @@
       "persona": "Guest",
       "tier": "Tier 1 UI",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:11.663Z",
+      "timestamp": "2026-11-29T08:02:01.437Z",
       "details": {}
     },
     {
@@ -102,12 +102,12 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:18.054Z",
+      "timestamp": "2026-11-29T08:02:06.609Z",
       "details": {
-        "ownerUid": "usr_qa_owner_kadam_9243",
+        "ownerUid": "usr_qa_owner_kadam_7788",
         "role": "venue_owner",
-        "venueId": "venue_qa_owner_kadam_993",
-        "venueName": "QA Thunder Arena 604030",
+        "venueId": "venue_qa_owner_kadam_488",
+        "venueName": "QA Thunder Arena 313604",
         "dbPricePaise": "120000"
       }
     },
@@ -117,9 +117,9 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:18.594Z",
+      "timestamp": "2026-11-29T08:02:07.127Z",
       "details": {
-        "name": "QA Thunder Arena Pro 604030",
+        "name": "QA Thunder Arena Pro 313604",
         "locality": "Hiranandani Estate",
         "min_slot_price_paise": "125000"
       }
@@ -130,10 +130,10 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:20.540Z",
+      "timestamp": "2026-11-29T08:02:08.760Z",
       "details": {
-        "venue_id": "venue_qa_temp_turf_vashi_604030_999",
-        "name": "QA Temp Turf Vashi 604030",
+        "venue_id": "venue_qa_temp_turf_vashi_313604_246",
+        "name": "QA Temp Turf Vashi 313604",
         "min_slot_price_paise": "95000"
       }
     },
@@ -143,9 +143,9 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:20.869Z",
+      "timestamp": "2026-11-29T08:02:09.278Z",
       "details": {
-        "deletedVenueId": "venue_qa_temp_turf_vashi_604030_999",
+        "deletedVenueId": "venue_qa_temp_turf_vashi_313604_246",
         "remainingRowsInNeon": 0
       }
     },
@@ -155,11 +155,11 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:21.926Z",
+      "timestamp": "2026-11-29T08:02:09.954Z",
       "details": {
-        "court_id": "court_qa_indoor_pickleball_604030_982",
-        "venue_id": "venue_qa_owner_kadam_993",
-        "name": "QA Indoor Pickleball 604030",
+        "court_id": "court_qa_indoor_pickleball_313604_339",
+        "venue_id": "venue_qa_owner_kadam_488",
+        "name": "QA Indoor Pickleball 313604",
         "sport": "pickleball",
         "capacity": 4,
         "base_hourly_rate_paise": "80000",
@@ -172,9 +172,9 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:22.383Z",
+      "timestamp": "2026-11-29T08:02:10.398Z",
       "details": {
-        "name": "QA Pro Pickleball 604030",
+        "name": "QA Pro Pickleball 313604",
         "base_hourly_rate_paise": "85000",
         "peak_hourly_rate_paise": "115000"
       }
@@ -185,9 +185,9 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:23.921Z",
+      "timestamp": "2026-11-29T08:02:11.525Z",
       "details": {
-        "deletedCourtId": "court_qa_delete_court_604030_122",
+        "deletedCourtId": "court_qa_delete_court_313604_694",
         "remainingInNeon": 0
       }
     },
@@ -197,17 +197,17 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:25.806Z",
+      "timestamp": "2026-11-29T08:02:12.423Z",
       "details": {
         "walkinRow": {
-          "booking_id": "walkin_5a7ac0e2",
-          "booking_code": "ARENA-WALKIN-D7ED",
-          "qr_pass_token": "APEX-PASS-ARENA-WALKIN-D7ED",
+          "booking_id": "walkin_cabffa32",
+          "booking_code": "ARENA-WALKIN-8C43",
+          "qr_pass_token": "APEX-PASS-ARENA-WALKIN-8C43",
           "final_payable_paise": "85000",
           "status": "CONFIRMED"
         },
         "walkinLock": {
-          "lock_id": "court_qa_indoor_pickleball_604030_982_2026-12-01_1600",
+          "lock_id": "court_qa_indoor_pickleball_313604_339_2026-12-01_1600",
           "status": "BOOKED"
         }
       }
@@ -218,10 +218,10 @@
       "persona": "Facility Owner",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:27.852Z",
+      "timestamp": "2026-11-29T08:02:14.085Z",
       "details": {
         "status": "CHECKED_IN",
-        "checked_in_at": "1795935626988"
+        "checked_in_at": "1795939333489"
       }
     },
     {
@@ -230,9 +230,9 @@
       "persona": "Player",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:33.856Z",
+      "timestamp": "2026-11-29T08:02:19.540Z",
       "details": {
-        "uid": "usr_qa_player_one_3324",
+        "uid": "usr_qa_player_one_8825",
         "role": "player",
         "loyaltyPoints": 100
       }
@@ -243,7 +243,7 @@
       "persona": "Player",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:34.261Z",
+      "timestamp": "2026-11-29T08:02:19.910Z",
       "details": {
         "full_name": "QA Player Updated",
         "city": "Mumbai"
@@ -255,10 +255,10 @@
       "persona": "Player",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:38.767Z",
+      "timestamp": "2026-11-29T08:02:24.138Z",
       "details": {
-        "bookingId": "bk_890c7f846a",
-        "bookingCode": "ARENA-E26E1",
+        "bookingId": "bk_61e1ca8729",
+        "bookingCode": "ARENA-D7D1C",
         "lockStatus": "BOOKED",
         "finalPayablePaise": "85000"
       }
@@ -269,7 +269,7 @@
       "persona": "Player",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:39.943Z",
+      "timestamp": "2026-11-29T08:02:25.222Z",
       "details": {
         "slotsJson": "[{\"startTime\":\"15:00\",\"endTime\":\"16:00\",\"unitPricePaise\":85000}]",
         "oldSlotLockCount": 0,
@@ -285,7 +285,7 @@
       "persona": "Player 2",
       "tier": "Tier 2 RBAC & ACID",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:40.617Z",
+      "timestamp": "2026-11-29T08:02:25.969Z",
       "details": {
         "doubleBookStatus": 409,
         "idorStatus": 403,
@@ -298,7 +298,7 @@
       "persona": "Player",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:41.341Z",
+      "timestamp": "2026-11-29T08:02:26.540Z",
       "details": {
         "cancelledDb": {
           "status": "CANCELLED_BY_USER",
@@ -315,9 +315,9 @@
       "persona": "Player",
       "tier": "UI + API + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:41.634Z",
+      "timestamp": "2026-11-29T08:02:26.886Z",
       "details": {
-        "deletedBookingId": "bk_890c7f846a",
+        "deletedBookingId": "bk_61e1ca8729",
         "remainingInNeon": 0
       }
     },
@@ -327,7 +327,7 @@
       "persona": "Player",
       "tier": "UI + API",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:46.108Z",
+      "timestamp": "2026-11-29T08:02:31.254Z",
       "details": {}
     },
     {
@@ -336,9 +336,9 @@
       "persona": "Player",
       "tier": "Tier 2 Pricing",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:46.350Z",
+      "timestamp": "2026-11-29T08:02:31.392Z",
       "details": {
-        "resourceId": "court_qa_indoor_pickleball_604030_982",
+        "resourceId": "court_qa_indoor_pickleball_313604_339",
         "bookingDate": "2026-12-02",
         "itemizedSlots": [
           {
@@ -367,11 +367,11 @@
       "persona": "Guest",
       "tier": "Tier 2 + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:47.559Z",
+      "timestamp": "2026-11-29T08:02:32.210Z",
       "details": {
         "fourthAttemptStatus": 400,
         "otpSessionDb": {
-          "session_id": "otp_reg_1795935647380_9a4d09",
+          "session_id": "otp_reg_1795939352354_9216cc",
           "attempts_remaining": 0,
           "verified": false
         }
@@ -383,7 +383,7 @@
       "persona": "Webhook",
       "tier": "Tier 2 + Neon",
       "status": "PASS",
-      "timestamp": "2026-11-29T07:00:48.148Z",
+      "timestamp": "2026-11-29T08:02:32.706Z",
       "details": {
         "badSigStatus": 400,
         "wh1Status": 200,
@@ -395,47 +395,47 @@
   "screenshots": [
     {
       "filename": "01_landing_explore.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\01_landing_explore.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\01_landing_explore.png",
       "caption": "Live Firebase UI connected to Render + Neon PostgreSQL"
     },
     {
       "filename": "02_owner_registered_portal.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\02_owner_registered_portal.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\02_owner_registered_portal.png",
       "caption": "Facility Owner registered via UI & Partner Portal loaded"
     },
     {
       "filename": "03_owner_courts_created.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\03_owner_courts_created.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\03_owner_courts_created.png",
       "caption": "Owner court/facility created and rendered in Partner Portal"
     },
     {
       "filename": "04_owner_walkin_and_gate.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\04_owner_walkin_and_gate.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\04_owner_walkin_and_gate.png",
       "caption": "Walk-in ledger + Gate QR check-in verified & duplicate blocked"
     },
     {
       "filename": "05_player_portal_registered.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\05_player_portal_registered.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\05_player_portal_registered.png",
       "caption": "Player registered via UI with 100 welcome loyalty points"
     },
     {
       "filename": "06_booking_qr_confirmation.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\06_booking_qr_confirmation.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\06_booking_qr_confirmation.png",
       "caption": "Online Booking confirmed via Render+Neon & QR Pass rendered"
     },
     {
       "filename": "07_player_bookings_and_actions.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\07_player_bookings_and_actions.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\07_player_bookings_and_actions.png",
       "caption": "Player Portal listing CONFIRMED booking with Reschedule/Cancel/Delete actions"
     },
     {
       "filename": "08_player_booking_cancelled.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\08_player_booking_cancelled.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\08_player_booking_cancelled.png",
       "caption": "Player booking cancelled via UI with Tier 1 refund (minus ₹50 fee)"
     },
     {
       "filename": "09_player_password_login_verified.png",
-      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\09_player_password_login_verified.png",
+      "path": "C:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\09_player_password_login_verified.png",
       "caption": "Wrong password blocked & valid password login restored session cleanly"
     }
   ],
@@ -555,21 +555,21 @@
   },
   "cleanup": {
     "removedBookings": [
-      "walkin_5a7ac0e2"
+      "walkin_cabffa32"
     ],
     "removedCourts": [
-      "court_qa_indoor_pickleball_604030_982"
+      "court_qa_indoor_pickleball_313604_339"
     ],
     "removedVenues": [
-      "venue_qa_owner_kadam_993"
+      "venue_qa_owner_kadam_488"
     ],
     "removedUsers": [
-      "usr_qa_owner_kadam_9243",
-      "usr_qa_player_one_3324",
-      "usr_qa_player_two_9626"
+      "usr_qa_owner_kadam_7788",
+      "usr_qa_player_one_8825",
+      "usr_qa_player_two_6693"
     ],
     "removedOtpSessions": [
-      "otp_reg_1795935647380_9a4d09"
+      "otp_reg_1795939352354_9216cc"
     ]
   },
   "summary": {

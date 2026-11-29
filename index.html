@@ -1,42 +1,55 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Project Apex | Unified Sports Facility Booking Platform</title>
-  <meta name="description" content="Instant multi-tenant sports turf, court and pitch booking platform for Thane, Mumbai, and Navi Mumbai. BookMyShow & Snabbit inspired sports booking experience with dynamic odd-hour discounts.">
+  <meta name="description" content="Instant multi-tenant sports turf, court and pitch booking platform for Thane, Mumbai, and Navi Mumbai with dynamic odd-hour discounts.">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#10b981">
+  <meta name="theme-color" content="#173e2d">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
             brand: {
-              DEFAULT: '#10b981',
-              dark: '#059669',
-              light: '#34d399'
+              DEFAULT: '#173E2D',
+              dark: '#123526',
+              light: '#448F48'
+            },
+            pitch: {
+              DEFAULT: '#173E2D',
+              hover: '#1E4E39',
+              ink: '#123526',
+              muted: '#526759',
+              lime: '#D7F67A'
+            },
+            canvas: {
+              DEFAULT: '#F5F7F3',
+              subtle: '#F8FAF7',
+              sage: '#E4EEE2',
+              pill: '#E8F2DC',
+              notice: '#EAF4D2'
             },
             bms: {
-              DEFAULT: '#F84464',
-              hover: '#E03050',
-              dark: '#C42040'
+              DEFAULT: '#173E2D',
+              hover: '#1E4E39',
+              dark: '#123526'
             },
             turf: {
-              DEFAULT: '#00D26A',
-              light: '#10B981',
-              dark: '#059669'
+              DEFAULT: '#173E2D',
+              light: '#448F48',
+              dark: '#123526'
             },
             midnight: {
-              950: '#090D16',
-              900: '#0F172A',
-              850: '#131B2E',
-              800: '#1E293B',
-              700: '#334155'
+              950: '#F5F7F3',
+              900: '#FFFFFF',
+              850: '#F8FAF7',
+              800: '#E4EEE2',
+              700: '#DBE4DC'
             }
           }
         }
@@ -47,30 +60,55 @@
   <!-- Google Plus Jakarta Sans Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Razorpay Standard Checkout SDK -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <style>
+    :root {
+      --color-canvas: #F5F7F3;
+      --color-surface: #FFFFFF;
+      --color-surface-subtle: #F8FAF7;
+      --color-ink-primary: #123526;
+      --color-ink-muted: #526759;
+      --color-input-ink: #183B29;
+      --color-pitch-primary: #173E2D;
+      --color-pitch-hover: #1E4E39;
+      --color-lime-accent: #D7F67A;
+      --color-btn-light: #E4EEE2;
+      --color-pill-chip: #E8F2DC;
+      --color-border-card: #DBE4DC;
+      --color-border-header: #D8E2DA;
+      --color-border-input: #ADC0AF;
+      --color-border-divider: #CBD8CC;
+      --color-notice-bg: #EAF4D2;
+      --color-notice-border: #BCD2AA;
+    }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
-      background-color: #090D16;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(248, 68, 100, 0.05) 0px, transparent 50%),
-        radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
-      background-attachment: fixed;
+      background-color: var(--color-canvas);
+      color: var(--color-ink-primary);
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #448F48;
+      outline-offset: 2px;
+    }
+    .apex-hero-stripes {
+      background: repeating-linear-gradient(115deg, #173F2C 0 8%, #193F2E 8% 16%);
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    /* Hide scrollbars for slick mobile strips */
     .scrollbar-none::-webkit-scrollbar {
       display: none;
     }
@@ -79,124 +117,121 @@
       scrollbar-width: none;
     }
     .glow-turf {
-      box-shadow: 0 0 25px -4px rgba(0, 210, 106, 0.35);
+      box-shadow: 0 4px 16px rgba(23, 62, 45, 0.14);
     }
     .glow-bms {
-      box-shadow: 0 0 25px -4px rgba(248, 68, 100, 0.35);
+      box-shadow: 0 4px 14px rgba(18, 53, 38, 0.10);
     }
     .glow-purple {
-      box-shadow: 0 0 25px -4px rgba(168, 85, 247, 0.35);
+      box-shadow: 0 4px 14px rgba(107, 33, 168, 0.10);
     }
     .glass-card {
-      background: rgba(19, 27, 46, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #FFFFFF;
+      border: 1px solid var(--color-border-card);
+      box-shadow: 0 2px 10px rgba(18, 53, 38, 0.04);
     }
     .glass-header {
-      background: rgba(9, 13, 22, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
   </style>
 </head>
-<body class="bg-[#090D16] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-slate-950">
+<body class="bg-[#F5F7F3] text-[#123526] min-h-screen flex flex-col antialiased selection:bg-[#D7F67A] selection:text-[#123526]">
 
-  <!-- Top App Navigation (BookMyShow + Snabbit Header) -->
-  <header class="sticky top-0 z-40 glass-header border-b border-white/[0.08]">
+  <!-- Top App Navigation (Editorial Botanical Alabaster Header) -->
+  <header class="sticky top-0 z-40 glass-header border-b border-[#D8E2DA] shadow-[0_1px_3px_rgba(18,53,38,0.04)]">
     <!-- Tier 1: Brand Logo, Location Selector, Omni Search & User Controls -->
     <div class="max-w-7xl mx-auto px-4 md:px-8 py-3">
-      <div class="flex items-center justify-between gap-3 md:gap-6">
+      <div class="flex items-center justify-between gap-3 md:gap-5">
         
-        <!-- Left: Brand Logo & BookMyShow-style City / Location Selector -->
-        <div class="flex items-center gap-3 lg:gap-5 shrink-0">
+        <!-- Left: Brand Logo & City / Location Selector -->
+        <div class="flex items-center gap-3 lg:gap-4 shrink-0">
           <!-- Brand Logo -->
           <div id="nav-brand" class="flex items-center gap-2.5 cursor-pointer group">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-[#F84464] p-0.5 shadow-lg shadow-emerald-500/20 group-hover:shadow-emerald-500/40 transition flex items-center justify-center">
-              <div class="w-full h-full bg-[#090D16] rounded-[14px] flex items-center justify-center font-black text-emerald-400 text-lg group-hover:scale-105 transition-transform">
-                ⚡
-              </div>
+            <div class="w-9 h-9 rounded-xl bg-[#173E2D] text-[#D7F67A] shadow-sm flex items-center justify-center font-black text-base group-hover:bg-[#1E4E39] transition">
+              ⚡
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-xl font-black tracking-tight text-white group-hover:text-emerald-400 transition">APEX</span>
-                <span class="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">SPORTS</span>
+                <span class="text-lg font-extrabold tracking-tight text-[#173E2D] group-hover:text-[#1E4E39] transition">APEX</span>
+                <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#E8F2DC] text-[#123526] border border-[#BCD2AA]">SPORTS</span>
               </div>
-              <span class="text-[10px] text-slate-400 font-medium hidden sm:block tracking-wide">Thane • Mumbai • Navi Mumbai</span>
+              <span class="text-[10px] text-[#526759] font-medium hidden sm:block tracking-wide">Thane • Mumbai • Navi Mumbai</span>
             </div>
           </div>
 
-          <!-- BookMyShow Style Location Selector Button & Dropdown -->
+          <!-- Location Selector Button & Dropdown -->
           <div class="relative">
-            <button id="btn-location-selector" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 text-xs font-bold transition text-slate-200 hover:text-white" title="Change Location">
-              <span class="text-emerald-400">📍</span>
+            <button id="btn-location-selector" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAF7] hover:bg-[#E4EEE2] border border-[#DBE4DC] text-xs font-bold transition text-[#123526]" title="Change Location">
+              <span class="text-[#173E2D]">📍</span>
               <span id="current-location-label" class="font-bold">Thane</span>
-              <span class="text-[10px] text-slate-400">▾</span>
+              <span class="text-[10px] text-[#526759]">▾</span>
             </button>
 
             <!-- Location Dropdown Flyout -->
-            <div id="location-dropdown-flyout" class="hidden absolute top-full mt-2 left-0 w-72 rounded-2xl bg-slate-900 border border-white/10 shadow-2xl p-3 z-50 animate-fade-in">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-2 border-b border-slate-800">
+            <div id="location-dropdown-flyout" class="hidden absolute top-full mt-2 left-0 w-72 rounded-xl bg-white border border-[#DBE4DC] shadow-xl p-3 z-50 animate-fade-in">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#526759] px-2 pb-2 border-b border-[#CBD8CC]">
                 Select Your Region
               </div>
               <div class="mt-2 space-y-1">
-                <button data-city="all" class="loc-option w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-slate-800 font-bold text-slate-300 hover:text-white flex items-center justify-between">
+                <button data-city="all" class="loc-option w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[#F8FAF7] font-bold text-[#123526] flex items-center justify-between">
                   <span>🌐 All Cities (Thane & Mumbai)</span>
-                  <span class="text-[10px] text-emerald-400">12 Turfs</span>
+                  <span class="text-[10px] text-[#173E2D] font-bold">12 Turfs</span>
                 </button>
-                <button data-city="thane" class="loc-option w-full text-left px-3 py-2 rounded-xl text-xs bg-emerald-500/10 border border-emerald-500/30 font-bold text-emerald-400 flex items-center justify-between">
+                <button data-city="thane" class="loc-option w-full text-left px-3 py-2 rounded-lg text-xs bg-[#E8F2DC] border border-[#BCD2AA] font-bold text-[#173E2D] flex items-center justify-between">
                   <span>📍 Thane (Ghodbunder, Majiwada)</span>
-                  <span class="text-[10px] text-emerald-400">5 Turfs</span>
+                  <span class="text-[10px] text-[#173E2D] font-bold">5 Turfs</span>
                 </button>
-                <button data-city="mumbai" class="loc-option w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-slate-800 font-bold text-slate-300 hover:text-white flex items-center justify-between">
+                <button data-city="mumbai" class="loc-option w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[#F8FAF7] font-bold text-[#123526] flex items-center justify-between">
                   <span>📍 Mumbai (Bandra, Powai, BKC)</span>
-                  <span class="text-[10px] text-slate-400">5 Turfs</span>
+                  <span class="text-[10px] text-[#526759]">5 Turfs</span>
                 </button>
-                <button data-city="navi mumbai" class="loc-option w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-slate-800 font-bold text-slate-300 hover:text-white flex items-center justify-between">
+                <button data-city="navi mumbai" class="loc-option w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[#F8FAF7] font-bold text-[#123526] flex items-center justify-between">
                   <span>📍 Navi Mumbai (Vashi, Nerul)</span>
-                  <span class="text-[10px] text-slate-400">2 Turfs</span>
+                  <span class="text-[10px] text-[#526759]">2 Turfs</span>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Center: Global Omni-Search Bar (BookMyShow Style) -->
+        <!-- Center: Global Omni-Search Bar -->
         <div class="flex-1 max-w-xl hidden md:block">
           <div class="relative">
-            <input id="header-omni-search" type="text" placeholder="Search turfs, box cricket, football, areas (Bandra, Ghodbunder)..." class="w-full bg-slate-900/90 hover:bg-slate-900 border border-white/10 hover:border-emerald-500/50 focus:border-emerald-500 text-white placeholder-slate-400 rounded-2xl pl-10 pr-12 py-2 text-xs focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition shadow-inner" />
-            <span class="absolute left-3.5 top-2.5 text-slate-400 text-xs">🔍</span>
-            <span class="absolute right-3 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400 border border-slate-700">/</span>
+            <input id="header-omni-search" type="text" placeholder="Search turfs, cricket, areas..." class="w-full bg-[#F8FAF7] hover:bg-white focus:bg-white border border-[#ADC0AF] focus:border-[#173E2D] text-[#183B29] placeholder-[#526759] rounded-xl pl-9 pr-10 py-2 text-xs focus:ring-2 focus:ring-[#448F48]/25 focus:outline-none transition" />
+            <span class="absolute left-3 top-2.5 text-[#526759] text-xs">🔍</span>
+            <span class="absolute right-2.5 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">/</span>
           </div>
         </div>
 
         <!-- Right: Actions, Workflows, List Turf & User Switcher -->
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-header-scenarios" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition active:scale-95" title="Launch Interactive Workflow Demonstrator">
+          <button id="btn-header-scenarios" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] border border-[#BCD2AA] text-xs font-bold transition active:scale-95" title="Launch Interactive Workflow Demonstrator">
             <span>⚡ Workflows</span>
           </button>
 
-          <button id="btn-header-auth" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 text-xs font-black shadow-md shadow-emerald-500/20 transition active:scale-95">
+          <button id="btn-header-auth" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white text-xs font-bold shadow-sm transition active:scale-95">
             <span>🔑 Login / Register</span>
           </button>
 
-          <button id="btn-header-add-venue" class="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition">
+          <button id="btn-header-add-venue" class="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#E8F2DC] hover:bg-[#d9ebc5] text-[#123526] border border-[#BCD2AA] text-xs font-bold transition">
             <span>+ List Venue</span>
           </button>
 
           <!-- 3-Tier Architecture & Render Middleware Status Indicator -->
-          <button id="btn-header-backend" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-[11px] font-mono text-slate-300 transition" title="3-Tier Live Architecture: Firebase Hosting → Render Java API → Neon PostgreSQL">
-            <span id="header-backend-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <button id="btn-header-backend" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F8FAF7] hover:bg-[#E4EEE2] border border-[#DBE4DC] text-[11px] font-mono text-[#123526] transition" title="3-Tier Live Architecture: Firebase Hosting → Render Java API → Neon PostgreSQL">
+            <span id="header-backend-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
             <span id="header-backend-label">3-Tier API</span>
           </button>
 
-          <button id="btn-quick-player" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xs transition" title="Account / Profile">
-            <div id="header-user-avatar" class="w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 font-black text-[11px] flex items-center justify-center">
+          <button id="btn-quick-player" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#F8FAF7] hover:bg-[#E4EEE2] border border-[#DBE4DC] text-xs transition" title="Account / Profile">
+            <div id="header-user-avatar" class="w-6 h-6 rounded-md bg-[#E4EEE2] border border-[#DBE4DC] text-[#153922] font-bold text-[11px] flex items-center justify-center">
               👤
             </div>
-            <span id="header-user-name" class="font-bold text-white text-xs hidden lg:inline">Guest</span>
-            <span id="header-user-role" class="text-[9px] uppercase px-1.5 py-0.2 rounded font-mono bg-slate-800 text-slate-400 hidden xl:inline">Guest</span>
-            <span class="text-[10px] text-slate-400">▾</span>
+            <span id="header-user-name" class="font-bold text-[#123526] text-xs hidden lg:inline">Guest</span>
+            <span id="header-user-role" class="text-[9px] uppercase px-1.5 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC] hidden xl:inline">Guest</span>
+            <span class="text-[10px] text-[#526759]">▾</span>
           </button>
         </div>
 
@@ -204,34 +239,34 @@
     </div>
 
     <!-- Tier 2: Sub-Navigation Ribbon (Tabs & Quick Neighborhoods) -->
-    <div class="border-t border-white/[0.06] bg-slate-950/60 px-4 md:px-8 py-2">
+    <div class="border-t border-[#E6ECE5] bg-[#F8FAF7] px-4 md:px-8 py-2">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 overflow-x-auto scrollbar-none">
         
         <!-- Navigation Tabs (Desktop) -->
-        <nav class="flex items-center gap-1 shrink-0">
-          <button id="tab-explore" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-emerald-500 text-slate-950 shadow-md">
+        <nav class="flex items-center gap-1.5 shrink-0">
+          <button id="tab-explore" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#173E2D] text-white shadow-sm">
             🏟️ Explore Venues
           </button>
-          <button id="tab-bookings" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          <button id="tab-bookings" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#E4EEE2] text-[#153922] hover:bg-[#d5e5d2]">
             🎟️ My Passes
           </button>
-          <button id="tab-partner" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          <button id="tab-partner" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#E4EEE2] text-[#153922] hover:bg-[#d5e5d2]">
             🏢 Partner Portal
           </button>
-          <button id="tab-admin" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
+          <button id="tab-admin" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#E4EEE2] text-[#153922] hover:bg-[#d5e5d2] flex items-center gap-1.5">
             <span>⚙️ Telemetry</span>
           </button>
         </nav>
 
-        <!-- Micro-Neighborhood Quick Chips (BookMyShow / Snabbit Style) -->
-        <div class="hidden md:flex items-center gap-1.5 text-[11px] shrink-0 text-slate-400">
-          <span class="text-slate-500 font-semibold mr-1">Trending Areas:</span>
-          <button data-area="Ghodbunder" class="header-area-chip px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 border border-white/5 transition">📍 Ghodbunder Rd</button>
-          <button data-area="Majiwada" class="header-area-chip px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 border border-white/5 transition">📍 Majiwada</button>
-          <button data-area="Bandra" class="header-area-chip px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 border border-white/5 transition">📍 Bandra West</button>
-          <button data-area="Powai" class="header-area-chip px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 border border-white/5 transition">📍 Powai</button>
-          <button data-area="BKC" class="header-area-chip px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 border border-white/5 transition">📍 BKC</button>
-          <button data-area="Vashi" class="header-area-chip px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 hover:text-emerald-400 border border-white/5 transition">📍 Vashi</button>
+        <!-- Micro-Neighborhood Quick Chips -->
+        <div class="hidden md:flex items-center gap-1.5 text-[11px] shrink-0 text-[#526759]">
+          <span class="text-[#526759] font-semibold mr-1">Trending Areas:</span>
+          <button data-area="Ghodbunder" class="header-area-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#E8F2DC] text-[#526759] hover:text-[#123526] border border-[#DBE4DC] font-medium transition">📍 Ghodbunder Rd</button>
+          <button data-area="Majiwada" class="header-area-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#E8F2DC] text-[#526759] hover:text-[#123526] border border-[#DBE4DC] font-medium transition">📍 Majiwada</button>
+          <button data-area="Bandra" class="header-area-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#E8F2DC] text-[#526759] hover:text-[#123526] border border-[#DBE4DC] font-medium transition">📍 Bandra West</button>
+          <button data-area="Powai" class="header-area-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#E8F2DC] text-[#526759] hover:text-[#123526] border border-[#DBE4DC] font-medium transition">📍 Powai</button>
+          <button data-area="BKC" class="header-area-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#E8F2DC] text-[#526759] hover:text-[#123526] border border-[#DBE4DC] font-medium transition">📍 BKC</button>
+          <button data-area="Vashi" class="header-area-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#E8F2DC] text-[#526759] hover:text-[#123526] border border-[#DBE4DC] font-medium transition">📍 Vashi</button>
         </div>
 
       </div>
@@ -239,48 +274,48 @@
   </header>
 
   <!-- Main View Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 pb-24 md:pb-12">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 pt-4 md:pt-6 pb-24 md:pb-12">
     <div id="app-root">
       <!-- Injected by application controller -->
     </div>
   </main>
 
-  <!-- Bottom Mobile Navigation Bar (Snabbit / BookMyShow Style) -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-4 py-2 flex items-center justify-around text-[10px] font-bold">
-    <button id="mobile-tab-explore" class="flex flex-col items-center gap-1 text-emerald-400">
+  <!-- Bottom Mobile Navigation Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#D8E2DA] shadow-[0_-2px_10px_rgba(18,53,38,0.06)] px-4 py-2 flex items-center justify-around text-[10px] font-bold">
+    <button id="mobile-tab-explore" class="flex flex-col items-center gap-1 text-[#173E2D] font-bold">
       <span class="text-lg">🏟️</span>
       <span>Explore</span>
     </button>
-    <button id="mobile-tab-bookings" class="flex flex-col items-center gap-1 text-slate-400">
+    <button id="mobile-tab-bookings" class="flex flex-col items-center gap-1 text-[#526759]">
       <span class="text-lg">🎟️</span>
       <span>My Passes</span>
     </button>
-    <button id="mobile-tab-partner" class="flex flex-col items-center gap-1 text-slate-400">
+    <button id="mobile-tab-partner" class="flex flex-col items-center gap-1 text-[#526759]">
       <span class="text-lg">🏢</span>
       <span>Partner</span>
     </button>
-    <button id="mobile-tab-admin" class="flex flex-col items-center gap-1 text-slate-400">
+    <button id="mobile-tab-admin" class="flex flex-col items-center gap-1 text-[#526759]">
       <span class="text-lg">⚙️</span>
       <span>Telemetry</span>
     </button>
   </div>
 
   <!-- Footer -->
-  <footer class="bg-slate-950/80 border-t border-slate-900 py-8 px-4 text-xs text-slate-500">
+  <footer class="bg-white border-t border-[#CBD8CC] py-8 px-4 text-xs text-[#526759]">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="space-y-1 text-center md:text-left">
-        <div class="font-bold text-slate-300 flex items-center justify-center md:justify-start gap-2">
+        <div class="font-bold text-[#123526] flex items-center justify-center md:justify-start gap-2">
           <span>Project Apex</span>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">BookMyShow & Snabbit Look & Feel</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA]">All venue times in IST</span>
         </div>
-        <p>Targeting Thane, Mumbai, and Navi Mumbai urban athletic communities. 100% Firebase Spark Free Tier compliant.</p>
+        <p>Targeting Thane, Mumbai, and Navi Mumbai urban athletic communities. Clean editorial turf &amp; court booking experience.</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
-        <button id="footer-link-tos" class="hover:text-emerald-400 transition">Terms of Service</button>
+        <button id="footer-link-tos" class="hover:text-[#173E2D] font-medium transition">Terms of Service</button>
         <span>•</span>
-        <button id="footer-link-privacy" class="hover:text-emerald-400 transition">Privacy Policy (DPDP)</button>
+        <button id="footer-link-privacy" class="hover:text-[#173E2D] font-medium transition">Privacy Policy (DPDP)</button>
         <span>•</span>
-        <button id="footer-link-injury" class="hover:text-emerald-400 transition text-amber-400 font-semibold">Injury Liability Waiver</button>
+        <button id="footer-link-injury" class="hover:text-[#173E2D] transition text-[#92400E] font-semibold">Injury Liability Waiver</button>
       </div>
     </div>
   </footer>
@@ -437,16 +472,16 @@
         if (meta.isOnline) {
           const tier2Short = meta.isLocal ? 'Java' : 'Render';
           const dbShort = meta.database.toLowerCase().includes('h2') ? 'H2' : 'Neon';
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-600 animate-pulse';
           label.textContent = meta.dbConnected ? `${tier2Short} + ${dbShort}` : `${tier2Short}: Online`;
-          label.className = 'text-emerald-400 font-bold';
+          label.className = 'text-[#173E2D] font-bold';
           if (btn) {
             btn.title = `3-Tier Live: Firebase Hosting → ${meta.hosting} (${meta.service}) → ${meta.database} (${meta.dbConnected ? 'Connected' : 'Disconnected'})`;
           }
         } else {
-          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          dot.className = 'w-2 h-2 rounded-full bg-amber-500';
           label.textContent = 'API: Standby';
-          label.className = 'text-amber-300 font-semibold';
+          label.className = 'text-[#92400E] font-semibold';
           if (btn) {
             btn.title = '3-Tier Status: Render Java API standby/offline (using resilient local edge cache). Click to inspect or wake.';
           }
@@ -476,8 +511,8 @@
           if (avatar) {
             avatar.textContent = user.displayName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
             avatar.className = ApiClient.isOwnerRole(user.role)
-              ? 'w-6 h-6 rounded-lg bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 font-black text-[11px] flex items-center justify-center'
-              : 'w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-black text-[11px] flex items-center justify-center';
+              ? 'w-6 h-6 rounded-md bg-[#EAF4D2] border border-[#BCD2AA] text-[#123526] font-bold text-[11px] flex items-center justify-center'
+              : 'w-6 h-6 rounded-md bg-[#E8F2DC] border border-[#BCD2AA] text-[#173E2D] font-bold text-[11px] flex items-center justify-center';
           }
           if (nameEl) {
             nameEl.textContent = user.displayName.split(' ')[0];
@@ -485,8 +520,8 @@
           if (roleEl) {
             roleEl.textContent = ApiClient.isOwnerRole(user.role) ? 'Owner' : 'Player';
             roleEl.className = ApiClient.isOwnerRole(user.role)
-              ? 'text-[9px] uppercase px-1.5 py-0.2 rounded font-mono bg-indigo-950 text-indigo-300 border border-indigo-800 hidden lg:inline'
-              : 'text-[9px] uppercase px-1.5 py-0.2 rounded font-mono bg-emerald-950 text-emerald-400 border border-emerald-800 hidden lg:inline';
+              ? 'text-[9px] uppercase px-1.5 py-0.5 rounded font-mono bg-[#EAF4D2] text-[#123526] border border-[#BCD2AA] hidden lg:inline'
+              : 'text-[9px] uppercase px-1.5 py-0.5 rounded font-mono bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA] hidden lg:inline';
           }
           if (authBtn) {
             authBtn.innerHTML = `<span>👤 ${user.displayName.split(' ')[0]}</span>`;
@@ -494,14 +529,14 @@
         } else {
           if (avatar) {
             avatar.textContent = '👤';
-            avatar.className = 'w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 font-black text-[11px] flex items-center justify-center';
+            avatar.className = 'w-6 h-6 rounded-md bg-[#E4EEE2] border border-[#DBE4DC] text-[#153922] font-bold text-[11px] flex items-center justify-center';
           }
           if (nameEl) {
             nameEl.textContent = 'Guest';
           }
           if (roleEl) {
             roleEl.textContent = 'Guest';
-            roleEl.className = 'text-[9px] uppercase px-1.5 py-0.2 rounded font-mono bg-slate-800 text-slate-400 border border-slate-700 hidden lg:inline';
+            roleEl.className = 'text-[9px] uppercase px-1.5 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC] hidden lg:inline';
           }
           if (authBtn) {
             authBtn.innerHTML = `<span>🔑 Login / Register</span>`;
@@ -598,13 +633,13 @@
 
             if (deskBtn) {
               deskBtn.className = isActive
-                ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-emerald-500 text-slate-950 shadow-md'
-                : 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white hover:bg-slate-800';
+                ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#173E2D] text-white shadow-sm'
+                : 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#E4EEE2] text-[#153922] hover:bg-[#d5e5d2]';
             }
             if (mobBtn) {
               mobBtn.className = isActive
-                ? 'flex flex-col items-center gap-1 text-emerald-400 font-bold'
-                : 'flex flex-col items-center gap-1 text-slate-400';
+                ? 'flex flex-col items-center gap-1 text-[#173E2D] font-bold'
+                : 'flex flex-col items-center gap-1 text-[#526759]';
             }
           });
           this.renderView(tabName);
@@ -673,61 +708,61 @@
           meta.targetUrl.startsWith('http://');
 
         const tier2Badge = isChecking
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">🔄 Checking...</span>`
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E4EEE2] text-[#153922] border border-[#BCD2AA]">🔄 Checking...</span>`
           : meta.isOnline
-            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🟢 Online${meta.latencyMs !== null ? ` • ${meta.latencyMs}ms` : ''}</span>`
-            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">🟡 Standby</span>`;
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF4D2] text-[#173E2D] border border-[#BCD2AA]">🟢 Online${meta.latencyMs !== null ? ` • ${meta.latencyMs}ms` : ''}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">🟡 Standby</span>`;
 
         const dbBadge = isChecking
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">🔄 Checking...</span>`
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E4EEE2] text-[#153922] border border-[#BCD2AA]">🔄 Checking...</span>`
           : meta.isOnline
             ? (meta.dbConnected
-                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🟢 Connected</span>`
-                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-300 border border-red-500/40">🔴 Disconnected</span>`)
-            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">🟡 Local Fallback</span>`;
+                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF4D2] text-[#173E2D] border border-[#BCD2AA]">🟢 Connected</span>`
+                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA]">🔴 Disconnected</span>`)
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F4F6] text-[#475569] border border-[#E5E7EB]">🟡 Local Fallback</span>`;
 
         return `
           <div class="space-y-2.5">
             <!-- Tier 1: Frontend UI -->
-            <div class="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25">
+            <div class="p-3 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC]">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <div class="flex items-center gap-2">
-                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">TIER 1</span>
-                  <span class="font-bold text-white">Frontend UI • Firebase Hosting</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA] font-mono text-[10px] font-bold">TIER 1</span>
+                  <span class="font-bold text-[#123526]">Frontend UI • Firebase Hosting</span>
                 </div>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🟢 Active</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EAF4D2] text-[#173E2D] border border-[#BCD2AA]">🟢 Active</span>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>Project: <strong class="text-slate-200 font-mono">project-apex-pushp</strong></span>
-                <span class="font-mono text-slate-300 truncate max-w-[230px]">${this.escapeHtml(originLabel)}</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#526759]">
+                <span>Project: <strong class="text-[#123526] font-mono">project-apex-pushp</strong></span>
+                <span class="font-mono text-[#123526] truncate max-w-[230px]">${this.escapeHtml(originLabel)}</span>
               </div>
             </div>
 
             <!-- Tier 2: Java Spring Boot Middleware -->
-            <div class="p-3 rounded-2xl bg-slate-950/90 border ${meta.isOnline ? 'border-emerald-500/30' : 'border-amber-500/30'}">
+            <div class="p-3 rounded-xl bg-[#F8FAF7] border ${meta.isOnline ? 'border-[#BCD2AA]' : 'border-[#FDE68A]'}">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <div class="flex items-center gap-2">
-                  <span class="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-mono text-[10px] font-bold">TIER 2</span>
-                  <span class="font-bold text-white">Java Spring Boot API</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC] font-mono text-[10px] font-bold">TIER 2</span>
+                  <span class="font-bold text-[#123526]">Java Spring Boot API</span>
                 </div>
                 ${tier2Badge}
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px]">
-                <div class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[9px] uppercase text-slate-500 font-bold">Service</div>
-                  <div class="font-mono text-slate-200 truncate" title="${this.escapeHtml(meta.service)}">${this.escapeHtml(meta.service)}</div>
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-[#DBE4DC]">
+                  <div class="text-[9px] uppercase text-[#526759] font-bold">Service</div>
+                  <div class="font-mono text-[#123526] truncate" title="${this.escapeHtml(meta.service)}">${this.escapeHtml(meta.service)}</div>
                 </div>
-                <div class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[9px] uppercase text-slate-500 font-bold">Hosting</div>
-                  <div class="font-mono text-slate-200 truncate" title="${this.escapeHtml(meta.hosting)}">${this.escapeHtml(meta.hosting)}</div>
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-[#DBE4DC]">
+                  <div class="text-[9px] uppercase text-[#526759] font-bold">Hosting</div>
+                  <div class="font-mono text-[#123526] truncate" title="${this.escapeHtml(meta.hosting)}">${this.escapeHtml(meta.hosting)}</div>
                 </div>
-                <div class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[9px] uppercase text-slate-500 font-bold">Runtime</div>
-                  <div class="font-mono text-slate-200 truncate" title="${this.escapeHtml(meta.runtime)}">${this.escapeHtml(meta.runtime)}</div>
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-[#DBE4DC]">
+                  <div class="text-[9px] uppercase text-[#526759] font-bold">Runtime</div>
+                  <div class="font-mono text-[#123526] truncate" title="${this.escapeHtml(meta.runtime)}">${this.escapeHtml(meta.runtime)}</div>
                 </div>
               </div>
               ${!isChecking && !meta.isOnline ? `
-                <p class="mt-2 text-[11px] text-amber-300/90 leading-relaxed">
+                <p class="mt-2 text-[11px] text-[#92400E] leading-relaxed">
                   ${isHttpsMixed
                     ? 'HTTPS page cannot call HTTP localhost (Mixed Content). Switch to the Render Production preset or test via http://localhost:3000.'
                     : `Render middleware is sleeping or unreachable (${this.escapeHtml(meta.error || 'timeout')}). Click <strong>Test Ping</strong> below to wake the JVM.`}
@@ -736,26 +771,26 @@
             </div>
 
             <!-- Tier 3: Neon Serverless PostgreSQL -->
-            <div class="p-3 rounded-2xl bg-slate-950/90 border ${meta.isOnline && meta.dbConnected ? 'border-emerald-500/30' : 'border-slate-800'}">
+            <div class="p-3 rounded-xl bg-[#F8FAF7] border ${meta.isOnline && meta.dbConnected ? 'border-[#BCD2AA]' : 'border-[#DBE4DC]'}">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <div class="flex items-center gap-2">
-                  <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[10px] font-bold">TIER 3</span>
-                  <span class="font-bold text-white">Database • ${this.escapeHtml(meta.database)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD] font-mono text-[10px] font-bold">TIER 3</span>
+                  <span class="font-bold text-[#123526]">Database • ${this.escapeHtml(meta.database)}</span>
                 </div>
                 ${dbBadge}
               </div>
               <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[9px] uppercase text-slate-500 font-bold">Users</div>
-                  <div class="text-sm font-black text-white font-mono">${this.escapeHtml(meta.usersCount)}</div>
+                <div class="px-2 py-1.5 rounded-lg bg-white border border-[#DBE4DC]">
+                  <div class="text-[9px] uppercase text-[#526759] font-bold">Users</div>
+                  <div class="text-sm font-black text-[#123526] font-mono">${this.escapeHtml(meta.usersCount)}</div>
                 </div>
-                <div class="px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[9px] uppercase text-slate-500 font-bold">Venues</div>
-                  <div class="text-sm font-black text-emerald-400 font-mono">${this.escapeHtml(meta.venuesCount)}</div>
+                <div class="px-2 py-1.5 rounded-lg bg-white border border-[#DBE4DC]">
+                  <div class="text-[9px] uppercase text-[#526759] font-bold">Venues</div>
+                  <div class="text-sm font-black text-[#173E2D] font-mono">${this.escapeHtml(meta.venuesCount)}</div>
                 </div>
-                <div class="px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <div class="text-[9px] uppercase text-slate-500 font-bold">Bookings</div>
-                  <div class="text-sm font-black text-cyan-400 font-mono">${this.escapeHtml(meta.bookingsCount)}</div>
+                <div class="px-2 py-1.5 rounded-lg bg-white border border-[#DBE4DC]">
+                  <div class="text-[9px] uppercase text-[#526759] font-bold">Bookings</div>
+                  <div class="text-sm font-black text-[#075985] font-mono">${this.escapeHtml(meta.bookingsCount)}</div>
                 </div>
               </div>
             </div>
@@ -771,21 +806,21 @@
         if (!modal) {
           modal = document.createElement('div');
           modal.id = 'apex-backend-modal';
-          modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in text-xs text-white';
+          modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123526]/45 backdrop-blur-sm animate-fade-in text-xs text-[#123526]';
           document.body.appendChild(modal);
         }
 
         modal.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="bg-white border border-[#DBE4DC] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-[#CBD8CC]">
               <div class="flex items-center gap-2.5">
-                <span id="modal-backend-dot" class="w-3 h-3 rounded-full bg-indigo-400 animate-pulse"></span>
+                <span id="modal-backend-dot" class="w-3 h-3 rounded-full bg-[#448F48] animate-pulse"></span>
                 <div>
-                  <h3 class="text-lg font-black leading-tight">3-Tier Live Architecture</h3>
-                  <p class="text-[11px] text-slate-400">Firebase Hosting → Render Java API → Neon PostgreSQL</p>
+                  <h3 class="text-lg font-extrabold text-[#123526] leading-tight">3-Tier Live Architecture</h3>
+                  <p class="text-[11px] text-[#526759]">Firebase Hosting → Render Java API → Neon PostgreSQL</p>
                 </div>
               </div>
-              <button id="btn-close-backend-modal" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center" aria-label="Close">✕</button>
+              <button id="btn-close-backend-modal" class="w-8 h-8 rounded-full bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold flex items-center justify-center" aria-label="Close">✕</button>
             </div>
 
             <div id="backend-architecture-tiers">
@@ -794,23 +829,23 @@
 
             <div class="space-y-2 pt-1">
               <div class="flex items-center justify-between gap-2">
-                <label for="input-backend-url" class="block font-bold uppercase tracking-wider text-slate-400">Tier 2 Middleware API URL</label>
+                <label for="input-backend-url" class="block font-bold uppercase tracking-wider text-[#526759]">Tier 2 Middleware API URL</label>
                 <div class="flex items-center gap-1.5">
                   <button type="button" id="btn-preset-render" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition">☁️ Render Prod</button>
                   <button type="button" id="btn-preset-local" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition">💻 Localhost Dev</button>
                 </div>
               </div>
-              <input id="input-backend-url" type="url" value="${this.escapeHtml(currentUrl)}" placeholder="${RENDER_PRESET_URL}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 font-mono text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-              <p class="text-[10px] text-slate-500">Auto-normalizes trailing slashes and appends <span class="font-mono text-slate-400">/api/v1</span> when saved or pinged.</p>
+              <input id="input-backend-url" type="url" value="${this.escapeHtml(currentUrl)}" placeholder="${RENDER_PRESET_URL}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] rounded-lg px-4 py-2.5 font-mono text-xs text-[#183B29] focus:border-[#173E2D] focus:outline-none" />
+              <p class="text-[10px] text-[#526759]">Auto-normalizes trailing slashes and appends <span class="font-mono text-[#123526]">/api/v1</span> when saved or pinged.</p>
             </div>
 
-            <div id="backend-ping-result" class="hidden text-[11px] p-2.5 rounded-xl"></div>
+            <div id="backend-ping-result" class="hidden text-[11px] p-2.5 rounded-lg"></div>
 
-            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <button type="button" id="btn-reset-backend-url" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">Reset to Default</button>
+            <div class="pt-3 border-t border-[#CBD8CC] flex flex-wrap items-center justify-between gap-2">
+              <button type="button" id="btn-reset-backend-url" class="px-3 py-2 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] text-xs font-bold transition">Reset to Default</button>
               <div class="flex gap-2">
-                <button type="button" id="btn-test-backend-ping" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">Test Ping</button>
-                <button type="button" id="btn-save-backend-url" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition">Save & Apply</button>
+                <button type="button" id="btn-test-backend-ping" class="px-4 py-2 rounded-lg bg-[#E8F2DC] hover:bg-[#d9ebc5] text-[#123526] border border-[#BCD2AA] text-xs font-bold transition">Test Ping</button>
+                <button type="button" id="btn-save-backend-url" class="px-5 py-2 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white text-xs font-bold transition">Save &amp; Apply</button>
               </div>
             </div>
           </div>
@@ -832,21 +867,21 @@
           const isLocalSelected = normalized === LOCAL_PRESET_URL;
 
           btnPresetRender.className = isRenderSelected
-            ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition'
-            : 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-slate-800/80 text-slate-400 border-slate-700 hover:text-white transition';
+            ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-[#173E2D] text-white border-[#173E2D] transition'
+            : 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-[#E4EEE2] text-[#153922] border-[#DBE4DC] hover:bg-[#d5e5d2] transition';
           btnPresetLocal.className = isLocalSelected
-            ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-indigo-500/20 text-indigo-300 border-indigo-500/40 transition'
-            : 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-slate-800/80 text-slate-400 border-slate-700 hover:text-white transition';
+            ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-[#173E2D] text-white border-[#173E2D] transition'
+            : 'px-2.5 py-1 rounded-lg text-[10px] font-bold border bg-[#E4EEE2] text-[#153922] border-[#DBE4DC] hover:bg-[#d5e5d2] transition';
         };
 
         const updateModalHealthView = (health, targetUrl, isChecking = false) => {
           if (!modal.isConnected) return;
           tiersContainer.innerHTML = this.renderArchitectureTiersHtml(health, targetUrl, isChecking);
           modalDot.className = isChecking
-            ? 'w-3 h-3 rounded-full bg-indigo-400 animate-pulse'
+            ? 'w-3 h-3 rounded-full bg-[#448F48] animate-pulse'
             : health?.isOnline
-              ? 'w-3 h-3 rounded-full bg-emerald-400 animate-pulse'
-              : 'w-3 h-3 rounded-full bg-amber-400';
+              ? 'w-3 h-3 rounded-full bg-emerald-600 animate-pulse'
+              : 'w-3 h-3 rounded-full bg-amber-500';
         };
 
         syncPresetHighlights();
@@ -877,14 +912,14 @@
           const defaultUrl = ApiClient.resetBaseUrl();
           inputUrl.value = defaultUrl;
           syncPresetHighlights();
-          pingResult.className = 'text-[11px] p-2.5 rounded-xl bg-slate-800 text-slate-300 block';
+          pingResult.className = 'text-[11px] p-2.5 rounded-lg bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC] block';
           pingResult.textContent = `Reset to environment default: ${defaultUrl}`;
         });
 
         modal.querySelector('#btn-test-backend-ping').addEventListener('click', async () => {
           const normalized = ApiClient.normalizeBaseUrl(inputUrl.value);
           if (!normalized) {
-            pingResult.className = 'text-[11px] p-2.5 rounded-xl bg-red-950 border border-red-500/40 text-red-300 block';
+            pingResult.className = 'text-[11px] p-2.5 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] block';
             pingResult.textContent = 'Please enter a valid backend URL before pinging.';
             return;
           }
@@ -893,7 +928,7 @@
 
           const seq = ++checkSeq;
           updateModalHealthView(this.lastHealth || { isOnline: false }, normalized, true);
-          pingResult.className = 'text-[11px] p-2.5 rounded-xl bg-slate-800 text-slate-300 block';
+          pingResult.className = 'text-[11px] p-2.5 rounded-lg bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC] block';
           pingResult.textContent = `Pinging ${normalized}/health (up to 8s for Render cold starts)...`;
 
           const health = await ApiClient.checkHealth(normalized);
@@ -902,10 +937,10 @@
           updateModalHealthView(health, normalized, false);
           if (health.isOnline) {
             const meta = this.extractHealthMetadata(health, normalized);
-            pingResult.className = 'text-[11px] p-2.5 rounded-xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 block';
+            pingResult.className = 'text-[11px] p-2.5 rounded-lg bg-[#EAF4D2] border border-[#BCD2AA] text-[#173E2D] block';
             pingResult.textContent = `✓ 200 OK (${health.latencyMs}ms) • ${meta.service} (${meta.hosting}) • DB: ${meta.database} [${meta.dbConnected ? 'Connected' : 'Disconnected'}]`;
           } else {
-            pingResult.className = 'text-[11px] p-2.5 rounded-xl bg-red-950 border border-red-500/40 text-red-300 block';
+            pingResult.className = 'text-[11px] p-2.5 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] block';
             pingResult.textContent = `Ping failed (${health.error || 'unreachable'}). If Render free tier is waking up, wait a few seconds and retry Test Ping.`;
           }
         });

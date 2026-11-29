@@ -26,21 +26,21 @@ export class VenueOwnerPortal {
     // If not signed in
     if (!currentUser) {
       container.innerHTML = `
-        <div class="max-w-xl mx-auto py-12 px-4 text-center space-y-6 animate-fade-in">
-          <div class="w-20 h-20 mx-auto rounded-3xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-4xl shadow-xl shadow-indigo-500/10">
+        <div class="max-w-xl mx-auto my-6 bg-white border border-[#DBE4DC] rounded-2xl py-12 px-6 text-center space-y-6 shadow-sm animate-fade-in">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-[#E8F2DC] border border-[#BCD2AA] text-[#173E2D] flex items-center justify-center text-3xl shadow-sm">
             🏢
           </div>
           <div class="space-y-2">
-            <h2 class="text-2xl font-black text-white">Partner Portal Access</h2>
-            <p class="text-sm text-slate-400">
+            <h2 class="text-2xl font-extrabold text-[#123526]">Partner Portal Access</h2>
+            <p class="text-sm text-[#526759]">
               Please sign in as a Facility Owner or register your turf venue to access gate check-in, match ledgers, and walk-in reservations.
             </p>
           </div>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <button id="btn-partner-login" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm shadow-xl shadow-indigo-600/20 transition active:scale-95">
+            <button id="btn-partner-login" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-sm shadow-sm transition active:scale-95">
               🏢 Partner Sign In / Register
             </button>
-            <button id="btn-partner-explore" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+            <button id="btn-partner-explore" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] border border-[#BCD2AA] text-[#153922] font-bold text-sm transition">
               ← Switch to Player View
             </button>
           </div>
@@ -68,21 +68,21 @@ export class VenueOwnerPortal {
     // If signed in as player
     if (!ApiClient.isOwnerRole(currentUser.role)) {
       container.innerHTML = `
-        <div class="max-w-xl mx-auto py-12 px-4 text-center space-y-6 animate-fade-in">
-          <div class="w-20 h-20 mx-auto rounded-3xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-4xl shadow-xl shadow-indigo-500/10">
+        <div class="max-w-xl mx-auto my-6 bg-white border border-[#DBE4DC] rounded-2xl py-12 px-6 text-center space-y-6 shadow-sm animate-fade-in">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-[#E8F2DC] border border-[#BCD2AA] text-[#173E2D] flex items-center justify-center text-3xl shadow-sm">
             🏢
           </div>
           <div class="space-y-2">
-            <h2 class="text-2xl font-black text-white">Partner Access Required</h2>
-            <p class="text-sm text-slate-400">
-              You are currently signed in as a Player (<strong class="text-emerald-400">${currentUser.displayName}</strong>). To manage turf schedules and scan gate passes, please register as a Facility Owner.
+            <h2 class="text-2xl font-extrabold text-[#123526]">Partner Access Required</h2>
+            <p class="text-sm text-[#526759]">
+              You are currently signed in as a Player (<strong class="text-[#173E2D]">${currentUser.displayName}</strong>). To manage turf schedules and scan gate passes, please register as a Facility Owner.
             </p>
           </div>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <button id="btn-partner-register" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm shadow-xl shadow-indigo-600/20 transition active:scale-95">
+            <button id="btn-partner-register" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-sm shadow-sm transition active:scale-95">
               + Register as Facility Owner
             </button>
-            <button id="btn-partner-explore" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+            <button id="btn-partner-explore" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] border border-[#BCD2AA] text-[#153922] font-bold text-sm transition">
               ← Back to Player View
             </button>
           </div>
@@ -155,9 +155,9 @@ export class VenueOwnerPortal {
 
     if (!venue) {
       container.innerHTML = `
-        <div class="max-w-xl mx-auto py-12 px-4 text-center space-y-4">
-          <h3 class="text-xl font-black text-white">No Facilities Configured Yet</h3>
-          <button id="btn-owner-add-venue" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">+ Create First Facility</button>
+        <div class="max-w-xl mx-auto my-6 bg-white border border-[#DBE4DC] rounded-2xl py-12 px-6 text-center space-y-4 shadow-sm">
+          <h3 class="text-xl font-extrabold text-[#123526]">No Facilities Configured Yet</h3>
+          <button id="btn-owner-add-venue" class="px-5 py-2.5 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-xs">+ Create First Facility</button>
         </div>`;
       container.querySelector('#btn-owner-add-venue')?.addEventListener('click', () => {
         AddVenueModal.show({ onVenueAdded: (nv) => { this.venueId = nv.venueId; this.render(container); } });
@@ -174,102 +174,102 @@ export class VenueOwnerPortal {
     container.innerHTML = `
       <div class="space-y-6 animate-fade-in">
         <!-- Header -->
-        <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950 p-6 rounded-3xl border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="apex-hero-stripes p-6 rounded-2xl border border-[#1E4E39] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
           <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 text-xs font-bold uppercase tracking-wider mb-1">
-              🏢 Partner Portal & Gate Management
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[#D7F67A] border border-[#D7F67A]/35 text-xs font-bold uppercase tracking-wider mb-1">
+              🏢 Partner Portal &amp; Gate Management
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-2xl font-black text-white">${venue.name}</h2>
+              <h2 class="text-2xl font-extrabold text-white">${venue.name}</h2>
               ${venuesDropdownList.length > 1 ? `
-                <select id="select-owner-venue" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1 text-xs text-slate-200 font-semibold">
+                <select id="select-owner-venue" class="bg-white border border-[#BCD2AA] rounded-lg px-2.5 py-1 text-xs text-[#123526] font-bold">
                   ${venuesDropdownList.map(v => `<option value="${v.venueId}" ${v.venueId === venue.venueId ? 'selected' : ''}>${v.name}</option>`).join('')}
                 </select>
               ` : ''}
             </div>
-            <p class="text-xs text-slate-400">${venue.area}, ${venue.city} • Managed by ${venue.ownerId === this.ownerId ? 'You' : 'Partner'}</p>
+            <p class="text-xs text-[#E8F2DC]">${venue.area}, ${venue.city} • Managed by ${venue.ownerId === this.ownerId ? 'You' : 'Partner'}</p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button id="btn-owner-edit-venue" class="px-3.5 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 font-bold text-xs transition">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-owner-edit-venue" class="px-3.5 py-2.5 rounded-lg bg-[#E8F2DC] hover:bg-[#d9ebc5] text-[#123526] border border-[#BCD2AA] font-bold text-xs transition">
               ✏️ Edit Venue
             </button>
-            <button id="btn-owner-delete-venue" class="px-3.5 py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-800/40 font-bold text-xs transition">
+            <button id="btn-owner-delete-venue" class="px-3.5 py-2.5 rounded-lg bg-[#FEE2E2] hover:bg-rose-200 text-[#991B1B] border border-[#FECACA] font-bold text-xs transition">
               🗑️ Delete Venue
             </button>
-            <button id="btn-owner-walkin" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5">
+            <button id="btn-owner-walkin" class="px-4 py-2.5 rounded-lg bg-[#FEF3C7] hover:bg-amber-200 text-[#92400E] border border-[#FDE68A] font-extrabold text-xs shadow-sm transition flex items-center gap-1.5">
               <span>⚡ + Walk-In Reservation</span>
             </button>
-            <button id="btn-owner-add-venue" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
+            <button id="btn-owner-add-venue" class="px-4 py-2.5 rounded-lg bg-[#D7F67A] hover:bg-[#c8eb62] text-[#123526] font-extrabold text-xs shadow-sm transition flex items-center gap-1.5">
               <span>+ Add New Facility</span>
             </button>
-            <button id="btn-back-owner" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
+            <button id="btn-back-owner" class="px-4 py-2.5 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold text-xs transition">
               ← Player View
             </button>
           </div>
         </div>
 
         ${this._statusMessage ? `
-          <div id="owner-portal-status" class="text-xs p-3.5 rounded-2xl border ${this._statusMessage.isError ? 'bg-red-950/80 border-red-500/40 text-red-300' : 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300'} flex items-center justify-between">
+          <div id="owner-portal-status" class="text-xs p-3.5 rounded-xl border font-medium ${this._statusMessage.isError ? 'bg-[#FEE2E2] border-[#FECACA] text-[#991B1B]' : 'bg-[#EAF4D2] border-[#BCD2AA] text-[#173E2D]'} flex items-center justify-between">
             <span>${this._statusMessage.text}</span>
-            <button id="btn-dismiss-owner-status" class="text-slate-400 hover:text-white ml-4">✕</button>
+            <button id="btn-dismiss-owner-status" class="text-[#526759] hover:text-[#123526] font-bold ml-4">✕</button>
           </div>
         ` : ''}
 
         <!-- Metrics Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs font-bold uppercase text-slate-400 block">Total Revenue</span>
-            <span class="text-2xl font-black text-emerald-400 font-mono mt-1 block">₹${totalRevenue.toLocaleString('en-IN')}</span>
-            <span class="text-[11px] text-slate-500">Gross Online + Walk-in Cash</span>
+          <div class="bg-white border border-[#DBE4DC] p-5 rounded-[14px] shadow-sm">
+            <span class="text-xs font-bold uppercase text-[#526759] block">Total Revenue</span>
+            <span class="text-2xl font-black text-[#173E2D] font-mono mt-1 block">₹${totalRevenue.toLocaleString('en-IN')}</span>
+            <span class="text-[11px] text-[#526759]">Gross Online + Walk-in Cash</span>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs font-bold uppercase text-slate-400 block">Active Bookings</span>
-            <span class="text-2xl font-black text-white font-mono mt-1 block">${activeBookingsCount}</span>
-            <span class="text-[11px] text-emerald-400">0 Double-Booking Errors</span>
+          <div class="bg-white border border-[#DBE4DC] p-5 rounded-[14px] shadow-sm">
+            <span class="text-xs font-bold uppercase text-[#526759] block">Active Bookings</span>
+            <span class="text-2xl font-black text-[#123526] font-mono mt-1 block">${activeBookingsCount}</span>
+            <span class="text-[11px] text-[#448F48] font-semibold">0 Double-Booking Errors</span>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-            <span class="text-xs font-bold uppercase text-slate-400 block">Active Courts / Pitches</span>
-            <span class="text-2xl font-black text-amber-400 font-mono mt-1 block">${courts.length}</span>
-            <span class="text-[11px] text-slate-500">All Floodlights Active</span>
+          <div class="bg-white border border-[#DBE4DC] p-5 rounded-[14px] shadow-sm">
+            <span class="text-xs font-bold uppercase text-[#526759] block">Active Courts / Pitches</span>
+            <span class="text-2xl font-black text-[#92400E] font-mono mt-1 block">${courts.length}</span>
+            <span class="text-[11px] text-[#526759]">All Floodlights Active</span>
           </div>
         </div>
 
         <!-- Courts & Sports Facilities Inventory -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
+        <div class="bg-white border border-[#DBE4DC] rounded-[14px] p-5 space-y-4 shadow-sm">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-base font-black text-white flex items-center gap-2">
-                <span>🏟️ Active Turf & Court Facilities (${courts.length})</span>
+              <h3 class="text-base font-extrabold text-[#123526] flex items-center gap-2">
+                <span>🏟️ Active Turf &amp; Court Facilities (${courts.length})</span>
               </h3>
-              <p class="text-xs text-slate-400 mt-0.5">Specifications, capacity, surface details and hourly rates for ${venue.name}</p>
+              <p class="text-xs text-[#526759] mt-0.5">Specifications, capacity, surface details and hourly rates for ${venue.name}</p>
             </div>
-            <button id="btn-owner-add-court" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs shadow-md shadow-emerald-500/20 transition flex items-center gap-1.5 shrink-0">
+            <button id="btn-owner-add-court" class="px-4 py-2 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5 shrink-0">
               <span>+ Add Court / Facility</span>
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             ${courts.map(c => `
-              <div data-court-card="${c.courtId}" class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-white text-xs">${c.name}</span>
-                  <span class="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">${c.sport}</span>
+              <div data-court-card="${c.courtId}" class="bg-[#F8FAF7] border border-[#DBE4DC] rounded-xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-[#123526] text-xs">${c.name}</span>
+                  <span class="text-[9px] uppercase font-mono font-bold px-2 py-0.5 rounded bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA]">${c.sport}</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400">
-                  <div>Capacity: <strong class="text-slate-200">${c.capacity || 16} Players</strong></div>
-                  <div>Surface: <strong class="text-slate-200">${c.surface || 'Turf'}</strong></div>
-                  <div>Dimensions: <strong class="text-slate-200">${c.dimensions || 'Standard'}</strong></div>
-                  <div>Type: <strong class="text-slate-200">${c.isIndoor ? 'Indoor AC' : 'Outdoor Floodlit'}</strong></div>
+                <div class="grid grid-cols-2 gap-2 text-[11px] text-[#526759]">
+                  <div>Capacity: <strong class="text-[#123526]">${c.capacity || 16} Players</strong></div>
+                  <div>Surface: <strong class="text-[#123526]">${c.surface || 'Turf'}</strong></div>
+                  <div>Dimensions: <strong class="text-[#123526]">${c.dimensions || 'Standard'}</strong></div>
+                  <div>Type: <strong class="text-[#123526]">${c.isIndoor ? 'Indoor AC' : 'Outdoor Floodlit'}</strong></div>
                 </div>
-                <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
-                  <span class="text-emerald-400 font-bold">Base: ₹${c.baseHourlyRate}/hr</span>
-                  <span class="text-amber-400 font-bold">Peak: ₹${c.peakHourlyRate}/hr</span>
+                <div class="pt-2 border-t border-[#CBD8CC]/70 flex items-center justify-between text-xs font-mono">
+                  <span class="text-[#173E2D] font-bold">Base: ₹${c.baseHourlyRate}/hr</span>
+                  <span class="text-[#92400E] font-bold">Peak: ₹${c.peakHourlyRate}/hr</span>
                 </div>
                 <div class="flex gap-2 pt-1">
-                  <button data-court-id="${c.courtId}" class="btn-edit-court flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition">✏️ Edit</button>
-                  <button data-court-id="${c.courtId}" class="btn-delete-court flex-1 py-1.5 rounded-lg bg-red-950/50 hover:bg-red-900/60 text-red-300 border border-red-800/40 text-[11px] font-bold transition">🗑️ Delete</button>
+                  <button data-court-id="${c.courtId}" class="btn-edit-court flex-1 py-1.5 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] border border-[#BCD2AA] text-[#153922] text-[11px] font-bold transition">✏️ Edit</button>
+                  <button data-court-id="${c.courtId}" class="btn-delete-court flex-1 py-1.5 rounded-lg bg-[#FEE2E2] hover:bg-rose-200 text-[#991B1B] border border-[#FECACA] text-[11px] font-bold transition">🗑️ Delete</button>
                 </div>
               </div>
             `).join('')}
@@ -277,16 +277,16 @@ export class VenueOwnerPortal {
         </div>
 
         <!-- Gate Check-In Pass Verification Simulator -->
-        <div class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-5 space-y-4 shadow-xl">
+        <div class="bg-white border border-[#BCD2AA] rounded-[14px] p-5 space-y-4 shadow-sm">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-black text-white flex items-center gap-2">
+            <h3 class="text-base font-extrabold text-[#123526] flex items-center gap-2">
               <span>🛡️ Gate QR Code Check-In Scanner</span>
             </h3>
-            <span class="text-[11px] text-indigo-400 font-mono">Real-Time Access Control</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA] font-mono font-bold">Real-Time Access Control</span>
           </div>
           <div class="flex flex-col sm:flex-row gap-3">
-            <input id="input-gate-token" type="text" placeholder="Enter or scan player QR token (e.g. APEX-TH-98210-...)" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-            <button id="btn-verify-token" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition shadow-md">
+            <input id="input-gate-token" type="text" placeholder="Enter or scan player QR token (e.g. APEX-TH-98210-...)" class="flex-1 bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-4 py-3 text-xs text-[#183B29] font-mono focus:outline-none" />
+            <button id="btn-verify-token" class="px-6 py-3 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-xs transition shadow-sm">
               Verify QR Token
             </button>
           </div>
@@ -296,54 +296,54 @@ export class VenueOwnerPortal {
         <!-- Confirmed Reservations Ledger -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-black text-white">Facility Reservations & Match Ledger</h3>
-            <span class="text-xs text-slate-400 font-mono">${bookings.length} total entries</span>
+            <h3 class="text-lg font-extrabold text-[#123526]">Facility Reservations &amp; Match Ledger</h3>
+            <span class="text-xs text-[#526759] font-mono font-semibold">${bookings.length} total entries</span>
           </div>
-          <div class="space-y-2">
+          <div class="space-y-2.5">
             ${bookings.length === 0 ? `
-              <div class="text-center py-8 text-slate-500 text-xs bg-slate-900/40 rounded-2xl border border-slate-800">
+              <div class="text-center py-8 text-[#526759] text-xs bg-white rounded-xl border border-[#DBE4DC]">
                 No active bookings recorded yet today for this facility.
               </div>
             ` : bookings.map(b => {
       const isCheckedIn = b.status === 'CHECKED_IN';
-      const isCancelled = b.status === 'CANCELLED';
+      const isCancelled = b.status === 'CANCELLED' || (b.status && b.status.startsWith('CANCELLED'));
       const isWalkIn = b.source === 'walk_in' || b.payment?.method === 'CASH';
 
-      let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">CONFIRMED</span>`;
+      let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#EAF4D2] text-[#173E2D] border border-[#BCD2AA]">CONFIRMED</span>`;
       if (isCheckedIn) {
-        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">CHECKED IN</span>`;
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD]">CHECKED IN</span>`;
       } else if (isCancelled) {
-        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/10 text-red-400 border border-red-500/30">CANCELLED</span>`;
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#F4F4F5] text-[#475569] border border-[#E4E4E7]">CANCELLED</span>`;
       }
 
       const sourceBadge = isWalkIn
-        ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30">WALK-IN (CASH)</span>`
-        : `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-blue-500/10 text-blue-400 border border-blue-500/30">ONLINE</span>`;
+        ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">WALK-IN (CASH)</span>`
+        : `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA]">ONLINE</span>`;
 
       return `
-                <div class="bg-slate-900 border border-slate-800 hover:border-slate-700 transition p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div class="bg-white border border-[#DBE4DC] hover:border-[#173E2D]/40 transition p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
                   <div class="space-y-1">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-white text-sm">${b.userName}</span>
-                      <span class="text-slate-400 font-mono">(${b.userPhone})</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-extrabold text-[#123526] text-sm">${b.userName}</span>
+                      <span class="text-[#526759] font-mono">(${b.userPhone})</span>
                       ${sourceBadge}
                       ${statusBadge}
                     </div>
-                    <div class="text-slate-400">
-                      ${b.courtName} • <span class="text-emerald-400 font-mono font-bold">${b.date} @ ${b.slot}</span>
-                      ${isCheckedIn ? `<span class="text-indigo-400 text-[11px] ml-2 font-mono">Checked in at ${new Date(b.checkedInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>` : ''}
+                    <div class="text-[#526759]">
+                      ${b.courtName} • <span class="text-[#173E2D] font-mono font-bold">${b.date} @ ${b.slot}</span>
+                      ${isCheckedIn ? `<span class="text-[#075985] font-semibold text-[11px] ml-2 font-mono">Checked in at ${new Date(b.checkedInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>` : ''}
                     </div>
                   </div>
-                  <div class="flex items-center justify-between sm:justify-end gap-4">
+                  <div class="flex items-center justify-between sm:justify-end gap-3">
                     <div class="text-right">
-                      <div class="font-mono font-bold text-white text-sm">₹${b.pricing?.total || 0}</div>
-                      <div class="text-[10px] text-slate-400 font-mono">${b.qrPassToken}</div>
+                      <div class="font-mono font-extrabold text-[#123526] text-sm">₹${b.pricing?.total || 0}</div>
+                      <div class="text-[10px] text-[#526759] font-mono">${b.qrPassToken}</div>
                     </div>
                     ${(!isCheckedIn && !isCancelled) ? `
-                      <button data-token="${b.qrPassToken}" class="btn-quick-checkin px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition shadow-sm">
+                      <button data-token="${b.qrPassToken}" class="btn-quick-checkin px-3 py-1.5 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-xs transition shadow-sm">
                         Check In
                       </button>
-                      <button data-booking-id="${b.bookingId}" class="btn-owner-cancel-booking px-3 py-1.5 rounded-xl bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-800/40 font-bold text-xs transition">
+                      <button data-booking-id="${b.bookingId}" class="btn-owner-cancel-booking px-3 py-1.5 rounded-lg bg-[#FEE2E2] hover:bg-rose-200 text-[#991B1B] border border-[#FECACA] font-bold text-xs transition">
                         Cancel (100%)
                       </button>
                     ` : ''}
@@ -510,26 +510,26 @@ export class VenueOwnerPortal {
 
       resultBox.classList.remove('hidden');
       if (checkInRes.alreadyCheckedIn) {
-        resultBox.className = 'text-xs p-4 rounded-xl bg-amber-950/80 border border-amber-500/50 text-amber-300 space-y-1';
+        resultBox.className = 'text-xs p-4 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] space-y-1';
         resultBox.innerHTML = `
           <div class="font-bold text-sm">⚠️ Player Already Checked In</div>
           <div>Player: <strong>${b.userName}</strong> (${b.userPhone})</div>
           <div>Slot: <strong>${b.date} @ ${b.slot}</strong> on ${b.courtName}</div>
-          <div class="text-[11px] font-mono text-amber-400">${checkInRes.message}</div>
+          <div class="text-[11px] font-mono text-[#92400E] font-semibold">${checkInRes.message}</div>
         `;
       } else {
-        resultBox.className = 'text-xs p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 space-y-1';
+        resultBox.className = 'text-xs p-4 rounded-xl bg-[#EAF4D2] border border-[#BCD2AA] text-[#173E2D] space-y-1';
         resultBox.innerHTML = `
           <div class="font-bold text-sm">✓ Gate Pass Verified & Attendance Marked</div>
           <div>Player: <strong>${b.userName}</strong> (${b.userPhone})</div>
           <div>Slot: <strong>${b.date} @ ${b.slot}</strong> on ${b.courtName}</div>
-          <div class="text-[11px] font-mono text-emerald-400">Status: CHECKED_IN • Token: ${b.qrPassToken}</div>
+          <div class="text-[11px] font-mono text-[#123526] font-semibold">Status: CHECKED_IN • Token: ${b.qrPassToken}</div>
         `;
         setTimeout(() => this.render(container), 800);
       }
     } catch (err) {
       resultBox.classList.remove('hidden');
-      resultBox.className = 'text-xs p-4 rounded-xl bg-red-950/80 border border-red-500/50 text-red-300';
+      resultBox.className = 'text-xs p-4 rounded-xl bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] font-medium';
       resultBox.innerHTML = `❌ Verification Failed: ${err.message}`;
     }
   }
@@ -547,33 +547,33 @@ export class VenueOwnerPortal {
     ];
 
     modalContainer.innerHTML = `
-      <div id="walkin-backdrop" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-fade-in">
+      <div id="walkin-backdrop" class="fixed inset-0 z-50 bg-[#123526]/45 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-[#DBE4DC] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-fade-in text-[#123526]">
           
-          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="flex items-center justify-between pb-3 border-b border-[#CBD8CC]">
             <div>
-              <div class="text-[10px] uppercase font-bold text-amber-400 font-mono tracking-wider">Instant On-Turf Entry</div>
-              <h3 class="text-xl font-black text-white">Create Walk-In Reservation</h3>
+              <div class="text-[10px] uppercase font-bold text-[#92400E] font-mono tracking-wider">Instant On-Turf Entry</div>
+              <h3 class="text-xl font-extrabold text-[#123526]">Create Walk-In Reservation</h3>
             </div>
-            <button id="btn-close-walkin" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-sm">✕</button>
+            <button id="btn-close-walkin" class="w-8 h-8 rounded-full bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] flex items-center justify-center text-sm font-bold">✕</button>
           </div>
 
           <form id="form-walkin" class="space-y-4 text-xs">
             <div>
-              <label class="block text-slate-400 font-bold mb-1">Select Court / Pitch</label>
-              <select id="walkin-court" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+              <label class="block text-[#526759] font-bold mb-1">Select Court / Pitch</label>
+              <select id="walkin-court" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2.5 text-[#183B29] focus:outline-none">
                 ${courts.map(c => `<option value="${c.courtId}" data-name="${c.name}" data-sport="${c.sport}">${c.name} (${c.sport}) - ₹${c.baseHourlyRate}/hr</option>`).join('')}
               </select>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Match Date</label>
-                <input id="walkin-date" type="date" value="${today}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+                <label class="block text-[#526759] font-bold mb-1">Match Date</label>
+                <input id="walkin-date" type="date" value="${today}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2.5 text-[#183B29] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Time Slot</label>
-                <select id="walkin-slot" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                <label class="block text-[#526759] font-bold mb-1">Time Slot</label>
+                <select id="walkin-slot" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2.5 text-[#183B29] focus:outline-none">
                   ${slots.map(s => `<option value="${s}">${s} (60 mins)</option>`).join('')}
                 </select>
               </div>
@@ -581,25 +581,25 @@ export class VenueOwnerPortal {
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Customer Name</label>
-                <input id="walkin-name" type="text" placeholder="e.g. Rahul Sharma" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+                <label class="block text-[#526759] font-bold mb-1">Customer Name</label>
+                <input id="walkin-name" type="text" placeholder="e.g. Rahul Sharma" required class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2.5 text-[#183B29] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Customer Mobile</label>
-                <input id="walkin-phone" type="tel" placeholder="+91 98200 11223" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+                <label class="block text-[#526759] font-bold mb-1">Customer Mobile</label>
+                <input id="walkin-phone" type="tel" placeholder="+91 98200 11223" required class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2.5 text-[#183B29] focus:outline-none" />
               </div>
             </div>
 
             <div>
-              <label class="block text-slate-400 font-bold mb-1">Cash / Offline Amount Collected (₹)</label>
-              <input id="walkin-amount" type="number" value="${venue.startingPrice || 1000}" required min="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white font-mono font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              <label class="block text-[#526759] font-bold mb-1">Cash / Offline Amount Collected (₹)</label>
+              <input id="walkin-amount" type="number" value="${venue.startingPrice || 1000}" required min="0" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2.5 text-[#183B29] font-mono font-bold focus:outline-none" />
             </div>
 
-            <div id="walkin-error" class="hidden text-red-400 bg-red-950/60 p-3 rounded-xl border border-red-500/30"></div>
+            <div id="walkin-error" class="hidden text-[#991B1B] bg-[#FEE2E2] p-3 rounded-lg border border-[#FECACA]"></div>
 
             <div class="pt-2">
-              <button type="submit" id="btn-submit-walkin" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition">
-                ⚡ Commit Walk-In Booking & Issue Pass
+              <button type="submit" id="btn-submit-walkin" class="w-full py-3 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold text-sm shadow-sm transition">
+                ⚡ Commit Walk-In Booking &amp; Issue Pass
               </button>
             </div>
           </form>
@@ -663,31 +663,31 @@ export class VenueOwnerPortal {
   showAddCourtModal(container) {
     const modalContainer = container.querySelector('#walkin-modal-container');
     modalContainer.innerHTML = `
-      <div id="add-court-backdrop" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-fade-in text-xs text-white">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div id="add-court-backdrop" class="fixed inset-0 z-50 bg-[#123526]/45 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-[#DBE4DC] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-fade-in text-xs text-[#123526]">
+          <div class="flex items-center justify-between pb-3 border-b border-[#CBD8CC]">
             <div>
-              <div class="text-[10px] uppercase font-bold text-emerald-400 font-mono tracking-wider">Facility Provisioning</div>
-              <h3 class="text-xl font-black text-white">Add New Court / Pitch</h3>
+              <div class="text-[10px] uppercase font-bold text-[#448F48] font-mono tracking-wider">Facility Provisioning</div>
+              <h3 class="text-xl font-extrabold text-[#123526]">Add New Court / Pitch</h3>
             </div>
-            <button id="btn-close-court-modal" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-sm">✕</button>
+            <button id="btn-close-court-modal" class="w-8 h-8 rounded-full bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] flex items-center justify-center text-sm font-bold">✕</button>
           </div>
 
           <form id="form-add-court" class="space-y-3.5">
             <div>
-              <label class="block text-slate-400 font-bold mb-1">Facility / Court Name *</label>
-              <input id="input-court-name" type="text" required placeholder="e.g. Main 8v8 Box Cricket Turf" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              <label class="block text-[#526759] font-bold mb-1">Facility / Court Name *</label>
+              <input id="input-court-name" type="text" required placeholder="e.g. Main 8v8 Box Cricket Turf" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] focus:outline-none" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Sport Category *</label>
-                <select id="input-court-sport" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <label class="block text-[#526759] font-bold mb-1">Sport Category *</label>
+                <select id="input-court-sport" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] focus:outline-none">
                   <option value="cricket">🏏 Box Cricket</option>
                   <option value="football">⚽ Football Turf</option>
                   <option value="badminton">🏸 Badminton</option>
                   <option value="pickleball">🏓 Pickleball</option>
-                  <option value="pool_table">🎱 Pool & Snooker</option>
+                  <option value="pool_table">🎱 Pool &amp; Snooker</option>
                   <option value="tennis">🎾 Lawn Tennis</option>
                   <option value="squash">🎾 Squash</option>
                   <option value="multi_sport">🏟️ Multi-Sport</option>
@@ -695,15 +695,15 @@ export class VenueOwnerPortal {
               </div>
 
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Max Capacity (Players) *</label>
-                <input id="input-court-capacity" type="number" required min="2" max="50" value="16" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                <label class="block text-[#526759] font-bold mb-1">Max Capacity (Players) *</label>
+                <input id="input-court-capacity" type="number" required min="2" max="50" value="16" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] font-mono focus:outline-none" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Surface Type *</label>
-                <select id="input-court-surface" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <label class="block text-[#526759] font-bold mb-1">Surface Type *</label>
+                <select id="input-court-surface" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] focus:outline-none">
                   <option value="50mm Synthetic AstroTurf">50mm Synthetic AstroTurf</option>
                   <option value="BWF Approved Synthetic Mat">BWF Approved Synthetic Mat</option>
                   <option value="Cushioned Acrylic Hardcourt">Cushioned Acrylic Hardcourt</option>
@@ -714,8 +714,8 @@ export class VenueOwnerPortal {
               </div>
 
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Environment *</label>
-                <select id="input-court-indoor" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <label class="block text-[#526759] font-bold mb-1">Environment *</label>
+                <select id="input-court-indoor" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] focus:outline-none">
                   <option value="false">Outdoor Floodlit</option>
                   <option value="true">Indoor Air-Conditioned</option>
                 </select>
@@ -724,22 +724,22 @@ export class VenueOwnerPortal {
 
             <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Base (₹/hr) *</label>
-                <input id="input-court-base" type="number" required min="300" step="50" value="1200" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                <label class="block text-[#526759] font-bold mb-1">Base (₹/hr) *</label>
+                <input id="input-court-base" type="number" required min="300" step="50" value="1200" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] font-mono focus:outline-none" />
               </div>
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Peak (₹/hr) *</label>
-                <input id="input-court-peak" type="number" required min="300" step="50" value="1600" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                <label class="block text-[#526759] font-bold mb-1">Peak (₹/hr) *</label>
+                <input id="input-court-peak" type="number" required min="300" step="50" value="1600" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] font-mono focus:outline-none" />
               </div>
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Off-Peak %</label>
-                <input id="input-court-discount" type="number" min="0" max="60" value="30" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                <label class="block text-[#526759] font-bold mb-1">Off-Peak %</label>
+                <input id="input-court-discount" type="number" min="0" max="60" value="30" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] font-mono focus:outline-none" />
               </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-800 flex justify-end gap-2">
-              <button type="button" id="btn-cancel-court-modal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold transition">Cancel</button>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition shadow-md shadow-emerald-500/20">+ Add Facility</button>
+            <div class="pt-3 border-t border-[#CBD8CC] flex justify-end gap-2">
+              <button type="button" id="btn-cancel-court-modal" class="px-4 py-2 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold transition">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold transition shadow-sm">+ Add Facility</button>
             </div>
           </form>
         </div>
@@ -787,28 +787,28 @@ export class VenueOwnerPortal {
   showEditVenueModal(container, venue) {
     const modalContainer = container.querySelector('#walkin-modal-container');
     modalContainer.innerHTML = `
-      <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 text-xs text-white">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-          <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-            <h3 class="text-lg font-black">Edit Venue Details</h3>
-            <button id="btn-close-edit-venue" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300">✕</button>
+      <div class="fixed inset-0 z-50 bg-[#123526]/45 backdrop-blur-sm flex items-center justify-center p-4 text-xs text-[#123526]">
+        <div class="bg-white border border-[#DBE4DC] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between pb-2 border-b border-[#CBD8CC]">
+            <h3 class="text-lg font-extrabold text-[#123526]">Edit Venue Details</h3>
+            <button id="btn-close-edit-venue" class="w-8 h-8 rounded-full bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold">✕</button>
           </div>
           <form id="form-edit-venue" class="space-y-3">
             <div>
-              <label class="block text-slate-400 font-bold mb-1">Venue Name</label>
-              <input id="edit-venue-name" type="text" required value="${venue.name}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white" />
+              <label class="block text-[#526759] font-bold mb-1">Venue Name</label>
+              <input id="edit-venue-name" type="text" required value="${venue.name}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29]" />
             </div>
             <div>
-              <label class="block text-slate-400 font-bold mb-1">Locality / Area</label>
-              <input id="edit-venue-area" type="text" required value="${venue.area}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white" />
+              <label class="block text-[#526759] font-bold mb-1">Locality / Area</label>
+              <input id="edit-venue-area" type="text" required value="${venue.area}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29]" />
             </div>
             <div>
-              <label class="block text-slate-400 font-bold mb-1">Starting Base Rate (₹/hr)</label>
-              <input id="edit-venue-price" type="number" min="200" required value="${venue.startingPrice || 1000}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono" />
+              <label class="block text-[#526759] font-bold mb-1">Starting Base Rate (₹/hr)</label>
+              <input id="edit-venue-price" type="number" min="200" required value="${venue.startingPrice || 1000}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] font-mono" />
             </div>
             <div class="flex justify-end gap-2 pt-2">
-              <button type="button" id="btn-cancel-edit-venue" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button>
-              <button type="submit" id="btn-save-edit-venue" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black">Save Venue</button>
+              <button type="button" id="btn-cancel-edit-venue" class="px-4 py-2 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold">Cancel</button>
+              <button type="submit" id="btn-save-edit-venue" class="px-5 py-2 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold">Save Venue</button>
             </div>
           </form>
         </div>
@@ -839,30 +839,30 @@ export class VenueOwnerPortal {
   showEditCourtModal(container, court) {
     const modalContainer = container.querySelector('#walkin-modal-container');
     modalContainer.innerHTML = `
-      <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 text-xs text-white">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-          <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-            <h3 class="text-lg font-black">Edit Court / Facility</h3>
-            <button id="btn-close-edit-court" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300">✕</button>
+      <div class="fixed inset-0 z-50 bg-[#123526]/45 backdrop-blur-sm flex items-center justify-center p-4 text-xs text-[#123526]">
+        <div class="bg-white border border-[#DBE4DC] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between pb-2 border-b border-[#CBD8CC]">
+            <h3 class="text-lg font-extrabold text-[#123526]">Edit Court / Facility</h3>
+            <button id="btn-close-edit-court" class="w-8 h-8 rounded-full bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold">✕</button>
           </div>
           <form id="form-edit-court" class="space-y-3">
             <div>
-              <label class="block text-slate-400 font-bold mb-1">Court Name</label>
-              <input id="edit-court-name" type="text" required value="${court.name}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white" />
+              <label class="block text-[#526759] font-bold mb-1">Court Name</label>
+              <input id="edit-court-name" type="text" required value="${court.name}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29]" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Base (₹/hr)</label>
-                <input id="edit-court-base" type="number" min="200" required value="${court.baseHourlyRate}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono" />
+                <label class="block text-[#526759] font-bold mb-1">Base (₹/hr)</label>
+                <input id="edit-court-base" type="number" min="200" required value="${court.baseHourlyRate}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] font-mono" />
               </div>
               <div>
-                <label class="block text-slate-400 font-bold mb-1">Peak (₹/hr)</label>
-                <input id="edit-court-peak" type="number" min="200" required value="${court.peakHourlyRate}" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono" />
+                <label class="block text-[#526759] font-bold mb-1">Peak (₹/hr)</label>
+                <input id="edit-court-peak" type="number" min="200" required value="${court.peakHourlyRate}" class="w-full bg-[#F8FAF7] border border-[#ADC0AF] focus:border-[#173E2D] focus:bg-white rounded-lg px-3 py-2 text-[#183B29] font-mono" />
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
-              <button type="button" id="btn-cancel-edit-court" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button>
-              <button type="submit" id="btn-save-edit-court" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black">Save Court</button>
+              <button type="button" id="btn-cancel-edit-court" class="px-4 py-2 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold">Cancel</button>
+              <button type="submit" id="btn-save-edit-court" class="px-5 py-2 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold">Save Court</button>
             </div>
           </form>
         </div>

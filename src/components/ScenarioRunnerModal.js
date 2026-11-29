@@ -18,22 +18,22 @@ export class ScenarioRunnerModal {
     if (!modal) {
       modal = document.createElement('div');
       modal.id = 'apex-scenario-runner-modal';
-      modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in';
+      modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123526]/45 backdrop-blur-sm animate-fade-in';
       document.body.appendChild(modal);
     }
 
     modal.innerHTML = `
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden text-white flex flex-col max-h-[90vh]">
+      <div class="bg-white border border-[#DBE4DC] rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden text-[#123526] flex flex-col max-h-[90vh]">
         <!-- Header -->
-        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center justify-between pb-4 border-b border-[#CBD8CC]">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider mb-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8F2DC] text-[#173E2D] border border-[#BCD2AA] text-[10px] font-bold uppercase tracking-wider mb-1">
               ⚡ Multi-Agent Automated Workflows
             </div>
-            <h3 class="text-xl sm:text-2xl font-black text-white">Interactive Workflow Scenario Runner</h3>
-            <p class="text-xs text-slate-400">Execute and observe every business workflow end-to-end with real-time state telemetry</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#123526]">Interactive Workflow Scenario Runner</h3>
+            <p class="text-xs text-[#526759]">Execute and observe every business workflow end-to-end with real-time state telemetry</p>
           </div>
-          <button id="btn-close-scenarios" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">✕</button>
+          <button id="btn-close-scenarios" class="w-8 h-8 rounded-full bg-[#E4EEE2] hover:bg-[#d5e5d2] text-[#153922] font-bold transition">✕</button>
         </div>
 
         <div class="flex-1 overflow-y-auto py-4 space-y-4 pr-1">
@@ -41,121 +41,121 @@ export class ScenarioRunnerModal {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             
             <!-- Scenario 1 -->
-            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between">
+            <div class="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC] hover:border-[#173E2D]/50 transition flex flex-col justify-between">
               <div>
-                <div class="font-bold text-white flex items-center justify-between">
+                <div class="font-bold text-[#123526] flex items-center justify-between gap-2">
                   <span>1. Player Onboarding Flow</span>
-                  <span id="badge-sc-1" class="text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400">READY</span>
+                  <span id="badge-sc-1" class="text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">READY</span>
                 </div>
-                <p class="text-slate-400 text-[11px] mt-1">Registers new player, awards +100 loyalty points, persists to Firestore 'users' collection.</p>
+                <p class="text-[#526759] text-[11px] mt-1">Registers new player, awards +100 loyalty points, persists to Firestore 'users' collection.</p>
               </div>
-              <button id="btn-run-sc-1" class="mt-3 w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">
+              <button id="btn-run-sc-1" class="mt-3 w-full py-2 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold transition">
                 ▶ Run Player Registration
               </button>
             </div>
 
             <!-- Scenario 2 -->
-            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-indigo-500/40 transition flex flex-col justify-between">
+            <div class="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC] hover:border-[#173E2D]/50 transition flex flex-col justify-between">
               <div>
-                <div class="font-bold text-white flex items-center justify-between">
+                <div class="font-bold text-[#123526] flex items-center justify-between gap-2">
                   <span>2. Facility Partner Onboarding</span>
-                  <span id="badge-sc-2" class="text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400">READY</span>
+                  <span id="badge-sc-2" class="text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">READY</span>
                 </div>
-                <p class="text-slate-400 text-[11px] mt-1">Registers turf owner, auto-provisions sports facility with courts, links owner profile.</p>
+                <p class="text-[#526759] text-[11px] mt-1">Registers turf owner, auto-provisions sports facility with courts, links owner profile.</p>
               </div>
-              <button id="btn-run-sc-2" class="mt-3 w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black transition">
+              <button id="btn-run-sc-2" class="mt-3 w-full py-2 rounded-lg bg-[#1E4E39] hover:bg-[#173E2D] text-white font-bold transition">
                 ▶ Run Partner Onboarding
               </button>
             </div>
 
             <!-- Scenario 3 -->
-            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-amber-500/40 transition flex flex-col justify-between">
+            <div class="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC] hover:border-[#6B21A8]/40 transition flex flex-col justify-between">
               <div>
-                <div class="font-bold text-white flex items-center justify-between">
+                <div class="font-bold text-[#123526] flex items-center justify-between gap-2">
                   <span>3. Odd-Hour Pricing Engine</span>
-                  <span id="badge-sc-3" class="text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400">READY</span>
+                  <span id="badge-sc-3" class="text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">READY</span>
                 </div>
-                <p class="text-slate-400 text-[11px] mt-1">Evaluates time bands: 35% Afternoon Grind, 20% Early Bird, 1.2x Peak, and applies 'THANE50'.</p>
+                <p class="text-[#526759] text-[11px] mt-1">Evaluates time bands: 35% Afternoon Grind, 20% Early Bird, 1.2x Peak, and applies 'THANE50'.</p>
               </div>
-              <button id="btn-run-sc-3" class="mt-3 w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">
+              <button id="btn-run-sc-3" class="mt-3 w-full py-2 rounded-lg bg-[#D7F67A] hover:bg-[#c8eb62] text-[#123526] border border-[#BCD2AA] font-extrabold transition">
                 ▶ Run Pricing Engine Test
               </button>
             </div>
 
             <!-- Scenario 4 -->
-            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-rose-500/40 transition flex flex-col justify-between">
+            <div class="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC] hover:border-[#991B1B]/40 transition flex flex-col justify-between">
               <div>
-                <div class="font-bold text-white flex items-center justify-between">
-                  <span>4. Atomic Concurrency Lock & Collision</span>
-                  <span id="badge-sc-4" class="text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400">READY</span>
+                <div class="font-bold text-[#123526] flex items-center justify-between gap-2">
+                  <span>4. Atomic Concurrency Lock &amp; Collision</span>
+                  <span id="badge-sc-4" class="text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">READY</span>
                 </div>
-                <p class="text-slate-400 text-[11px] mt-1">Player A acquires 5-min lease; Player B simultaneously requests same slot & gets blocked atomically.</p>
+                <p class="text-[#526759] text-[11px] mt-1">Player A acquires 5-min lease; Player B simultaneously requests same slot &amp; gets blocked atomically.</p>
               </div>
-              <button id="btn-run-sc-4" class="mt-3 w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black transition">
+              <button id="btn-run-sc-4" class="mt-3 w-full py-2 rounded-lg bg-[#991B1B] hover:bg-red-800 text-white font-bold transition">
                 ▶ Run Concurrency Collision
               </button>
             </div>
 
             <!-- Scenario 5 -->
-            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-cyan-500/40 transition flex flex-col justify-between">
+            <div class="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC] hover:border-[#075985]/40 transition flex flex-col justify-between">
               <div>
-                <div class="font-bold text-white flex items-center justify-between">
+                <div class="font-bold text-[#123526] flex items-center justify-between gap-2">
                   <span>5. Gate QR Pass Check-In</span>
-                  <span id="badge-sc-5" class="text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400">READY</span>
+                  <span id="badge-sc-5" class="text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">READY</span>
                 </div>
-                <p class="text-slate-400 text-[11px] mt-1">Partner scans player QR token; marks status CHECKED_IN; logs gate audit trail.</p>
+                <p class="text-[#526759] text-[11px] mt-1">Partner scans player QR token; marks status CHECKED_IN; logs gate audit trail.</p>
               </div>
-              <button id="btn-run-sc-5" class="mt-3 w-full py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-black transition">
+              <button id="btn-run-sc-5" class="mt-3 w-full py-2 rounded-lg bg-[#075985] hover:bg-sky-800 text-white font-bold transition">
                 ▶ Run Gate QR Check-In
               </button>
             </div>
 
             <!-- Scenario 6 -->
-            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-purple-500/40 transition flex flex-col justify-between">
+            <div class="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC] hover:border-[#6B21A8]/40 transition flex flex-col justify-between">
               <div>
-                <div class="font-bold text-white flex items-center justify-between">
-                  <span>6. 3-Tier Cancellation & Refund</span>
-                  <span id="badge-sc-6" class="text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400">READY</span>
+                <div class="font-bold text-[#123526] flex items-center justify-between gap-2">
+                  <span>6. 3-Tier Cancellation &amp; Refund</span>
+                  <span id="badge-sc-6" class="text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">READY</span>
                 </div>
-                <p class="text-slate-400 text-[11px] mt-1">Evaluates refund eligibility; cancels booking; releases availability slot; creates refund ledger entry.</p>
+                <p class="text-[#526759] text-[11px] mt-1">Evaluates refund eligibility; cancels booking; releases availability slot; creates refund ledger entry.</p>
               </div>
-              <button id="btn-run-sc-6" class="mt-3 w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black transition">
+              <button id="btn-run-sc-6" class="mt-3 w-full py-2 rounded-lg bg-[#6B21A8] hover:bg-purple-800 text-white font-bold transition">
                 ▶ Run Fair Refund Rollback
               </button>
             </div>
 
             <!-- Scenario 7 -->
-            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between sm:col-span-2">
+            <div class="p-3.5 rounded-xl bg-[#F8FAF7] border border-[#DBE4DC] hover:border-[#173E2D]/50 transition flex flex-col justify-between sm:col-span-2">
               <div>
-                <div class="font-bold text-white flex items-center justify-between">
-                  <span>7. Owner Walk-In & Offline Reservation</span>
-                  <span id="badge-sc-7" class="text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400">READY</span>
+                <div class="font-bold text-[#123526] flex items-center justify-between gap-2">
+                  <span>7. Owner Walk-In &amp; Offline Reservation</span>
+                  <span id="badge-sc-7" class="text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]">READY</span>
                 </div>
-                <p class="text-slate-400 text-[11px] mt-1">Facility owner records an offline cash customer or blocks a slot for floodlight maintenance.</p>
+                <p class="text-[#526759] text-[11px] mt-1">Facility owner records an offline cash customer or blocks a slot for floodlight maintenance.</p>
               </div>
-              <button id="btn-run-sc-7" class="mt-3 w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black transition">
+              <button id="btn-run-sc-7" class="mt-3 w-full py-2 rounded-lg bg-[#E4EEE2] hover:bg-[#d5e5d2] border border-[#BCD2AA] text-[#153922] font-bold transition">
                 ▶ Run Walk-In Reservation
               </button>
             </div>
 
           </div>
 
-          <!-- Live Output Console -->
+          <!-- Live Output Console (Pitch Forest Terminal Contrast) -->
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-400">Live Execution Console</span>
-              <button id="btn-clear-console" class="text-[10px] text-slate-500 hover:text-white">Clear</button>
+              <span class="font-bold text-[#526759]">Live Execution Console</span>
+              <button id="btn-clear-console" class="text-[11px] text-[#526759] hover:text-[#123526] font-semibold">Clear</button>
             </div>
-            <div id="scenario-console" class="h-44 bg-slate-950 border border-slate-800 rounded-2xl p-4 font-mono text-[11px] overflow-y-auto space-y-1 text-slate-300">
-              <div class="text-slate-600">// Select a scenario above to execute and verify state mutations in real time...</div>
+            <div id="scenario-console" class="h-44 bg-[#123526] border border-[#1E4E39] rounded-xl p-4 font-mono text-[11px] overflow-y-auto space-y-1 text-[#E8F2DC]">
+              <div class="text-[#9AB59D]">// Select a scenario above to execute and verify state mutations in real time...</div>
             </div>
           </div>
         </div>
 
         <!-- Footer -->
-        <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-          <span>All 7 Workflows Active & Compliant with Firebase Spark Free Tier</span>
-          <button id="btn-run-all" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-indigo-600 hover:opacity-90 text-white font-bold transition">
+        <div class="pt-4 border-t border-[#CBD8CC] flex flex-wrap items-center justify-between gap-2 text-xs text-[#526759]">
+          <span>All 7 Workflows Active &amp; Compliant with Firebase Spark Free Tier</span>
+          <button id="btn-run-all" class="px-5 py-2 rounded-lg bg-[#173E2D] hover:bg-[#1E4E39] text-white font-bold transition shadow-sm">
             ▶ Run All Scenarios (Automated)
           </button>
         </div>
@@ -170,16 +170,16 @@ export class ScenarioRunnerModal {
       const line = document.createElement('div');
       const time = new Date().toLocaleTimeString('en-IN', { hour12: false });
       if (type === 'pass') {
-        line.className = 'text-emerald-400 font-bold';
+        line.className = 'text-[#D7F67A] font-bold';
         line.textContent = `[${time}] ✓ ${msg}`;
       } else if (type === 'warn') {
-        line.className = 'text-amber-400';
+        line.className = 'text-amber-300';
         line.textContent = `[${time}] ⚠️ ${msg}`;
       } else if (type === 'err') {
-        line.className = 'text-rose-400 font-bold';
+        line.className = 'text-rose-300 font-bold';
         line.textContent = `[${time}] ✗ ${msg}`;
       } else {
-        line.className = 'text-slate-300';
+        line.className = 'text-[#E8F2DC]';
         line.textContent = `[${time}] ${msg}`;
       }
       consoleEl.appendChild(line);
@@ -195,11 +195,11 @@ export class ScenarioRunnerModal {
       if (!el) return;
       el.textContent = text;
       if (status === 'pass') {
-        el.className = 'text-[9px] px-2 py-0.5 rounded font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+        el.className = 'text-[9px] px-2 py-0.5 rounded font-mono bg-[#EAF4D2] text-[#173E2D] border border-[#BCD2AA] font-bold';
       } else if (status === 'running') {
-        el.className = 'text-[9px] px-2 py-0.5 rounded font-mono bg-amber-500/20 text-amber-400 animate-pulse';
+        el.className = 'text-[9px] px-2 py-0.5 rounded font-mono bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] animate-pulse font-bold';
       } else {
-        el.className = 'text-[9px] px-2 py-0.5 rounded font-mono bg-slate-800 text-slate-400';
+        el.className = 'text-[9px] px-2 py-0.5 rounded font-mono bg-[#E4EEE2] text-[#153922] border border-[#DBE4DC]';
       }
     };
 
