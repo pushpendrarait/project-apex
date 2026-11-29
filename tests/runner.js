@@ -23,6 +23,14 @@ import path from 'path';
 let passedTests = 0;
 let totalTests = 0;
 
+function futureDate(daysAhead = 4) {
+  const d = new Date(Date.now() + daysAhead * 86400000);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 function assert(condition, testName) {
   totalTests++;
   if (condition) {
@@ -135,9 +143,10 @@ async function runTests() {
   // TEST SUITE 4: Atomic Booking Commit & Cancellation Tiers
   console.log('\n--- SUITE 4: Booking Commit & 3-Tier Cancellation ---');
   // First lock a slot for booking commit
+  const s4Date = futureDate(4);
   await ConcurrencyService.acquireLock({
     courtId: 'court_thane_01_crk',
-    date: '2026-11-30',
+    date: s4Date,
     slot: '10:00',
     userId: 'demo_player'
   });
@@ -151,7 +160,7 @@ async function runTests() {
     courtId: 'court_thane_01_crk',
     courtName: 'Main Arena 8v8 Box Cricket',
     sport: 'cricket',
-    date: '2026-11-30',
+    date: s4Date,
     slot: '10:00',
     pricing: { baseRate: 1200, total: 1220, isOddHour: false },
     paymentMethod: 'UPI'

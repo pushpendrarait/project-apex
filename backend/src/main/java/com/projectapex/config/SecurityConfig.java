@@ -35,6 +35,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/venues/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/availability").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/slots/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/users/me").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/webhooks/razorpay").permitAll()
                         .requestMatchers("/api/v1/health", "/actuator/**", "/error").permitAll()
                         .requestMatchers("/api/v1/owner/**", "/api/v1/gate/**", "/api/v1/facilities/**").hasAnyRole("OWNER", "ADMIN")

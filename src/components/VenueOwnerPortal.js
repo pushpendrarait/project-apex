@@ -125,7 +125,7 @@ export class VenueOwnerPortal {
                       if (mc) mockDb.data.courts[mc.courtId] = mc;
                     });
                   }
-                } catch (ignored) {}
+                } catch (ignored) { }
               }
             }
             if (!mockDb.data.venues[this.venueId] || mockDb.data.venues[this.venueId].ownerId !== this.ownerId) {
@@ -133,17 +133,21 @@ export class VenueOwnerPortal {
             }
             mockDb.persist();
           }
-        }).catch(() => {}),
-        BookingService.syncOwnerBookingsFromBackend().catch(() => {})
+        }).catch(() => { }),
+        BookingService.syncOwnerBookingsFromBackend().catch(() => { })
       ]).then(() => {
-        if (container.isConnected) this.render(container);
+        if (container.isConnected && !container.querySelector('#walkin-modal-container > *')) {
+          this.render(container);
+        }
       });
     }
 
     const ownerVenues = Object.values(mockDb.data.venues).filter(v => v.ownerId === this.ownerId);
-    const preferredVenue = (currentUser.venueId && mockDb.data.venues[currentUser.venueId])
-      || mockDb.data.venues[this.venueId]
+    const activeSelectedOwnerVenue = ownerVenues.find(v => v.venueId === this.venueId);
+    const preferredVenue = activeSelectedOwnerVenue
+      || (currentUser.venueId && mockDb.data.venues[currentUser.venueId])
       || ownerVenues[0]
+      || mockDb.data.venues[this.venueId]
       || Object.values(mockDb.data.venues)[0];
     this.venueId = preferredVenue?.venueId || this.venueId;
     const venue = preferredVenue;
@@ -301,22 +305,22 @@ export class VenueOwnerPortal {
                 No active bookings recorded yet today for this facility.
               </div>
             ` : bookings.map(b => {
-              const isCheckedIn = b.status === 'CHECKED_IN';
-              const isCancelled = b.status === 'CANCELLED';
-              const isWalkIn = b.source === 'walk_in' || b.payment?.method === 'CASH';
+      const isCheckedIn = b.status === 'CHECKED_IN';
+      const isCancelled = b.status === 'CANCELLED';
+      const isWalkIn = b.source === 'walk_in' || b.payment?.method === 'CASH';
 
-              let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">CONFIRMED</span>`;
-              if (isCheckedIn) {
-                statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">CHECKED IN</span>`;
-              } else if (isCancelled) {
-                statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/10 text-red-400 border border-red-500/30">CANCELLED</span>`;
-              }
+      let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">CONFIRMED</span>`;
+      if (isCheckedIn) {
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">CHECKED IN</span>`;
+      } else if (isCancelled) {
+        statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/10 text-red-400 border border-red-500/30">CANCELLED</span>`;
+      }
 
-              const sourceBadge = isWalkIn
-                ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30">WALK-IN (CASH)</span>`
-                : `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-blue-500/10 text-blue-400 border border-blue-500/30">ONLINE</span>`;
+      const sourceBadge = isWalkIn
+        ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30">WALK-IN (CASH)</span>`
+        : `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-blue-500/10 text-blue-400 border border-blue-500/30">ONLINE</span>`;
 
-              return `
+      return `
                 <div class="bg-slate-900 border border-slate-800 hover:border-slate-700 transition p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div class="space-y-1">
                     <div class="flex items-center gap-2">
@@ -346,7 +350,7 @@ export class VenueOwnerPortal {
                   </div>
                 </div>
               `;
-            }).join('')}
+    }).join('')}
           </div>
         </div>
       </div>
@@ -378,16 +382,24 @@ export class VenueOwnerPortal {
       if (venue) this.showEditVenueModal(container, venue);
     });
 
-    container.querySelector('#btn-owner-delete-venue')?.addEventListener('click', async () => {
+    container.querySelector('#btn-owner-delete-venue')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
       const venue = VenueService.getVenueById(this.venueId);
       if (!venue) return;
+      btn.disabled = true;
       try {
         await VenueService.deleteVenueAndSync(venue.venueId);
         this._statusMessage = { isError: false, text: `✓ Venue "${venue.name}" deleted.` };
         const remaining = Object.values(mockDb.data.venues).filter(v => v.ownerId === this.ownerId);
+        const activeUser = UserService.getCurrentUser();
+        if (activeUser && activeUser.venueId === venue.venueId) {
+          activeUser.venueId = remaining[0]?.venueId || null;
+          mockDb.persist();
+        }
         this.venueId = remaining[0]?.venueId || Object.keys(mockDb.data.venues)[0];
         this.render(container);
       } catch (err) {
+        btn.disabled = false;
         this._statusMessage = { isError: true, text: `❌ Delete failed: ${err.message}` };
         this.render(container);
       }

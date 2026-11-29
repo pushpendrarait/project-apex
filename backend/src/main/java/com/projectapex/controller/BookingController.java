@@ -43,27 +43,27 @@ public class BookingController {
     }
 
     /**
-     * POST /api/v1/bookings/initiate - Atomically holds slots and creates Razorpay Order
+     * POST /api/v1/bookings/initiate - Atomically holds slots and creates Razorpay
+     * Order
      */
     @PostMapping("/bookings/initiate")
     public ResponseEntity<ApiResponse<Map<String, Object>>> initiateBooking(
             @Valid @RequestBody InitiateBookingRequest req,
-            Authentication auth
-    ) {
+            Authentication auth) {
         String userId = requireUserId(auth);
         Map<String, Object> res = bookingService.initiateBooking(req, userId);
         return ResponseEntity.ok(ApiResponse.ok("Booking initiated. 10-minute slot hold acquired.", res));
     }
 
     /**
-     * POST /api/v1/bookings/{bookingId}/verify-payment - Verifies Razorpay signature & confirms booking
+     * POST /api/v1/bookings/{bookingId}/verify-payment - Verifies Razorpay
+     * signature & confirms booking
      */
     @PostMapping("/bookings/{bookingId}/verify-payment")
     public ResponseEntity<ApiResponse<BookingRecord>> verifyPayment(
             @PathVariable String bookingId,
             @Valid @RequestBody VerifyPaymentRequest req,
-            Authentication auth
-    ) {
+            Authentication auth) {
         String callerUid = requireUserId(auth);
         BookingRecord existing = bookingService.getBooking(bookingId);
         if (!callerUid.equals(existing.getUserId()) && !isAdmin(auth)) {
@@ -76,7 +76,7 @@ public class BookingController {
     /**
      * GET /api/v1/bookings/my or /api/v1/bookings/my-passes - Player's bookings
      */
-    @GetMapping({"/bookings/my", "/bookings/my-passes"})
+    @GetMapping({ "/bookings/my", "/bookings/my-passes" })
     public ResponseEntity<ApiResponse<List<BookingRecord>>> getMyBookings(Authentication auth) {
         String userId = requireUserId(auth);
         List<BookingRecord> bookings = bookingService.getPlayerBookings(userId);
@@ -84,7 +84,8 @@ public class BookingController {
     }
 
     /**
-     * GET /api/v1/bookings/{bookingId} - Booking details (Strict user/owner isolation)
+     * GET /api/v1/bookings/{bookingId} - Booking details (Strict user/owner
+     * isolation)
      */
     @GetMapping("/bookings/{bookingId}")
     public ResponseEntity<ApiResponse<BookingRecord>> getBooking(@PathVariable String bookingId, Authentication auth) {
@@ -98,28 +99,28 @@ public class BookingController {
     }
 
     /**
-     * PUT / PATCH /api/v1/bookings/{bookingId} - Reschedule / update booking details atomically
+     * PUT / PATCH /api/v1/bookings/{bookingId} - Reschedule / update booking
+     * details atomically
      */
-    @RequestMapping(value = "/bookings/{bookingId}", method = {RequestMethod.PUT, RequestMethod.PATCH})
+    @RequestMapping(value = "/bookings/{bookingId}", method = { RequestMethod.PUT, RequestMethod.PATCH })
     public ResponseEntity<ApiResponse<BookingRecord>> updateBooking(
             @PathVariable String bookingId,
             @RequestBody UpdateBookingRequest req,
-            Authentication auth
-    ) {
+            Authentication auth) {
         String userId = requireUserId(auth);
         BookingRecord updated = bookingService.updateBookingByPlayer(bookingId, userId, req, isAdmin(auth));
         return ResponseEntity.ok(ApiResponse.ok("Booking updated and rescheduled successfully", updated));
     }
 
     /**
-     * POST /api/v1/bookings/{bookingId}/cancel - Player cancellation with 3-tier policy
+     * POST /api/v1/bookings/{bookingId}/cancel - Player cancellation with 3-tier
+     * policy
      */
     @PostMapping("/bookings/{bookingId}/cancel")
     public ResponseEntity<ApiResponse<BookingRecord>> cancelBooking(
             @PathVariable String bookingId,
             @RequestBody(required = false) CancelBookingRequest req,
-            Authentication auth
-    ) {
+            Authentication auth) {
         String userId = requireUserId(auth);
         String reason = req != null && req.getReason() != null ? req.getReason() : "Player requested cancellation";
         BookingRecord cancelled = bookingService.cancelBookingByPlayer(bookingId, userId, reason);
@@ -127,7 +128,8 @@ public class BookingController {
     }
 
     /**
-     * DELETE /api/v1/bookings/{bookingId} - Delete booking & release any active slot locks
+     * DELETE /api/v1/bookings/{bookingId} - Delete booking & release any active
+     * slot locks
      */
     @DeleteMapping("/bookings/{bookingId}")
     public ResponseEntity<ApiResponse<Void>> deleteBooking(@PathVariable String bookingId, Authentication auth) {
@@ -164,8 +166,7 @@ public class BookingController {
                 req.getSlot(),
                 req.getCustomerName(),
                 req.getCustomerPhone(),
-                req.getAmountCollected()
-        );
+                req.getAmountCollected());
         return ResponseEntity.ok(ApiResponse.ok("Walk-in booking recorded", b));
     }
 }

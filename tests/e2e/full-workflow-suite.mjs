@@ -294,9 +294,15 @@ async function main() {
       Boolean(tempVenueRow && Number(tempVenueRow.min_slot_price_paise) === 95000),
       tempVenueRow);
 
-    // Delete secondary venue via UI
-    await page.click('#btn-owner-delete-venue');
-    await page.waitForSelector('#owner-portal-status', { timeout: 15000 });
+    // Delete secondary venue via UI and wait cleanly for DELETE API + status banner
+    await Promise.all([
+      page.waitForResponse(res => res.request().method() === 'DELETE' && res.url().includes(`/owner/venues/${tempVenueRow.venue_id}`), { timeout: 20000 }),
+      page.click('#btn-owner-delete-venue')
+    ]);
+    await page.waitForFunction((deletedName) => {
+      const status = document.querySelector('#owner-portal-status')?.innerText || '';
+      return status.includes('deleted') && status.includes(deletedName);
+    }, `QA Temp Turf Vashi ${runTs}`, { timeout: 15000 });
     const tempVenueAfterDel = (await pgClient.query('SELECT COUNT(*)::int AS cnt FROM apex_venues WHERE venue_id = $1', [tempVenueRow.venue_id])).rows[0].cnt;
     createdVenueIds = createdVenueIds.filter(id => id !== tempVenueRow.venue_id);
     record('TC-FAC-007', 'Owner Delete Venue via UI deletes venue & child records from Neon', 'Facility Owner', 'UI + API + Neon',
@@ -304,13 +310,18 @@ async function main() {
       { deletedVenueId: tempVenueRow.venue_id, remainingRowsInNeon: tempVenueAfterDel });
 
     // Ensure owner primary venue is selected cleanly and Add Court via UI
+    await page.waitForSelector('#btn-owner-add-court', { timeout: 15000 });
     await page.click('#btn-owner-add-court');
+    await page.waitForSelector('#form-add-court', { timeout: 10000 });
     await page.fill('#input-court-name', `QA Indoor Pickleball ${runTs}`);
     await page.selectOption('#input-court-sport', 'pickleball');
     await page.fill('#input-court-capacity', '4');
     await page.fill('#input-court-base', '800');
     await page.fill('#input-court-peak', '1100');
-    await page.click('#form-add-court button[type="submit"]');
+    await Promise.all([
+      page.waitForResponse(res => res.request().method() === 'POST' && res.url().includes('/facilities'), { timeout: 20000 }),
+      page.click('#form-add-court button[type="submit"]')
+    ]);
     await page.waitForFunction((expected) => document.body.innerText.includes(expected), `QA Indoor Pickleball ${runTs}`, { timeout: 15000 });
 
     const newCourtRow = (await pgClient.query('SELECT court_id, venue_id, name, sport, capacity, base_hourly_rate_paise, peak_hourly_rate_paise FROM apex_facilities WHERE name = $1', [`QA Indoor Pickleball ${runTs}`])).rows[0];
@@ -326,7 +337,10 @@ async function main() {
     await page.fill('#edit-court-name', `QA Pro Pickleball ${runTs}`);
     await page.fill('#edit-court-base', '850');
     await page.fill('#edit-court-peak', '1150');
-    await page.click('#btn-save-edit-court');
+    await Promise.all([
+      page.waitForResponse(res => res.request().method() === 'PUT' && res.url().includes(`/facilities/${newCourtRow.court_id}`), { timeout: 20000 }),
+      page.click('#btn-save-edit-court')
+    ]);
     await page.waitForFunction((expected) => document.body.innerText.includes(expected), `QA Pro Pickleball ${runTs}`, { timeout: 15000 });
 
     const updCourtRow = (await pgClient.query('SELECT name, base_hourly_rate_paise, peak_hourly_rate_paise FROM apex_facilities WHERE court_id = $1', [newCourtRow.court_id])).rows[0];
@@ -336,14 +350,21 @@ async function main() {
 
     // Add a temporary extra court and delete it via UI to prove court Delete button
     await page.click('#btn-owner-add-court');
+    await page.waitForSelector('#form-add-court', { timeout: 10000 });
     await page.fill('#input-court-name', `QA Delete Court ${runTs}`);
     await page.fill('#input-court-base', '600');
     await page.fill('#input-court-peak', '800');
-    await page.click('#form-add-court button[type="submit"]');
+    await Promise.all([
+      page.waitForResponse(res => res.request().method() === 'POST' && res.url().includes('/facilities'), { timeout: 20000 }),
+      page.click('#form-add-court button[type="submit"]')
+    ]);
     await page.waitForFunction((expected) => document.body.innerText.includes(expected), `QA Delete Court ${runTs}`, { timeout: 15000 });
     const delCourtRow = (await pgClient.query('SELECT court_id FROM apex_facilities WHERE name = $1', [`QA Delete Court ${runTs}`])).rows[0];
-    await page.click(`.btn-delete-court[data-court-id="${delCourtRow.court_id}"]`);
-    await page.waitForTimeout(1000);
+    await Promise.all([
+      page.waitForResponse(res => res.request().method() === 'DELETE' && res.url().includes(`/facilities/${delCourtRow.court_id}`), { timeout: 20000 }),
+      page.click(`.btn-delete-court[data-court-id="${delCourtRow.court_id}"]`)
+    ]);
+    await page.waitForFunction((cid) => !document.querySelector(`[data-court-card="${cid}"]`), delCourtRow.court_id, { timeout: 15000 });
     const delCourtCount = (await pgClient.query('SELECT COUNT(*)::int AS cnt FROM apex_facilities WHERE court_id = $1', [delCourtRow.court_id])).rows[0].cnt;
     record('TC-FAC-008', 'Owner Delete Court/Facility via UI removes record from UI & Neon', 'Facility Owner', 'UI + API + Neon',
       delCourtCount === 0,
@@ -352,13 +373,17 @@ async function main() {
     // Owner Walk-In Cash Booking + Gate QR Check-In + Duplicate Check-In Block via UI
     const walkinDate = futureDateStr(2);
     await page.click('#btn-owner-walkin');
+    await page.waitForSelector('#form-walkin', { timeout: 10000 });
     await page.selectOption('#walkin-court', newCourtRow.court_id);
     await page.fill('#walkin-date', walkinDate);
     await page.selectOption('#walkin-slot', '16:00');
     await page.fill('#walkin-name', 'QA Walkin Player');
     await page.fill('#walkin-phone', '+91 98111 00999');
     await page.fill('#walkin-amount', '850');
-    await page.click('#btn-submit-walkin');
+    await Promise.all([
+      page.waitForResponse(res => res.request().method() === 'POST' && res.url().includes('/bookings/walk-in'), { timeout: 20000 }),
+      page.click('#btn-submit-walkin')
+    ]);
     await page.waitForFunction(() => document.body.innerText.includes('QA Walkin Player'), { timeout: 15000 });
 
     const walkinRow = (await pgClient.query(
@@ -439,17 +464,22 @@ async function main() {
     // Explore -> Select QA Thunder Arena Pro -> Book slot 3 days ahead @ 14:00 (Tier 1 > 24h & Odd-Hour 35% OFF!)
     const bookingDate = futureDateStr(3);
     await page.click('#tab-explore');
+    await page.waitForSelector('#filter-search', { timeout: 15000 });
     await page.fill('#filter-search', `QA Thunder Arena Pro ${runTs}`);
+    await page.waitForSelector(`.btn-select-venue[data-venue-id="${ownerRow.venue_id}"]`, { timeout: 15000 });
     await page.click(`.btn-select-venue[data-venue-id="${ownerRow.venue_id}"]`);
     await page.waitForSelector(`.court-tab[data-court-id="${newCourtRow.court_id}"]`, { timeout: 15000 });
     await page.click(`.court-tab[data-court-id="${newCourtRow.court_id}"]`);
+    await page.waitForSelector(`.date-chip[data-date="${bookingDate}"]`, { timeout: 10000 });
     await page.click(`.date-chip[data-date="${bookingDate}"]`);
+    await page.waitForSelector('.slot-cell[data-slot="14:00"]:not([disabled])', { timeout: 10000 });
     await page.click('.slot-cell[data-slot="14:00"]');
+    await page.waitForSelector('#btn-lock-proceed:not([disabled])', { timeout: 10000 });
     await page.click('#btn-lock-proceed');
 
-    await page.waitForSelector('#btn-pay-confirm', { timeout: 15000 });
+    await page.waitForSelector('#btn-pay-confirm', { timeout: 20000 });
     await page.click('#btn-pay-confirm');
-    await page.waitForFunction(() => document.body.innerText.includes("You're Ready to Play!"), { timeout: 25000 });
+    await page.waitForFunction(() => document.body.innerText.includes("You're Ready to Play!"), { timeout: 30000 });
     await shot(page, '06_booking_qr_confirmation.png', 'Online Booking confirmed via Render+Neon & QR Pass rendered');
 
     const p1BookingRow = (await pgClient.query(

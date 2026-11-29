@@ -219,7 +219,7 @@ class BackendApplicationTests {
     @DisplayName("Workflow 6: 3-Tier Cancellation & Automated Refund Engine")
     void testThreeTierCancellation() {
         String courtId = "court_thane_01_fb";
-        String date = "2026-11-30";
+        String date = java.time.LocalDate.now().plusDays(4).toString();
         String slot = "15:00";
         String userId = "usr_cancel_test_player";
 

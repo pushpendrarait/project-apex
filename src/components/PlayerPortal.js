@@ -67,7 +67,7 @@ export class PlayerPortal {
     if (typeof window !== 'undefined' && ApiClient.getToken() && this._syncedUid !== user.uid) {
       this._syncedUid = user.uid;
       BookingService.syncMyBookingsFromBackend().then(() => {
-        if (container.isConnected) {
+        if (container.isConnected && !container.querySelector('#player-modal-container > *')) {
           this.render(container);
         }
       });

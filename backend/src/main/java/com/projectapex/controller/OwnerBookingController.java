@@ -36,8 +36,7 @@ public class OwnerBookingController {
     public ResponseEntity<ApiResponse<List<BookingRecord>>> getOwnerBookings(
             @RequestParam(required = false) String date,
             @RequestParam(required = false) String status,
-            Authentication auth
-    ) {
+            Authentication auth) {
         String ownerId = resolveActorId(auth);
         List<BookingRecord> bookings = bookingService.getOwnerBookings(ownerId, date, status);
         return ResponseEntity.ok(ApiResponse.ok("Owner bookings retrieved", bookings));
@@ -47,8 +46,7 @@ public class OwnerBookingController {
     public ResponseEntity<ApiResponse<BookingRecord>> updateStatus(
             @PathVariable String bookingId,
             @RequestBody Map<String, String> body,
-            Authentication auth
-    ) {
+            Authentication auth) {
         String ownerId = resolveActorId(auth);
         String status = body.getOrDefault("status", "COMPLETED");
         BookingRecord b = bookingService.updateBookingStatusByOwner(bookingId, ownerId, status);
@@ -59,10 +57,10 @@ public class OwnerBookingController {
     public ResponseEntity<ApiResponse<BookingRecord>> emergencyCancel(
             @PathVariable String bookingId,
             @RequestBody(required = false) Map<String, String> body,
-            Authentication auth
-    ) {
+            Authentication auth) {
         String ownerId = resolveActorId(auth);
-        String reason = body != null ? body.getOrDefault("reason", "Venue emergency / maintenance") : "Venue emergency / maintenance";
+        String reason = body != null ? body.getOrDefault("reason", "Venue emergency / maintenance")
+                : "Venue emergency / maintenance";
         BookingRecord b = bookingService.cancelBookingByOwner(bookingId, ownerId, reason);
         return ResponseEntity.ok(ApiResponse.ok("Booking cancelled with 100% full refund to player", b));
     }

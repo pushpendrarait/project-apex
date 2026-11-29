@@ -1,0 +1,211 @@
+{
+  "executedAt": "2026-11-28T14:02:04.742Z",
+  "webUrl": "https://project-apex-pushp.web.app",
+  "apiUrl": "https://project-apex-backend-fqe3.onrender.com/api/v1",
+  "chromiumExecutable": "C:\\Users\\pushp\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
+  "cases": [
+    {
+      "id": "TC-ARC-003",
+      "title": "Render /api/v1/health & Neon SSL DB connected",
+      "persona": "System",
+      "tier": "Tier 2 + Tier 3",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:08.998Z",
+      "details": {
+        "warmLatencyMs": 215,
+        "health": {
+          "status": "UP",
+          "service": "project-apex-backend",
+          "hosting": "Render",
+          "runtime": "Java 21 LTS + Spring Boot 3.2.x",
+          "database": "Neon PostgreSQL",
+          "dbConnected": true,
+          "usersCount": 5,
+          "venuesCount": 5,
+          "bookingsCount": 0,
+          "timestamp": 1795874530140
+        }
+      }
+    },
+    {
+      "id": "TC-DB-000",
+      "title": "Neon Serverless PostgreSQL 13-table baseline queried",
+      "persona": "Admin",
+      "tier": "Tier 3",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:10.033Z",
+      "details": {
+        "apex_users": 5,
+        "apex_venues": 5,
+        "apex_resources": 9,
+        "apex_schedule_rules": 9,
+        "apex_date_overrides": 0,
+        "apex_slot_locks": 0,
+        "apex_discounts": 4,
+        "apex_bookings": 0,
+        "apex_payments": 0,
+        "apex_otp_sessions": 0,
+        "apex_webhook_events": 0,
+        "apex_facilities": 3,
+        "apex_audit_logs": 0
+      }
+    },
+    {
+      "id": "TC-ARC-001",
+      "title": "CORS allows Firebase Hosting origin project-apex-pushp.web.app",
+      "persona": "Guest",
+      "tier": "Tier 1 -> Tier 2",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:10.120Z",
+      "details": {
+        "status": 200,
+        "allowOrigin": "https://project-apex-pushp.web.app"
+      }
+    },
+    {
+      "id": "TC-ARC-002",
+      "title": "Tier 1 Firebase Hosting serves UI cleanly with zero DB/API secrets",
+      "persona": "Guest",
+      "tier": "Tier 1",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:11.046Z",
+      "details": {
+        "httpStatus": 200,
+        "secretLeakDetected": false
+      }
+    },
+    {
+      "id": "TC-USR-011",
+      "title": "Guest /users/me returns null & protected endpoints reject anonymous caller",
+      "persona": "Guest",
+      "tier": "Tier 2 Security",
+      "status": "FAIL",
+      "timestamp": "2026-11-28T14:02:11.239Z",
+      "details": {
+        "guestMeStatus": 403,
+        "bookingsMyStatus": 403
+      }
+    },
+    {
+      "id": "TC-UI-001",
+      "title": "Live web landing renders venues & green Render + Neon health badge",
+      "persona": "Guest",
+      "tier": "Tier 1 UI",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:18.434Z",
+      "details": {}
+    },
+    {
+      "id": "TC-USR-003",
+      "title": "UI Facility Owner registration persists User, Venue, Facility, Resource & ScheduleRule to Neon",
+      "persona": "Facility Owner",
+      "tier": "UI + API + Neon",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:28.184Z",
+      "details": {
+        "ownerUid": "usr_qa_owner_kadam_1736",
+        "role": "venue_owner",
+        "venueId": "venue_qa_owner_kadam_980",
+        "venueName": "QA Thunder Arena 524742",
+        "dbPricePaise": "120000"
+      }
+    },
+    {
+      "id": "TC-FAC-005",
+      "title": "Owner Edit Venue via UI persists updated name & integer paise price to Neon",
+      "persona": "Facility Owner",
+      "tier": "UI + API + Neon",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:29.188Z",
+      "details": {
+        "name": "QA Thunder Arena Pro 524742",
+        "locality": "Hiranandani Estate",
+        "min_slot_price_paise": "125000"
+      }
+    },
+    {
+      "id": "TC-FAC-003",
+      "title": "Owner Add New Facility/Venue via UI creates venue + court in Neon",
+      "persona": "Facility Owner",
+      "tier": "UI + API + Neon",
+      "status": "PASS",
+      "timestamp": "2026-11-28T14:02:32.728Z",
+      "details": {
+        "venue_id": "venue_qa_temp_turf_vashi_524742_767",
+        "name": "QA Temp Turf Vashi 524742",
+        "min_slot_price_paise": "95000"
+      }
+    },
+    {
+      "id": "TC-FAC-007",
+      "title": "Owner Delete Venue via UI deletes venue & child records from Neon",
+      "persona": "Facility Owner",
+      "tier": "UI + API + Neon",
+      "status": "FAIL",
+      "timestamp": "2026-11-28T14:02:32.883Z",
+      "details": {
+        "deletedVenueId": "venue_qa_temp_turf_vashi_524742_767",
+        "remainingRowsInNeon": 1
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "filename": "01_landing_explore.png",
+      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\01_landing_explore.png",
+      "caption": "Live Firebase UI connected to Render + Neon PostgreSQL"
+    },
+    {
+      "filename": "02_owner_registered_portal.png",
+      "path": "c:\\Users\\pushp\\googlews\\project-apex\\docs\\qa\\screenshots\\02_owner_registered_portal.png",
+      "caption": "Facility Owner registered via UI & Partner Portal loaded"
+    }
+  ],
+  "dbSnapshots": {
+    "baselineCounts": {
+      "apex_users": 5,
+      "apex_venues": 5,
+      "apex_resources": 9,
+      "apex_schedule_rules": 9,
+      "apex_date_overrides": 0,
+      "apex_slot_locks": 0,
+      "apex_discounts": 4,
+      "apex_bookings": 0,
+      "apex_payments": 0,
+      "apex_otp_sessions": 0,
+      "apex_webhook_events": 0,
+      "apex_facilities": 3,
+      "apex_audit_logs": 0
+    },
+    "postCleanupCounts": {
+      "apex_users": 5,
+      "apex_venues": 6,
+      "apex_resources": 10,
+      "apex_schedule_rules": 10,
+      "apex_date_overrides": 0,
+      "apex_slot_locks": 0,
+      "apex_discounts": 4,
+      "apex_bookings": 0,
+      "apex_payments": 0,
+      "apex_otp_sessions": 0,
+      "apex_webhook_events": 0,
+      "apex_facilities": 4,
+      "apex_audit_logs": 0
+    }
+  },
+  "cleanup": {
+    "removedBookings": [],
+    "removedCourts": [],
+    "removedVenues": [
+      "venue_qa_owner_kadam_980"
+    ],
+    "removedUsers": [
+      "usr_qa_owner_kadam_1736"
+    ]
+  },
+  "summary": {
+    "passed": 8,
+    "failed": 2,
+    "total": 10
+  }
+}

@@ -56,10 +56,14 @@ public class UserController {
         if (user == null) {
             throw new IllegalArgumentException("User profile not found: " + uid);
         }
-        if (req.getFullName() != null && !req.getFullName().isBlank()) user.setFullName(req.getFullName().trim());
-        if (req.getPhone() != null && !req.getPhone().isBlank()) user.setPhone(req.getPhone().trim());
-        if (req.getCity() != null && !req.getCity().isBlank()) user.setCity(req.getCity().trim());
-        if (req.getPreferredSports() != null) user.setPreferredSports(req.getPreferredSports());
+        if (req.getFullName() != null && !req.getFullName().isBlank())
+            user.setFullName(req.getFullName().trim());
+        if (req.getPhone() != null && !req.getPhone().isBlank())
+            user.setPhone(req.getPhone().trim());
+        if (req.getCity() != null && !req.getCity().isBlank())
+            user.setCity(req.getCity().trim());
+        if (req.getPreferredSports() != null)
+            user.setPreferredSports(req.getPreferredSports());
         user.setUpdatedAt(System.currentTimeMillis());
         firebaseService.persistUser(user);
         firebaseService.getAuditLogs().add(new AuditLog(
