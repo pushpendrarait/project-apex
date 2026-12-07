@@ -92,7 +92,7 @@ fun AuthDialog(
                             letterSpacing = 1.sp
                         )
                         Text(
-                            text = if (isBackendConnected) "Synced with Render Java + Neon JWT" else "Offline Edge Session Mode",
+                            text = if (isBackendConnected) "Synced with Firebase Spark Auth + Firestore" else "Offline Edge Session Mode",
                             color = if (isBackendConnected) TurfEmerald else WarningAmber,
                             fontSize = 11.sp
                         )

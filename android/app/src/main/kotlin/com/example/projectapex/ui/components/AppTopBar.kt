@@ -33,11 +33,23 @@ fun AppTopBar(
     val backendPillLabel = if (isBackendConnected) {
         val dbName = healthStatus?.database.orEmpty()
         val hosting = healthStatus?.hosting.orEmpty()
+        val url = healthStatus?.url.orEmpty()
+        val isFirebase = url.startsWith("firebase://", ignoreCase = true) ||
+            dbName.contains("Firestore", ignoreCase = true) ||
+            hosting.contains("Firebase", ignoreCase = true)
         val isLocal = hosting.contains("local", ignoreCase = true) ||
-            healthStatus?.url?.contains("10.0.2.2") == true ||
-            healthStatus?.url?.contains("localhost") == true
-        val tier2Short = if (isLocal) "Java" else "Render"
-        val dbShort = if (dbName.contains("H2", ignoreCase = true)) "H2" else "Neon"
+            url.contains("10.0.2.2") ||
+            url.contains("localhost")
+        val tier2Short = when {
+            isFirebase -> "Firebase"
+            isLocal -> "Java"
+            else -> "Render"
+        }
+        val dbShort = when {
+            isFirebase -> "Firestore"
+            dbName.contains("H2", ignoreCase = true) -> "H2"
+            else -> "Neon"
+        }
         if (healthStatus == null) "API + DB" else if (healthStatus.dbConnected) "$tier2Short + $dbShort" else "API + DB"
     } else {
         "Offline Engine"

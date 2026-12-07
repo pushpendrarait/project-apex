@@ -46,7 +46,7 @@ public struct CheckoutSheet: View {
                             Text("🔒 SLOTS LOCKED TEMPORARILY")
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundColor(timerColor)
-                            Text("Protected from concurrent booking on Render + Neon")
+                            Text("Protected from concurrent booking on Cloud Firestore")
                                 .font(.system(size: 10))
                                 .foregroundColor(ApexColors.textMuted)
                         }

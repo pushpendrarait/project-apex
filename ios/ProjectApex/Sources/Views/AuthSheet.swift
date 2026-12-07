@@ -35,7 +35,7 @@ public struct AuthSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(repository.isBackendConnected ? "Synced with Render Java + Neon JWT" : "Offline Edge Session Mode")
+                    Text(repository.isBackendConnected ? "Synced with Firebase Spark Auth + Firestore" : "Offline Edge Session Mode")
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundColor(repository.isBackendConnected ? ApexColors.turfEmerald : ApexColors.warningAmber)
 

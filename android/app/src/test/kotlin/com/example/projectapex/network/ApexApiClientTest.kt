@@ -31,11 +31,43 @@ class ApexApiClientTest {
     }
 
     @Test
-    fun testDefaultBaseUrlMatchesRenderProduction() {
+    fun testDefaultBaseUrlMatchesFirebaseSpark() {
         val client = ApexApiClient()
-        assertEquals(ApexApiClient.RENDER_PROD_URL, client.baseUrl)
+        assertEquals(ApexApiClient.FIREBASE_SPARK_URL, client.baseUrl)
+        assertTrue(client.isFirebaseMode())
+        assertEquals("firebase://project-apex-pushp", ApexApiClient.FIREBASE_SPARK_URL)
         assertEquals("https://project-apex-backend-fqe3.onrender.com", ApexApiClient.RENDER_PROD_URL)
         assertEquals("http://10.0.2.2:8080", ApexApiClient.EMULATOR_LOCAL_URL)
+        assertEquals(
+            "firebase://project-apex-pushp",
+            ApexApiClient.normalizeBaseUrl("firebase://project-apex-pushp/")
+        )
+    }
+
+    @Test
+    fun testFirestoreRestDocumentDecodeAndEncode() {
+        val rawDoc = ApexJson.parseObject(
+            """
+            {
+              "name": "projects/project-apex-pushp/databases/(default)/documents/venues/ven_thane_apex",
+              "fields": {
+                "name": { "stringValue": "Apex Super Arena & Turf" },
+                "city": { "stringValue": "Thane" },
+                "minSlotPricePaise": { "integerValue": "79900" },
+                "rating": { "doubleValue": 4.9 },
+                "hasActiveDiscounts": { "booleanValue": true },
+                "sportTypes": { "arrayValue": { "values": [ { "stringValue": "CRICKET_TURF" } ] } }
+              }
+            }
+            """.trimIndent()
+        )
+        val decoded = FirestoreRestClient.decodeDocument(rawDoc)
+        val venue = ApexApiClient().parseVenue(decoded)
+        assertEquals("ven_thane_apex", venue.id)
+        assertEquals("Apex Super Arena & Turf", venue.name)
+        assertEquals("Thane", venue.city)
+        assertEquals(79900L, venue.startingPricePaise)
+        assertTrue(venue.supportedSports.contains(SportType.CRICKET_TURF))
     }
 
     @Test
@@ -221,7 +253,7 @@ class ApexApiClientTest {
     @Test
     fun testRepositoryExposesBackendUrlAndHealthStatusOffline() {
         val repo = ApexRepository(checkOnInit = false)
-        assertEquals(ApexApiClient.RENDER_PROD_URL, repo.backendUrl.value)
+        assertEquals(ApexApiClient.FIREBASE_SPARK_URL, repo.backendUrl.value)
         assertFalse(repo.isBackendConnected.value)
         assertNull(repo.healthStatus.value)
         assertNull(repo.currentUser.value.jwtToken)

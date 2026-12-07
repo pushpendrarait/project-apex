@@ -1,19 +1,123 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // All transactional mutations are strictly routed and mediated via Java Spring Boot Backend
-    // Direct client access is denied to guarantee atomic isolation and Spark free-tier protection
-    match /venues/{venueId} { allow read, write: if false; }
-    match /resources/{resId} { allow read, write: if false; }
-    match /scheduleRules/{ruleId} { allow read, write: if false; }
-    match /dateOverrides/{overrideId} { allow read, write: if false; }
-    match /slotLocks/{lockId} { allow read, write: if false; }
-    match /concurrency_locks/{lockId} { allow read, write: if false; }
-    match /availability/{docId} { allow read, write: if false; }
-    match /bookings/{bookingId} { allow read, write: if false; }
-    match /discounts/{discountId} { allow read, write: if false; }
-    match /users/{userId} { allow read, write: if false; }
-    match /payments/{paymentId} { allow read, write: if false; }
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['ROLE_OWNER', 'venue_owner', 'ROLE_ADMIN'];
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isOwnerUser());
+      allow create, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /phone_lookup/{phoneDigits} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /venues/{venueId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && (request.resource.data.ownerId == request.auth.uid || isOwnerUser());
+      allow update, delete: if signedIn()
+        && (resource.data.ownerId == request.auth.uid || isOwnerUser());
+    }
+
+    match /resources/{resId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && (request.resource.data.ownerId == request.auth.uid || isOwnerUser());
+      allow update, delete: if signedIn()
+        && (resource.data.ownerId == request.auth.uid || isOwnerUser());
+    }
+
+    match /scheduleRules/{ruleId} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /dateOverrides/{overrideId} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /discounts/{discountId} {
+      allow read: if true;
+      allow write: if signedIn() && isOwnerUser();
+    }
+
+    match /slotLocks/{lockId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if signedIn() && (
+        resource.data.userId == request.auth.uid
+        || resource.data.status == 'RELEASED'
+        || resource.data.expiresAt <= request.time.toMillis()
+      );
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /concurrency_locks/{lockId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if signedIn() && (
+        resource.data.userId == request.auth.uid
+        || resource.data.status == 'RELEASED'
+        || resource.data.expiresAt <= request.time.toMillis()
+      );
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /availability/{docId} {
+      allow read: if true;
+      allow create, update: if signedIn();
+      allow delete: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if signedIn() && (
+        resource.data.userId == request.auth.uid
+        || resource.data.ownerId == request.auth.uid
+        || isOwnerUser()
+      );
+      allow create: if signedIn()
+        && (request.resource.data.userId == request.auth.uid || isOwnerUser())
+        && request.resource.data.bookingId is string
+        && request.resource.data.venueId is string;
+      allow update: if signedIn() && (
+        resource.data.userId == request.auth.uid
+        || resource.data.ownerId == request.auth.uid
+        || isOwnerUser()
+      );
+      allow delete: if signedIn() && (
+        resource.data.userId == request.auth.uid
+        || resource.data.ownerId == request.auth.uid
+      );
+    }
+
+    match /payments/{paymentId} {
+      allow read: if signedIn() && (
+        resource.data.userId == request.auth.uid || isOwnerUser()
+      );
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /system/{docId} {
+      allow read: if docId == 'status';
+      allow create, update: if signedIn() && docId == 'status';
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

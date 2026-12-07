@@ -35,7 +35,10 @@ public final class ApexRepository: ObservableObject {
 
         if checkOnInit {
             Task {
-                await checkBackendConnectivityAndAwait()
+                let health = await checkBackendConnectivityAndAwait()
+                if health?.isOnline == true {
+                    await syncWithBackend()
+                }
             }
         }
     }
@@ -221,7 +224,7 @@ public final class ApexRepository: ObservableObject {
     public func checkBackendConnectivityAndAwait(customUrl: String? = nil) async -> HealthStatus? {
         let rawCandidate = customUrl ?? backendUrl
         let normalized = ApexApiClient.normalizeBaseUrl(rawCandidate)
-        let urlToTest = normalized.isEmpty ? ApexApiClient.renderProdURL : normalized
+        let urlToTest = normalized.isEmpty ? ApexApiClient.firebaseSparkURL : normalized
 
         if customUrl != nil && !normalized.isEmpty {
             backendUrl = normalized
@@ -238,13 +241,14 @@ public final class ApexRepository: ObservableObject {
 
         let pingOk = await apiClient.pingBackend(customUrl: urlToTest)
         isBackendConnected = pingOk
+        let isFb = urlToTest.lowercased().hasPrefix("firebase://")
         let isLocal = urlToTest.contains("localhost") || urlToTest.contains("127.0.0.1")
         let fallback = HealthStatus(
             status: pingOk ? "UP" : "STANDBY",
-            service: "project-apex-backend",
-            hosting: isLocal ? "Localhost Dev" : "Render",
-            runtime: "Java 21 LTS + Spring Boot 3.2.x",
-            database: "Neon PostgreSQL",
+            service: isFb ? "project-apex-firebase" : "project-apex-backend",
+            hosting: isFb ? "Firebase Spark" : (isLocal ? "Localhost Dev" : "Render"),
+            runtime: isFb ? "Firebase Auth + Cloud Firestore" : "Java 21 LTS + Spring Boot 3.2.x",
+            database: isFb ? "Cloud Firestore" : "Neon PostgreSQL",
             dbConnected: pingOk,
             url: urlToTest,
             isOnline: pingOk

@@ -12,9 +12,9 @@ import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 
 class ApexApiClient(
-    baseUrl: String = RENDER_PROD_URL
+    baseUrl: String = FIREBASE_SPARK_URL
 ) {
-    var baseUrl: String = normalizeBaseUrl(baseUrl).ifEmpty { RENDER_PROD_URL }
+    var baseUrl: String = normalizeBaseUrl(baseUrl).ifEmpty { FIREBASE_SPARK_URL }
         set(value) {
             val norm = normalizeBaseUrl(value)
             if (norm.isNotEmpty()) {
@@ -25,7 +25,11 @@ class ApexApiClient(
     var authToken: String? = null
     var activeUserId: String? = null
 
+    fun isFirebaseMode(targetUrl: String? = null): Boolean =
+        normalizeBaseUrl(targetUrl ?: baseUrl).startsWith("firebase://", ignoreCase = true)
+
     companion object {
+        const val FIREBASE_SPARK_URL = "firebase://project-apex-pushp"
         const val RENDER_PROD_URL = "https://project-apex-backend-fqe3.onrender.com"
         const val EMULATOR_LOCAL_URL = "http://10.0.2.2:8080"
         const val DEFAULT_TIMEOUT_MS = 8000
@@ -38,6 +42,10 @@ class ApexApiClient(
             if (url == null) return ""
             var cleaned = url.trim()
             if (cleaned.isEmpty()) return ""
+            if (cleaned.lowercase().startsWith("firebase://")) {
+                val id = cleaned.substring("firebase://".length).trimEnd('/').ifEmpty { "project-apex-pushp" }
+                return "firebase://$id"
+            }
             while (cleaned.endsWith("/")) {
                 cleaned = cleaned.dropLast(1)
             }
@@ -98,6 +106,9 @@ class ApexApiClient(
     suspend fun checkHealth(customUrl: String? = null): HealthStatus? = withContext(Dispatchers.IO) {
         val targetBase = normalizeBaseUrl(customUrl ?: baseUrl)
         if (targetBase.isEmpty()) return@withContext null
+        if (isFirebaseMode(targetBase)) {
+            return@withContext FirestoreRestClient.checkHealth(targetBase)
+        }
 
         val endpoint = buildUrl("/api/v1/health", targetBase)
         val startedAt = System.currentTimeMillis()
@@ -165,6 +176,12 @@ class ApexApiClient(
 
     suspend fun loginWithPassword(identifier: String, password: String): Result<AuthResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                val auth = FirestoreRestClient.signInWithPassword(identifier, password)
+                authToken = auth.token
+                activeUserId = auth.user.uid
+                return@runCatching auth
+            }
             val body = ApexJson.encode(
                 mapOf(
                     "identifier" to identifier,
@@ -185,6 +202,12 @@ class ApexApiClient(
         role: UserRole = UserRole.ROLE_PLAYER
     ): Result<AuthResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                val auth = FirestoreRestClient.registerWithPassword(displayName, email, phone, password, city, role)
+                authToken = auth.token
+                activeUserId = auth.user.uid
+                return@runCatching auth
+            }
             val backendRole = if (role == UserRole.ROLE_OWNER) "venue_owner" else "player"
             val body = ApexJson.encode(
                 mapOf(
@@ -207,6 +230,14 @@ class ApexApiClient(
         displayName: String
     ): Result<OtpDispatchResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching OtpDispatchResult(
+                    sessionId = "fb_reg_" + java.util.UUID.randomUUID().toString().take(6),
+                    expiresInSeconds = 300,
+                    simulatedSmsOtp = (100000..999999).random().toString(),
+                    simulatedEmailOtp = (100000..999999).random().toString()
+                )
+            }
             val body = ApexJson.encode(
                 mapOf(
                     "phone" to phone,
@@ -237,6 +268,19 @@ class ApexApiClient(
         password: String? = null
     ): Result<AuthResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                val auth = FirestoreRestClient.registerWithPassword(
+                    displayName = displayName,
+                    email = email,
+                    phone = phone,
+                    password = password?.takeIf { it.length >= 6 } ?: "ApexSpark#2026",
+                    city = city,
+                    role = role
+                )
+                authToken = auth.token
+                activeUserId = auth.user.uid
+                return@runCatching auth
+            }
             val backendRole = if (role == UserRole.ROLE_OWNER) "venue_owner" else "player"
             val payload = linkedMapOf<String, Any?>(
                 "sessionId" to sessionId,
@@ -303,6 +347,9 @@ class ApexApiClient(
         sportType: String? = null
     ): Result<List<Venue>> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.fetchVenues(this@ApexApiClient, city, sportType)
+            }
             val params = mutableListOf<String>()
             if (!city.isNullOrBlank() && !city.equals("all", ignoreCase = true) && !city.equals("All Cities", ignoreCase = true)) {
                 params.add("city=${encodeQuery(city.lowercase())}")
@@ -322,6 +369,9 @@ class ApexApiClient(
 
     suspend fun fetchVenueDetail(venueId: String): Result<Pair<Venue, List<Court>>> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.fetchVenueDetail(this@ApexApiClient, venueId)
+            }
             val raw = httpRequest(buildUrl("/api/v1/venues/${encodeQuery(venueId)}"), "GET")
             val data = extractDataObject(raw)
             val venueMap = data.obj("venue") ?: data
@@ -336,6 +386,9 @@ class ApexApiClient(
 
     suspend fun fetchAvailability(resourceId: String, date: String): Result<List<TimeSlot>> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.fetchAvailability(resourceId, date)
+            }
             val endpoint = buildUrl("/api/v1/availability?resourceId=${encodeQuery(resourceId)}&date=${encodeQuery(date)}")
             val raw = httpRequest(endpoint, "GET")
             val dataList = extractDataArray(raw)
@@ -354,6 +407,9 @@ class ApexApiClient(
         promoCode: String? = null
     ): Result<PriceBreakdown> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.calculateQuote(venueId, resourceId, slots, promoCode)
+            }
             val payload = linkedMapOf<String, Any?>(
                 "venueId" to venueId,
                 "resourceId" to resourceId,
@@ -382,6 +438,16 @@ class ApexApiClient(
         promoCode: String? = null
     ): Result<BookingInitiationResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.initiateBooking(
+                    venueId = venueId,
+                    resourceId = resourceId,
+                    bookingDate = bookingDate,
+                    slotStartTimes = slotStartTimes,
+                    sportType = sportType,
+                    promoCode = promoCode
+                )
+            }
             val payload = linkedMapOf<String, Any?>(
                 "venueId" to venueId,
                 "resourceId" to resourceId,
@@ -413,6 +479,9 @@ class ApexApiClient(
         razorpaySignature: String
     ): Result<BookingPass> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.verifyPaymentAndCommit(this@ApexApiClient, bookingId)
+            }
             val body = ApexJson.encode(
                 mapOf(
                     "razorpayOrderId" to razorpayOrderId,
@@ -428,6 +497,9 @@ class ApexApiClient(
 
     suspend fun fetchMyBookings(): Result<List<BookingPass>> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.fetchMyBookings(this@ApexApiClient)
+            }
             val raw = httpRequest(buildUrl("/api/v1/bookings/my"), "GET")
             val dataList = extractDataArray(raw)
             dataList.mapNotNull { item ->
@@ -442,6 +514,9 @@ class ApexApiClient(
         reason: String = "Player requested cancellation"
     ): Result<BookingPass> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.cancelBooking(this@ApexApiClient, bookingId, reason)
+            }
             val body = ApexJson.encode(mapOf("reason" to reason))
             val raw = httpRequest(buildUrl("/api/v1/bookings/${encodeQuery(bookingId)}/cancel"), "POST", body)
             val data = extractDataObject(raw)
@@ -455,6 +530,9 @@ class ApexApiClient(
 
     suspend fun verifyGatePass(qrPassToken: String): Result<GateVerifyResult> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.verifyGatePass(this@ApexApiClient, qrPassToken)
+            }
             val body = ApexJson.encode(mapOf("qrPassToken" to qrPassToken.trim()))
             val raw = httpRequest(buildUrl("/api/v1/gate/verify-pass"), "POST", body)
             val data = extractDataObject(raw)
@@ -480,6 +558,11 @@ class ApexApiClient(
         amountCollectedRupees: Int
     ): Result<BookingPass> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.createWalkInBooking(
+                    this@ApexApiClient, courtId, date, slot, customerName, customerPhone, amountCollectedRupees
+                )
+            }
             val body = ApexJson.encode(
                 mapOf(
                     "courtId" to courtId,
@@ -509,6 +592,11 @@ class ApexApiClient(
         amenities: List<String> = emptyList()
     ): Result<Court> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isFirebaseMode()) {
+                return@runCatching FirestoreRestClient.createFacility(
+                    this@ApexApiClient, venueId, name, sport, capacity, surface, dimensions, baseHourlyRateRupees, peakHourlyRateRupees, hasFloodlights
+                )
+            }
             val payload = linkedMapOf<String, Any?>(
                 "venueId" to venueId,
                 "name" to name,

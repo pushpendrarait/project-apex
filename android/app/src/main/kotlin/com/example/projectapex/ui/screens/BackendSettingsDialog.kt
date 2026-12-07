@@ -45,6 +45,7 @@ fun BackendSettingsDialog(
     }
 
     val normalizedInput = ApexApiClient.normalizeBaseUrl(inputUrl)
+    val isFirebasePreset = normalizedInput == ApexApiClient.FIREBASE_SPARK_URL
     val isRenderPreset = normalizedInput == ApexApiClient.RENDER_PROD_URL
     val isEmulatorPreset = normalizedInput == ApexApiClient.EMULATOR_LOCAL_URL
 
@@ -75,14 +76,14 @@ fun BackendSettingsDialog(
                 ) {
                     Column {
                         Text(
-                            text = "3-TIER LIVE ARCHITECTURE",
+                            text = "SERVERLESS SPARK ARCHITECTURE",
                             color = TextWhite,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Black,
                             letterSpacing = 0.8.sp
                         )
                         Text(
-                            text = "Android App → Render Java 21 API → Neon PostgreSQL",
+                            text = "Android App → Firebase Auth → Cloud Firestore",
                             color = TextSecondary,
                             fontSize = 11.sp
                         )
@@ -104,12 +105,12 @@ fun BackendSettingsDialog(
                     )
                 )
 
-                // Tier 2: Render Java 21 Middleware
+                // Tier 2: Firebase Spark Auth / Render Fallback Middleware
                 val tier2Healthy = !isChecking && isConnected
                 val latencyText = healthStatus?.latencyMs?.takeIf { it > 0 }?.let { " • ${it}ms" } ?: ""
                 TierStatusCard(
                     tierBadge = "TIER 2",
-                    title = "Render Java 21 API",
+                    title = if (normalizedInput.startsWith("firebase://")) "Firebase Spark Serverless" else "Render Java 21 API",
                     statusLabel = when {
                         isChecking -> "Checking..."
                         tier2Healthy -> "Online$latencyText"
@@ -118,15 +119,15 @@ fun BackendSettingsDialog(
                     isHealthy = tier2Healthy,
                     isChecking = isChecking,
                     details = listOf(
-                        "Service" to (healthStatus?.service ?: "project-apex-backend"),
-                        "Hosting" to (healthStatus?.hosting ?: "Render"),
-                        "Runtime" to (healthStatus?.runtime ?: "Java 21 LTS")
+                        "Service" to (healthStatus?.service ?: "project-apex-firebase"),
+                        "Hosting" to (healthStatus?.hosting ?: "Firebase Spark"),
+                        "Runtime" to (healthStatus?.runtime ?: "Auth + Firestore")
                     )
                 )
 
-                // Tier 3: Neon Serverless PostgreSQL
+                // Tier 3: Cloud Firestore (or Fallback DB)
                 val dbConnected = !isChecking && isConnected && (healthStatus?.dbConnected == true)
-                val dbEngine = healthStatus?.database ?: "Neon PostgreSQL"
+                val dbEngine = healthStatus?.database ?: "Cloud Firestore"
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -206,13 +207,19 @@ fun BackendSettingsDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     PresetChip(
-                        label = "☁️ Render Cloud",
+                        label = "🔥 Firebase Spark",
+                        selected = isFirebasePreset,
+                        onClick = { inputUrl = ApexApiClient.FIREBASE_SPARK_URL },
+                        modifier = Modifier.weight(1f)
+                    )
+                    PresetChip(
+                        label = "☁️ Render Fallback",
                         selected = isRenderPreset,
                         onClick = { inputUrl = ApexApiClient.RENDER_PROD_URL },
                         modifier = Modifier.weight(1f)
                     )
                     PresetChip(
-                        label = "💻 Emulator Localhost",
+                        label = "💻 Localhost",
                         selected = isEmulatorPreset,
                         onClick = { inputUrl = ApexApiClient.EMULATOR_LOCAL_URL },
                         modifier = Modifier.weight(1f)

@@ -18,6 +18,7 @@ public enum ApexApiError: LocalizedError {
 }
 
 public final class ApexApiClient: @unchecked Sendable {
+    public static let firebaseSparkURL = "firebase://project-apex-pushp"
     public static let renderProdURL = "https://project-apex-backend-fqe3.onrender.com"
     public static let simulatorLocalURL = "http://localhost:8080"
     public static let defaultTimeoutSeconds: TimeInterval = 8.0
@@ -31,6 +32,10 @@ public final class ApexApiClient: @unchecked Sendable {
         }
     }
 
+    public func isFirebaseMode(_ customUrl: String? = nil) -> Bool {
+        Self.normalizeBaseUrl(customUrl ?? baseUrl).lowercased().hasPrefix("firebase://")
+    }
+
     public var authToken: String?
     public var activeUserId: String?
 
@@ -38,9 +43,9 @@ public final class ApexApiClient: @unchecked Sendable {
     private let decoder = JSONDecoder()
     private let encoder = JSONEncoder()
 
-    public init(baseUrl: String = ApexApiClient.renderProdURL, session: URLSession = .shared) {
+    public init(baseUrl: String = ApexApiClient.firebaseSparkURL, session: URLSession = .shared) {
         let normalized = Self.normalizeBaseUrl(baseUrl)
-        self.baseUrl = normalized.isEmpty ? Self.renderProdURL : normalized
+        self.baseUrl = normalized.isEmpty ? Self.firebaseSparkURL : normalized
         self.session = session
     }
 
@@ -49,6 +54,10 @@ public final class ApexApiClient: @unchecked Sendable {
         guard let url else { return "" }
         var cleaned = url.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleaned.isEmpty else { return "" }
+        if cleaned.lowercased().hasPrefix("firebase://") {
+            let suffix = String(cleaned.dropFirst("firebase://".count)).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            return "firebase://\(suffix.isEmpty ? "project-apex-pushp" : suffix)"
+        }
         while cleaned.hasSuffix("/") {
             cleaned.removeLast()
         }
@@ -116,6 +125,9 @@ public final class ApexApiClient: @unchecked Sendable {
 
     public func checkHealth(customUrl: String? = nil) async -> HealthStatus? {
         let targetBase = Self.normalizeBaseUrl(customUrl ?? baseUrl)
+        if isFirebaseMode(targetBase) {
+            return await FirestoreRestClient.checkHealth(url: targetBase, session: session)
+        }
         guard !targetBase.isEmpty, let url = try? endpointURL("/api/v1/health", baseOverride: targetBase) else {
             return nil
         }
@@ -163,6 +175,12 @@ public final class ApexApiClient: @unchecked Sendable {
     // MARK: - Authentication APIs
 
     public func loginWithPassword(identifier: String, password: String) async throws -> AuthResult {
+        if isFirebaseMode() {
+            let res = try await FirestoreRestClient.signInWithPassword(identifier: identifier, password: password, session: session)
+            self.authToken = res.token
+            self.activeUserId = res.user.uid
+            return res
+        }
         let body = try encoder.encode(["identifier": identifier, "password": password])
         let data = try await sendRequest(path: "/api/v1/auth/login/password", method: "POST", body: body)
         return try parseAndStoreAuth(data)
@@ -176,6 +194,20 @@ public final class ApexApiClient: @unchecked Sendable {
         city: String = "Thane",
         role: UserRole = .ROLE_PLAYER
     ) async throws -> AuthResult {
+        if isFirebaseMode() {
+            let res = try await FirestoreRestClient.registerWithPassword(
+                displayName: displayName,
+                email: email,
+                phone: phone,
+                password: password,
+                city: city,
+                role: role,
+                session: session
+            )
+            self.authToken = res.token
+            self.activeUserId = res.user.uid
+            return res
+        }
         let backendRole = role == .ROLE_OWNER ? "venue_owner" : "player"
         let payload = RegisterPasswordRequestBody(
             displayName: displayName,
@@ -190,6 +222,14 @@ public final class ApexApiClient: @unchecked Sendable {
     }
 
     public func sendRegistrationOtp(phone: String, email: String, displayName: String) async throws -> OtpDispatchResult {
+        if isFirebaseMode() {
+            return OtpDispatchResult(
+                sessionId: "fb_reg_\(UUID().uuidString.prefix(6))",
+                expiresInSeconds: 300,
+                simulatedSmsOtp: String(Int.random(in: 100000...999999)),
+                simulatedEmailOtp: String(Int.random(in: 100000...999999))
+            )
+        }
         let body = try encoder.encode([
             "phone": phone,
             "email": email,
@@ -216,6 +256,20 @@ public final class ApexApiClient: @unchecked Sendable {
         city: String = "Thane",
         password: String? = nil
     ) async throws -> AuthResult {
+        if isFirebaseMode() {
+            let res = try await FirestoreRestClient.registerWithPassword(
+                displayName: displayName,
+                email: email,
+                phone: phone,
+                password: (password?.count ?? 0) >= 6 ? password! : "ApexSpark#2026",
+                city: city,
+                role: role,
+                session: session
+            )
+            self.authToken = res.token
+            self.activeUserId = res.user.uid
+            return res
+        }
         let backendRole = role == .ROLE_OWNER ? "venue_owner" : "player"
         let payload = VerifyRegistrationOtpRequestBody(
             sessionId: sessionId,
@@ -255,16 +309,22 @@ public final class ApexApiClient: @unchecked Sendable {
     }
 
     public func logout() async {
+        let wasFirebase = isFirebaseMode()
         defer {
             authToken = nil
             activeUserId = nil
         }
-        _ = try? await sendRequest(path: "/api/v1/auth/logout", method: "POST", body: Data("{}".utf8))
+        if !wasFirebase {
+            _ = try? await sendRequest(path: "/api/v1/auth/logout", method: "POST", body: Data("{}".utf8))
+        }
     }
 
     // MARK: - Venues, Availability & Pricing APIs
 
     public func fetchVenues(city: String? = nil, sportType: String? = nil) async throws -> [Venue] {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.fetchVenues(city: city, sportType: sportType, session: session)
+        }
         var components = URLComponents()
         var items: [URLQueryItem] = []
         if let city, !city.isEmpty, city.caseInsensitiveCompare("all") != .orderedSame,
@@ -282,6 +342,9 @@ public final class ApexApiClient: @unchecked Sendable {
     }
 
     public func fetchVenueDetail(venueId: String) async throws -> (Venue, [Court]) {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.fetchVenueDetail(venueId: venueId, session: session)
+        }
         let escaped = venueId.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? venueId
         let data = try await sendRequest(path: "/api/v1/venues/\(escaped)", method: "GET")
         let detail = try decodeWrapped(BackendVenueDetailDTO.self, from: data)
@@ -289,6 +352,9 @@ public final class ApexApiClient: @unchecked Sendable {
     }
 
     public func fetchAvailability(resourceId: String, date: String) async throws -> [TimeSlot] {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.fetchAvailability(resourceId: resourceId, date: date, session: session)
+        }
         var comps = URLComponents()
         comps.queryItems = [
             URLQueryItem(name: "resourceId", value: resourceId),
@@ -307,6 +373,9 @@ public final class ApexApiClient: @unchecked Sendable {
         slots: [String],
         promoCode: String? = nil
     ) async throws -> PriceBreakdown {
+        if isFirebaseMode() {
+            return await FirestoreRestClient.calculateQuote(venueId: venueId, resourceId: resourceId, slots: slots, promoCode: promoCode, session: session)
+        }
         let req = PricingQuoteRequestBody(
             venueId: venueId,
             resourceId: resourceId,
@@ -329,6 +398,17 @@ public final class ApexApiClient: @unchecked Sendable {
         sportType: String? = nil,
         promoCode: String? = nil
     ) async throws -> BookingInitiationResult {
+        if isFirebaseMode() {
+            return await FirestoreRestClient.initiateBooking(
+                venueId: venueId,
+                resourceId: resourceId,
+                bookingDate: bookingDate,
+                slotStartTimes: slotStartTimes,
+                sportType: sportType,
+                promoCode: promoCode,
+                session: session
+            )
+        }
         let req = InitiateBookingRequestBody(
             venueId: venueId,
             resourceId: resourceId,
@@ -357,6 +437,9 @@ public final class ApexApiClient: @unchecked Sendable {
         razorpayPaymentId: String,
         razorpaySignature: String
     ) async throws -> BookingPass {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.verifyPaymentAndCommit(bookingId: bookingId, client: self, session: session)
+        }
         let escaped = bookingId.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? bookingId
         let body = try encoder.encode([
             "razorpayOrderId": razorpayOrderId,
@@ -368,11 +451,17 @@ public final class ApexApiClient: @unchecked Sendable {
     }
 
     public func fetchMyBookings() async throws -> [BookingPass] {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.fetchMyBookings(client: self, session: session)
+        }
         let data = try await sendRequest(path: "/api/v1/bookings/my", method: "GET")
         return try decodeWrapped([BackendBookingDTO].self, from: data).map { $0.toDomain() }
     }
 
     public func cancelBooking(bookingId: String, reason: String = "Player requested cancellation") async throws -> BookingPass {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.cancelBooking(bookingId: bookingId, reason: reason, client: self, session: session)
+        }
         let escaped = bookingId.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? bookingId
         let body = try encoder.encode(["reason": reason])
         let data = try await sendRequest(path: "/api/v1/bookings/\(escaped)/cancel", method: "POST", body: body)
@@ -382,6 +471,9 @@ public final class ApexApiClient: @unchecked Sendable {
     // MARK: - Gate Scanner, Walk-In & Facilities APIs
 
     public func verifyGatePass(qrPassToken: String) async throws -> GateVerifyResult {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.verifyGatePass(qrPassToken: qrPassToken, client: self, session: session)
+        }
         let body = try encoder.encode(["qrPassToken": qrPassToken.trimmingCharacters(in: .whitespacesAndNewlines)])
         let data = try await sendRequest(path: "/api/v1/gate/verify-pass", method: "POST", body: body)
         let dto = try decodeWrapped(BackendGateVerifyDTO.self, from: data)
@@ -402,6 +494,18 @@ public final class ApexApiClient: @unchecked Sendable {
         customerPhone: String,
         amountCollectedRupees: Int
     ) async throws -> BookingPass {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.createWalkInBooking(
+                courtId: courtId,
+                date: date,
+                slot: slot,
+                customerName: customerName,
+                customerPhone: customerPhone,
+                amountCollectedRupees: amountCollectedRupees,
+                client: self,
+                session: session
+            )
+        }
         let req = WalkInRequestBody(
             courtId: courtId,
             date: date,
@@ -426,6 +530,21 @@ public final class ApexApiClient: @unchecked Sendable {
         hasFloodlights: Bool = true,
         amenities: [String] = []
     ) async throws -> Court {
+        if isFirebaseMode() {
+            return try await FirestoreRestClient.createFacility(
+                venueId: venueId,
+                name: name,
+                sport: sport,
+                capacity: capacity,
+                surface: surface,
+                dimensions: dimensions,
+                baseHourlyRateRupees: baseHourlyRateRupees,
+                peakHourlyRateRupees: peakHourlyRateRupees,
+                hasFloodlights: hasFloodlights,
+                client: self,
+                session: session
+            )
+        }
         let req = CreateFacilityRequestBody(
             venueId: venueId,
             name: name,

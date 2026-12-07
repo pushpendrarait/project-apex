@@ -18,6 +18,10 @@ public struct BackendSettingsSheet: View {
         ApexApiClient.normalizeBaseUrl(inputUrl)
     }
 
+    private var isFirebasePreset: Bool {
+        normalizedInput == ApexApiClient.firebaseSparkURL
+    }
+
     private var isRenderPreset: Bool {
         normalizedInput == ApexApiClient.renderProdURL
     }
@@ -31,10 +35,10 @@ public struct BackendSettingsSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("3-TIER LIVE ARCHITECTURE")
+                        Text("SERVERLESS SPARK ARCHITECTURE")
                             .font(.system(size: 15, weight: .black))
                             .foregroundColor(ApexColors.textWhite)
-                        Text("iOS SwiftUI App → Render Java 21 API → Neon PostgreSQL")
+                        Text("iOS SwiftUI App → Firebase Auth → Cloud Firestore")
                             .font(.system(size: 11))
                             .foregroundColor(ApexColors.textSecondary)
                     }
@@ -52,24 +56,24 @@ public struct BackendSettingsSheet: View {
                         ]
                     )
 
-                    // Tier 2: Render Java 21 Middleware
+                    // Tier 2: Firebase Spark / Fallback Middleware
                     let latencyLabel = repository.healthStatus.flatMap { $0.latencyMs > 0 ? " • \($0.latencyMs)ms" : nil } ?? ""
                     tierCard(
                         badge: "TIER 2",
-                        title: "Render Java 21 API",
+                        title: isFirebasePreset ? "Firebase Spark Serverless" : "Render Java 21 API",
                         status: isChecking ? "Checking..." : (repository.isBackendConnected ? "Online\(latencyLabel)" : "Standby"),
                         isPositive: !isChecking && repository.isBackendConnected,
                         isChecking: isChecking,
                         details: [
-                            ("Service", repository.healthStatus?.service ?? "project-apex-backend"),
-                            ("Hosting", repository.healthStatus?.hosting ?? "Render"),
-                            ("Runtime", repository.healthStatus?.runtime ?? "Java 21 LTS")
+                            ("Service", repository.healthStatus?.service ?? "project-apex-firebase"),
+                            ("Hosting", repository.healthStatus?.hosting ?? "Firebase Spark"),
+                            ("Runtime", repository.healthStatus?.runtime ?? "Auth + Firestore")
                         ]
                     )
 
-                    // Tier 3: Neon Serverless PostgreSQL
+                    // Tier 3: Cloud Firestore / Fallback DB
                     let dbConnected = !isChecking && repository.isBackendConnected && (repository.healthStatus?.dbConnected == true)
-                    let dbName = repository.healthStatus?.database ?? "Neon PostgreSQL"
+                    let dbName = repository.healthStatus?.database ?? "Cloud Firestore"
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             HStack(spacing: 8) {
@@ -113,10 +117,13 @@ public struct BackendSettingsSheet: View {
                         .tracking(1)
 
                     HStack(spacing: 8) {
-                        presetChip("☁️ Render Cloud", selected: isRenderPreset) {
+                        presetChip("🔥 Firebase Spark", selected: isFirebasePreset) {
+                            inputUrl = ApexApiClient.firebaseSparkURL
+                        }
+                        presetChip("☁️ Render Fallback", selected: isRenderPreset) {
                             inputUrl = ApexApiClient.renderProdURL
                         }
-                        presetChip("💻 Simulator Localhost", selected: isLocalPreset) {
+                        presetChip("💻 Localhost", selected: isLocalPreset) {
                             inputUrl = ApexApiClient.simulatorLocalURL
                         }
                     }

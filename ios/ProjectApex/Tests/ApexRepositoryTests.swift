@@ -145,10 +145,15 @@ final class ApexRepositoryTests: XCTestCase {
             ApexApiClient.normalizeBaseUrl("  http://localhost:8080/API/V1/// "),
             "http://localhost:8080"
         )
+        XCTAssertEqual(
+            ApexApiClient.normalizeBaseUrl("firebase://project-apex-pushp/"),
+            "firebase://project-apex-pushp"
+        )
         XCTAssertEqual(ApexApiClient.normalizeBaseUrl(nil), "")
 
         let client = ApexApiClient()
-        XCTAssertEqual(client.baseUrl, ApexApiClient.renderProdURL)
+        XCTAssertEqual(client.baseUrl, ApexApiClient.firebaseSparkURL)
+        XCTAssertTrue(client.isFirebaseMode())
 
         let healthJson = """
         {
@@ -207,5 +212,26 @@ final class ApexRepositoryTests: XCTestCase {
         await client.logout()
         XCTAssertNil(client.authToken)
         XCTAssertNil(client.activeUserId)
+    }
+
+    func testFirestoreRestDocumentDecodeAndVenueMapping() {
+        let doc: [String: Any] = [
+            "name": "projects/project-apex-pushp/databases/(default)/documents/venues/ven_thane_apex",
+            "fields": [
+                "name": ["stringValue": "Apex Super Arena & Turf"],
+                "city": ["stringValue": "Thane"],
+                "minSlotPricePaise": ["integerValue": "79900"],
+                "rating": ["doubleValue": 4.9],
+                "hasActiveDiscounts": ["booleanValue": true],
+                "sportTypes": ["arrayValue": ["values": [["stringValue": "CRICKET_TURF"]]]]
+            ]
+        ]
+        let decoded = FirestoreRestClient.decodeDocument(doc)
+        let venue = FirestoreRestClient.parseVenue(decoded)
+        XCTAssertEqual(venue.id, "ven_thane_apex")
+        XCTAssertEqual(venue.name, "Apex Super Arena & Turf")
+        XCTAssertEqual(venue.city, "Thane")
+        XCTAssertEqual(venue.startingPricePaise, 79_900)
+        XCTAssertTrue(venue.supportedSports.contains(.CRICKET_TURF))
     }
 }

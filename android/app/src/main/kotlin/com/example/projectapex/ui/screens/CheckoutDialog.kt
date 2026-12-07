@@ -133,7 +133,7 @@ fun CheckoutDialog(
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Protected from concurrent booking on Render + Neon",
+                                text = "Protected from concurrent booking on Cloud Firestore",
                                 color = TextMuted,
                                 fontSize = 10.sp
                             )

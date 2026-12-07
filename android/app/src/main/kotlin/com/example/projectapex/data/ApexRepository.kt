@@ -75,7 +75,12 @@ class ApexRepository(
     init {
         initializeInitialData()
         if (checkOnInit) {
-            checkBackendConnectivity()
+            scope.launch {
+                val health = checkBackendConnectivityAndAwait()
+                if (health?.isOnline == true) {
+                    syncWithBackend()
+                }
+            }
         }
     }
 
@@ -250,7 +255,7 @@ class ApexRepository(
     suspend fun checkBackendConnectivityAndAwait(customUrl: String? = null): HealthStatus? {
         val rawCandidate = customUrl ?: _backendUrl.value
         val normalized = ApexApiClient.normalizeBaseUrl(rawCandidate)
-        val urlToTest = normalized.ifEmpty { ApexApiClient.RENDER_PROD_URL }
+        val urlToTest = normalized.ifEmpty { ApexApiClient.FIREBASE_SPARK_URL }
 
         if (customUrl != null && normalized.isNotEmpty()) {
             _backendUrl.value = normalized
@@ -269,13 +274,15 @@ class ApexRepository(
         // Graceful fallback check for /api/v1/sports
         val sportsAlive = apiClient.pingBackend(urlToTest)
         _isBackendConnected.value = sportsAlive
+        val isFb = urlToTest.startsWith("firebase://", ignoreCase = true)
+        val isLocalHost = urlToTest.contains("10.0.2.2") || urlToTest.contains("localhost")
         val fallbackHealth = if (sportsAlive) {
             HealthStatus(
                 status = "UP",
-                service = "project-apex-backend",
-                hosting = if (urlToTest.contains("10.0.2.2") || urlToTest.contains("localhost")) "Localhost Dev" else "Render",
-                runtime = "Java 21 LTS + Spring Boot 3.2.x",
-                database = "Neon PostgreSQL",
+                service = if (isFb) "project-apex-firebase" else "project-apex-backend",
+                hosting = if (isFb) "Firebase Spark" else if (isLocalHost) "Localhost Dev" else "Render",
+                runtime = if (isFb) "Firebase Auth + Cloud Firestore" else "Java 21 LTS + Spring Boot 3.2.x",
+                database = if (isFb) "Cloud Firestore" else "Neon PostgreSQL",
                 dbConnected = true,
                 url = urlToTest,
                 isOnline = true
@@ -283,10 +290,10 @@ class ApexRepository(
         } else {
             HealthStatus(
                 status = "STANDBY",
-                service = "project-apex-backend",
-                hosting = if (urlToTest.contains("10.0.2.2") || urlToTest.contains("localhost")) "Localhost Dev" else "Render",
-                runtime = "Java 21 LTS + Spring Boot 3.2.x",
-                database = "Neon PostgreSQL",
+                service = if (isFb) "project-apex-firebase" else "project-apex-backend",
+                hosting = if (isFb) "Firebase Spark" else if (isLocalHost) "Localhost Dev" else "Render",
+                runtime = if (isFb) "Firebase Auth + Cloud Firestore" else "Java 21 LTS + Spring Boot 3.2.x",
+                database = if (isFb) "Cloud Firestore" else "Neon PostgreSQL",
                 dbConnected = false,
                 url = urlToTest,
                 isOnline = false

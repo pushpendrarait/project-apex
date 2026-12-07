@@ -47,7 +47,7 @@ export class UserAuthModal {
               <!-- Live Backend Health Indicator -->
               <span id="auth-backend-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono border ${backendStatus.isOnline ? 'bg-[#EAF4D2] text-[#173E2D] border-[#BCD2AA]' : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'}">
                 <span class="w-1.5 h-1.5 rounded-full ${backendStatus.isOnline ? 'bg-emerald-600 animate-pulse' : 'bg-amber-500'}"></span>
-                <span>${backendStatus.isOnline ? 'Java Backend: Connected' : 'Cloud Firestore Mode'}</span>
+                <span>${backendStatus.isOnline ? (ApiClient.isFirebaseMode() ? 'Firebase Auth + Firestore' : 'Java Backend: Connected') : 'Cloud Firestore Mode'}</span>
               </span>
             </div>
             <h3 class="text-2xl font-extrabold text-[#123526]" id="modal-heading">

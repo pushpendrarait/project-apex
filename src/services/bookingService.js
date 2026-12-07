@@ -210,15 +210,23 @@ export class BookingService {
       throw new Error("Reservation window timed out. Please select the slot again.");
     }
 
-    // 2. If running in live authenticated browser, commit through Render Java Middleware -> Neon PostgreSQL
-    if (typeof window !== 'undefined' && ApiClient.getToken()) {
+    // 2. If running in live browser (Firebase Spark or authenticated backend), commit atomically
+    if (typeof window !== 'undefined' && (ApiClient.getToken() || ApiClient.isFirebaseMode())) {
       const rzpOrder = razorpayOrderId || `order_web_${now}`;
       const rzpPay = razorpayPaymentId || `pay_web_${now}`;
       const rzpSig = razorpaySignature || 'SIMULATED_TEST_SIGNATURE';
       const commitRes = await ApiClient.commitBooking({
+        userId,
+        userName,
+        userPhone,
+        venueId,
+        venueName,
         courtId,
+        courtName,
+        sport,
         date,
         slot,
+        pricing,
         razorpayOrderId: rzpOrder,
         razorpayPaymentId: rzpPay,
         razorpaySignature: rzpSig,

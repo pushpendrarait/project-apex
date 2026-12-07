@@ -1,8 +1,20 @@
 {
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "anonymous": true
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
   "hosting": {
     "public": ".",
     "ignore": [
       "firebase.json",
+      "firestore.rules",
+      "firestore.indexes.json",
       "**/.*",
       "**/node_modules/**",
       "kitty-specs/**",
@@ -11,10 +23,19 @@
       "docs/**",
       "scripts/**",
       "backend/**",
-      "render.yaml",
+      "firebase/**",
       "android/**",
       "ios/**",
-      "tests/**"
+      "tests/**",
+      "downloads/*.apk",
+      "**/*.apk"
+    ],
+    "redirects": [
+      {
+        "source": "/downloads/project-apex-testing.apk",
+        "destination": "https://github.com/pushpendrarait/project-apex/releases/download/v1.2.0-qa/project-apex-testing.apk",
+        "type": 302
+      }
     ],
     "rewrites": [
       {
@@ -51,9 +72,5 @@
         ]
       }
     ]
-  },
-  "firestore": {
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
   }
 }

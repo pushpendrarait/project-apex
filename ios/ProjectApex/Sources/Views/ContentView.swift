@@ -27,11 +27,14 @@ public struct ContentView: View {
     private var backendPillLabel: String {
         guard repository.isBackendConnected else { return "Offline Engine" }
         guard let health = repository.healthStatus else { return "API + DB" }
+        let isFb = health.url.lowercased().hasPrefix("firebase://") ||
+            health.database.localizedCaseInsensitiveContains("Firestore") ||
+            health.hosting.localizedCaseInsensitiveContains("Firebase")
         let isLocal = health.hosting.localizedCaseInsensitiveContains("local") ||
             health.url.contains("localhost") ||
             health.url.contains("127.0.0.1")
-        let tier2 = isLocal ? "Java" : "Render"
-        let db = health.database.localizedCaseInsensitiveContains("H2") ? "H2" : "Neon"
+        let tier2 = isFb ? "Firebase" : (isLocal ? "Java" : "Render")
+        let db = isFb ? "Firestore" : (health.database.localizedCaseInsensitiveContains("H2") ? "H2" : "Neon")
         return health.dbConnected ? "\(tier2) + \(db)" : "API + DB"
     }
 
