@@ -29,16 +29,16 @@ public struct VenueDetailView: View {
         let dispFormatter = DateFormatter()
         dispFormatter.dateFormat = "EEE\nd MMM"
 
-        var list: [(String, String)] = []
+        var list: [(key: String, display: String)] = []
         let cal = Calendar.current
         let today = Date()
         for offset in 0..<14 {
             if let date = cal.date(byAdding: .day, value: offset, to: today) {
-                list.append((keyFormatter.string(from: date), dispFormatter.string(from: date)))
+                list.append((key: keyFormatter.string(from: date), display: dispFormatter.string(from: date)))
             }
         }
         self.dateItems = list
-        _selectedDateKey = State(initialValue: list.first?.key ?? "")
+        _selectedDateKey = State(initialValue: dateItems.first?.key ?? "")
         let initialCourt = repository.courts.first { $0.venueId == venue.id }
         _selectedCourt = State(initialValue: initialCourt)
     }
